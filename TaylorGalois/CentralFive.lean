@@ -9,7 +9,7 @@ open Equiv Equiv.Perm MulAction Subgroup Polynomial
 namespace TaylorGalois.Central
 open Binomial
 
-private theorem five {α : Type*} [Fintype α] [DecidableEq α]
+theorem alternating_of_five {α : Type*} [Fintype α] [DecidableEq α]
     {G : Subgroup (Perm α)} [IsPretransitive G α]
     (hn : Nat.card α = 5) (hd : 3 ∣ Nat.card G) : alternatingGroup α ≤ G := by
   have hp : Nat.Prime 3 := by decide
@@ -44,7 +44,7 @@ theorem quintic : image (central ℚ 5) = ⊤ := by
   have hd : 3 ∣ Nat.card (image f) := by
     rw [card_image]
     exact divides (n := 5) (j := 3) (by decide) (by norm_num) (by decide) (by decide)
-  exact (classification (n := 5) (by decide) (five (G := (Gal.galActionHom f f.SplittingField).range) he hd)).2
+  exact (classification (n := 5) (by decide) (alternating_of_five (G := (Gal.galActionHom f f.SplittingField).range) he hd)).2
     (fun h => (by decide : ¬4 ∣ 5) h.four_dvd)
 
 end TaylorGalois.Central

@@ -88,4 +88,6 @@ import TaylorGalois.ShiftedGroups
 import TaylorGalois.SixTenGroup
 import TaylorGalois.Transitivity
 import TaylorGalois.TwoMeans
+import TaylorGalois.UnramifiedGroups
+import TaylorGalois.UnramifiedSmall
 import TaylorGalois.WitnessGroups

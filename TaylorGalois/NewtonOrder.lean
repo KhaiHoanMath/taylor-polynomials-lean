@@ -19,11 +19,14 @@ structure LeftEdge (p : ℕ) (f : ℚ[X]) (j : ℕ) : Prop where
   other : ∀ i, i ≠ j → f.coeff i ≠ 0 →
     0 ≤ padicValRat p (f.coeff i) ∨ (j < i ∧ -1 ≤ padicValRat p (f.coeff i))
 
-theorem LeftEdge.dvd_order {p j : ℕ} [hp : Fact p.Prime] {f : ℚ[X]}
+theorem LeftEdge.dvd_index {p j : ℕ} [hp : Fact p.Prime] {f : ℚ[X]}
     (h : LeftEdge p f j)
-    (K : Type*) [Field K] [NumberField K] [IsGalois ℚ K]
-    (hs : (f.map (algebraMap ℚ K)).Splits) : j ∣ Nat.card Gal(K/ℚ) := by
-  obtain ⟨P,hP,e,he,hd,hv⟩ := index_dvd_order K hp.out
+    (K : Type*) [Field K] [NumberField K]
+    (hs : (f.map (algebraMap ℚ K)).Splits)
+    (P : IsDedekindDomain.HeightOneSpectrum (𝓞 K))
+    (hP : ∀ m : ℕ, (m : 𝓞 K) ∈ P.asIdeal ↔ p ∣ m)
+    (e : ℕ) (he : 0 < e) (hv : (orderOfValuation (P.valuation K)).val (p : K) = e) :
+    j ∣ e := by
   let v := orderOfValuation (P.valuation K)
   let g := f.map (algebraMap ℚ K)
   have hv' (i : ℕ) (hi : f.coeff i ≠ 0) :
@@ -38,12 +41,28 @@ theorem LeftEdge.dvd_order {p j : ℕ} [hp : Fact p.Prime] {f : ℚ[X]}
   have hv₀ : v.val (g.coeff 0) = 0 := by rw [hv' 0 h.constant_ne, h.constant_val, mul_zero]
   have hvj : v.val (g.coeff j) = -(e:ℤ) := by rw [hv' j h.special_ne, h.special_val, mul_neg_one]
   obtain ⟨x,hr,hx,hx'⟩ := exists_positive_root v hs hc hv₀ hj (by rw [hvj]; omega)
-  refine dvd_trans (left_index_dvd_of_root v hc hv₀ hj hvj ?_ hr hx hx') hd
+  refine left_index_dvd_of_root v hc hv₀ hj hvj ?_ hr hx hx'
   intro i hi hne
   rw [hv' i ((hn i).mp hne)]
   rcases h.other i hi ((hn i).mp hne) with h'|⟨hlt,h'⟩
   · exact .inl (mul_nonneg (Int.natCast_nonneg _) h')
   · exact .inr ⟨hlt, by simpa using mul_le_mul_of_nonneg_left h' (Int.natCast_nonneg e)⟩
+
+theorem LeftEdge.dvd_order {p j : ℕ} [hp : Fact p.Prime] {f : ℚ[X]}
+    (h : LeftEdge p f j)
+    (K : Type*) [Field K] [NumberField K] [IsGalois ℚ K]
+    (hs : (f.map (algebraMap ℚ K)).Splits) : j ∣ Nat.card Gal(K/ℚ) := by
+  obtain ⟨P,hP,e,he,hd,hv⟩ := index_dvd_order K hp.out
+  exact (h.dvd_index K hs P hP e he hv).trans hd
+
+theorem LeftEdge.dvd_relative {p j : ℕ} [hp : Fact p.Prime] {f : ℚ[X]}
+    (h : LeftEdge p f j)
+    (F : Type*) [Field F] [NumberField F]
+    (K : Type*) [Field K] [NumberField K] [Algebra F K] [IsGalois F K]
+    (hu : ∀ P : IsDedekindDomain.HeightOneSpectrum (𝓞 F), (p : 𝓞 F) ∉ P.asIdeal ^ 2)
+    (hs : (f.map (algebraMap ℚ K)).Splits) : j ∣ Nat.card Gal(K/F) := by
+  obtain ⟨P,hP,e,he,hd,hv⟩ := index_dvd_relative F K hp.out hu
+  exact (h.dvd_index K hs P hP e he hv).trans hd
 
 theorem TwoEdge.dvd_order {p j : ℕ} [Fact p.Prime] {f : ℚ[X]}
     (h : TwoEdge (pOrder p) f j)

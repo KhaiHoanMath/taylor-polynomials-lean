@@ -30,9 +30,9 @@ def FieldGroup (n : ℕ) : Prop :=
   (fieldTest F n → image (central F n) = alt (central F n)) ∧
   (¬fieldTest F n → image (central F n) = ⊤)
 
-theorem field_classification (hn : 5 ≤ n) (hd : Module.finrank ℚ F < n)
+theorem field_of_lower (hn : 2 ≤ n)
     (hF : Odd n → Reciprocal.UnramifiedAbove F n)
-    (hq : alt (central ℚ n) ≤ image (central ℚ n)) : FieldGroup F n := by
+    (ha : alt (central F n) ≤ image (central F n)) : FieldGroup F n := by
   classical
   let f := central F n
   have he : IsSquare f.discr ↔ fieldTest F n := by
@@ -44,7 +44,12 @@ theorem field_classification (hn : 5 ≤ n) (hd : Module.finrank ℚ F < n)
   let : Fact ((f.map (algebraMap F f.SplittingField)).Splits) := ⟨SplittingField.splits f⟩
   have h := Sign.galois_image_of_alternating_containment (E := f.SplittingField) f
     (separable_central F n) (by unfold f; rw [natDegree_central]; omega)
-    (field_lower F hn hd hq)
+    ha
   exact ⟨fun a => h.1 (he.mpr a), fun a => h.2 (a ∘ he.mp)⟩
+
+theorem field_classification (hn : 5 ≤ n) (hd : Module.finrank ℚ F < n)
+    (hF : Odd n → Reciprocal.UnramifiedAbove F n)
+    (hq : alt (central ℚ n) ≤ image (central ℚ n)) : FieldGroup F n := by
+  exact field_of_lower F (by omega) hF (field_lower F hn hd hq)
 
 end TaylorGalois.Central

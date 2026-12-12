@@ -8,6 +8,8 @@ open TaylorGalois
 #check Hutchinson.hutchinson
 #check Hutchinson.Morse.morse_lemma
 #check Hutchinson.Morse.realize_morse
+#check Prescription.realize
+#check Prescription.Realization.real_roots
 #check Prescription.Realization.irreducible_iff
 #check Prescription.Realization.transitive_iff
 #check Prescription.Realization.entire
@@ -59,6 +61,10 @@ open TaylorGalois
 #check Central.odd_nonsquare_field
 #check Central.fieldTest
 #check Central.certified_field
+#check Reciprocal.index_dvd_relative
+#check Central.relative_divides
+#check Central.half_alternating_field
+#check Central.unramified_classification
 #check Central.count_alternating
 
 -- Catalan sections
@@ -83,5 +89,6 @@ open TaylorGalois
 #print axioms Central.exact_range
 #print axioms Central.certified
 #print axioms Central.certified_field
+#print axioms Central.unramified_classification
 #print axioms Central.exceptional_reciprocal
 #print axioms Catalan.no_two_blocks
