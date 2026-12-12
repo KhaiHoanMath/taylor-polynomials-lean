@@ -49,7 +49,7 @@ private theorem hit_eq (fix : ∀ g : H, g • x = x)
   rw [identity S hx, h]
   ring
 
-private theorem intersection_sum (fix : ∀ g : H, g • x = x)
+theorem intersection_sum (fix : ∀ g : H, g • x = x)
     (trans : ∀ y : α, y ≠ x → ∀ z : α, z ≠ x → ∃ g : H, g • y = z)
     (hx : x ∈ S) :
     (∑ g : H, (S.filter (fun i => g • i ∈ S)).card) * (Nat.card α-1) =

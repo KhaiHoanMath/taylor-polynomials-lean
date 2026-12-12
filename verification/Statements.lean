@@ -100,6 +100,8 @@ open TaylorGalois
 #print Reciprocal.RowClassification
 #print Reciprocal.UniformCount
 #print Reciprocal.LogCount
+#check Binomial.CountField.theorem_C
+#print axioms Binomial.CountField.theorem_C
 #check Binomial.CountField.theoremC
 #print Binomial.CountField.Conclusions
 #check Central.exact_all
@@ -133,3 +135,51 @@ open TaylorGalois
 #print axioms Central.exact_all
 #print axioms Central.field_of_ramificationBound
 #print axioms Catalan.theorem_E
+
+-- Effective selection, finite dependence and uniform disk approximation
+#check Prescription.Effective.irreducibleTest_iff
+#check Prescription.Effective.good_sound
+#check Prescription.Effective.good_exists
+#check Prescription.Effective.coefficientsQ_spec
+#check Prescription.Effective.coefficientsQ_local
+#check Prescription.Effective.effective_prescription
+#print axioms Prescription.Effective.effective_prescription
+#check Prescription.Effective.effective_limit
+#check Prescription.Effective.effective_interval
+#check Prescription.Effective.convergence_switch
+#check Prescription.Effective.other_switch
+
+-- Executable field arithmetic
+#check Binomial.CountField.Enumeration.table_iff
+#check Binomial.CountField.Enumeration.enumerate_eq
+#check Binomial.CountField.Enumeration.exists_table
+#check Binomial.CountField.Enumeration.evaluate_error
+#check Binomial.CountField.Enumeration.eventual_symmetry_iff
+#check Binomial.CountField.Enumeration.binomial_group
+#check Binomial.CountField.Enumeration.central_group
+#print axioms Binomial.CountField.Enumeration.evaluate_error
+#print axioms Binomial.CountField.Enumeration.eventual_symmetry_iff
+
+-- Normalized generating functions
+#check Binomial.series_iff
+#check Binomial.trunc_series
+#check Binomial.triple_series
+#check Catalan.series_iff
+#check Catalan.series_closed_form
+#check Catalan.trunc_series
+#check Catalan.triple_series
+
+-- Half-integral specialization
+#check Reciprocal.Half.all_degrees
+#check Reciprocal.Half.uniform
+#check Reciprocal.Half.factorial
+#print axioms Reciprocal.Half.uniform
+
+-- Relabeling on Fin n, including the full point stabilizer in A
+#check Letters.prescription
+#check Letters.reciprocal
+#check Letters.binomial
+#check Letters.central_rat
+#check Letters.central_field
+#check Letters.catalan_rat
+#check Letters.catalan_field

@@ -35,3 +35,5 @@ jobs:
         run: lake env lean verification/Audit.lean
       - name: Print the principal statements
         run: lake env lean verification/Statements.lean
+      - name: Check executable examples
+        run: lake env lean verification/Examples.lean

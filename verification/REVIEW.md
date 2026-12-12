@@ -2,6 +2,8 @@
 
 The reference is Khai-Hoan Nguyen-Dang, *Galois groups of Taylor polynomials: prescriptions and arithmetic families*, dated 24 October 2026. The proofs follow the conclusions of the manuscript. Several use a different argument, particularly for specialization, prime selection, alternating containment and the exceptional count. The [statement audit](Statements.lean) prints the formal hypotheses and the definitions of the bundled conclusions.
 
+[Letters](../TaylorGalois/Letters.lean) numbers the roots by `Fin n` and transports the images to subgroups of its permutation group. This checks the cardinalities separately from the permutation identities. In degree one the alternating and symmetric subgroups coincide. The rational classification in D uses implications in that degree and gives both equivalences [from degree two onward](../TaylorGalois/InertiaAll.lean).
+
 ## A. Prescribing the splitting fields
 
 At each stage the new coefficient must meet arbitrarily small positive bounds, including the strict ratio condition. In the pointed case the construction first reserves one negative integer root. The [simultaneous Morse argument](../TaylorGalois/HutchinsonMorse.lean) rules out both repeated critical points and collisions of critical values. This second condition matters because the argument needs a squarefree **product** of discriminants. [PrescribeDiscriminant](../TaylorGalois/PrescribeDiscriminant.lean) removes the square contributed by the derivative at the reserved root.
@@ -19,6 +21,25 @@ If a particular transposition is missing, orient the pairs so that an interpolat
 Each chosen swap fixes the other rows and all earlier roots. The [joint degree calculation](../TaylorGalois/PrescribeJoint.lean) removes a segment with maximal upper endpoint from a finite collection and computes the resulting degree factor. This proves the compositum formula with all fields inside one algebraic closure. For an exceptional section the action is the entire stabilizer of the distinguished root.
 
 [HutchinsonSeries](../TaylorGalois/HutchinsonSeries.lean) supplies the analytic conclusions. It identifies the maximum modulus on each circle, proves the actual limit defining order zero, and gives a unique simple negative zero in each successive interval. [PrescribeFrequency](../TaylorGalois/PrescribeFrequency.lean) uses the resulting Galois actions to obtain the frequency conclusions after finite base change.
+
+### Executable version
+
+The [effective proposition](../TaylorGalois/EffectiveMain.lean) uses programs $B(n)$ and $q(n,k)$ with the expected accuracy $|q(n,k)-\varepsilon_n|\le 2^{-k}$. The real numbers occur only in the specification. Searching for $q(n,k)>2\cdot2^{-k}$ supplies a rational upper bound $2^{-k}<\varepsilon_n$. The [locality theorem](../TaylorGalois/PrescribeLocality.lean) proves that agreement of two inputs on degrees through $n$ and the finitely many required precisions forces agreement of all coefficients through $n$. The search for a precision depends on the approximation program.
+
+Degree two has the direct construction $a_2=1/(4k^2)$ with $k\ge3$. In higher degrees [the search](../TaylorGalois/PrescribeSelection.lean) enumerates a coefficient and the evidence for it together. This avoids waiting forever for a certificate for a bad coefficient. The two finite certificates can use different number fields.
+
+1. The [Morse test](../TaylorGalois/PrescribeStageTests.lean) checks root lists and the distinctness of the critical values required for the next step.
+2. The [action test](../TaylorGalois/PrescribeMoves.lean) checks that the proposed images of a field generator realize the required swaps on the new rows and fix the previous roots. A distinguished rational root is excluded from the permitted swaps.
+
+In each certificate an [integral primitive element](../TaylorGalois/PrescribeGenerator.lean) is specified by a monic integer polynomial. Its [irreducibility test](../TaylorGalois/PrescribeInteger.lean) uses a proven finite coefficient bound and monic long division. The remaining computations reduce to arithmetic in rational polynomials modulo the minimal polynomial. The proofs of soundness and completeness, followed by simultaneous specialization, show that a certificate will be found. The general enumeration may be far too slow for numerical work.
+
+For a rational radius $R>0$ and precision $k$, [the disk approximation](../TaylorGalois/EffectiveDisk.lean) takes the truncation through degree $\max(1,\lceil R\rceil,k)$. Its complex value differs from the entire function by at most $2^{-k}$ everywhere on the disk.
+
+### Executable frequency labels
+
+[EffectiveLabels](../TaylorGalois/EffectiveLabels.lean) takes two rational sequences tending to $\alpha$ and $\beta$, with $0\le\alpha\le\beta\le1$. It clips the two inputs to the unit interval and truncates a recurrent enumeration of nonnegative rationals between the two endpoints at each stage. On successive factorial blocks it repeats the resulting targets. The error due to replacing the limiting endpoints by the inputs tends to zero, even if the input endpoints are sometimes reversed. Rounding cumulative sums gives a Boolean label stream with the desired cluster interval.
+
+[EffectiveFrequency](../TaylorGalois/EffectiveFrequency.lean) passes these labels through the coefficient algorithm. One output series works over all number fields embedded in the fixed algebraic closure. The module also checks both switching reductions in §7 for convergence and for the endpoint property. These reductions take arbitrary Boolean tests as input. The formal development stops before encoding the procedures as indices of Turing machines.
 
 ## B. Reciprocal rows
 
@@ -57,6 +78,12 @@ $$
 
 Eventually $|P|^3\ge192R^2$, giving $|D|\ll(1+\log n)^3$. For fixed $d,\delta,t$ there are at most two choices of degree, one for each sign. Also $t=O(\sqrt n)$. [Summing the interval bounds](../TaylorGalois/CountFieldSieveGlobal.lean) yields $O(\sqrt X(1+\log X)^3)$. This implies the asserted bound for every positive $\varepsilon$. In [SieveWindow](../TaylorGalois/SieveWindow.lean) the constant is quantified before the entire array of multipliers.
 
+### Half-integral sections
+
+The [uniform half-integral proposition](../TaylorGalois/InertiaHalfUniform.lean) uses $p$-adic units for all primes $p>n$ and only requires $n\ge R_F$. Irreducibility holds in all these degrees. The alternating containment statement excludes degree six. For the unweighted row, [a separate argument](../TaylorGalois/InertiaHalf.lean) covers that case as well.
+
+The proof treats three small degrees without appealing to a classification of primitive groups. In [degree ten](../TaylorGalois/InertiaHalfShort.lean) it uses the types $(9,1)$ and $(6,4)$. In [degree twelve](../TaylorGalois/InertiaTwelveFinish.lean) the types $(11,1)$, $(9,3)$ and $(6,6)$ yield a Sylow argument and a constraint on the intersections of supports. In [degree twenty-four](../TaylorGalois/InertiaHalfTwentyFour.lean) the argument uses Sylow seven-subgroups and a seven-cycle on a set of ten letters.
+
 ## C. Binomial sections
 
 Writing $b_n$ for the leading coefficient, the differential equation and evaluation at $1$ give
@@ -70,6 +97,22 @@ The leading-coefficient factor matters for nonmonic polynomials. The [formal dis
 For large $n$, the test reduces to the signed square class of $(-1)^{n/2}a(a+bn)$ in even degree. [CountFieldFormula](../TaylorGalois/CountFieldFormula.lean) reindexes it by the signed squarefree representatives of the kernel of the square-class map from $\mathbb Q$ to $F$. For each pair $(\delta,r)$ with $r=0,2$ and $\delta(-1)^{r/2}a>0$, let $d$ be the positive squarefree part of $|\delta a|$. The congruence $dv^2\equiv a+br\bmod 4b$ has $h$ solutions in one period. That pair contributes $h/(4\sqrt{bd})$ to the leading constant. The discrepancy per period is bounded independently of $X$.
 
 [CountFieldCompute](../TaylorGalois/CountFieldCompute.lean) provides a rational approximation given the field classes. It computes the squarefree parts, counts congruence solutions and rounds integer square roots down. At precision $N$ the error lies in $[0,1/(N+1)]$. [InertiaCorollaries](../TaylorGalois/InertiaCorollaries.lean) identifies when alternating groups occur in unbounded degree, including the explicit rational case.
+
+### Field data and zero detection
+
+The [combined statement](../TaylorGalois/BinomialMain.lean) includes the algorithm and all the arithmetic conclusions for the same parameter and field. The [enumeration](../TaylorGalois/CountFieldEnumerate.lean) starts with a multiplication table of an integral basis $e_1,\ldots,e_d$. The entry $m_{ikj}$ is the coefficient of $e_k$ in $e_i e_j$. The trace matrix $T$ has entries $\mathrm{tr}(m_i m_j)$. If $D$ is a signed squarefree integer with a square root in $F$, the root is integral and $|D|$ divides $|\det T|$. The [divisibility proof](../TaylorGalois/CountFieldEnumerateDiscr.lean) uses nilpotence modulo each prime divisor of $D$ and the trace pairing. This includes the prime two.
+
+For each candidate $D$, the [coordinate bound](../TaylorGalois/CountFieldEnumerateBound.lean) uses the adjugate of $T$ and absolute column sums of the multiplication matrices. The program tests the bounded integer vectors $u$ by the equation $(\sum_i u_i m_i)^2=D I$. The theorem `enumerate_eq` proves that this gives precisely the required classes. The table must be that of an integral basis. The project does not include an integral-basis algorithm from a defining polynomial.
+
+The [exact zero test](../TaylorGalois/CountFieldDecision.lean) checks whether all congruence counts are zero. Positivity of the denominators makes this equivalent to eventual symmetry. The same module decides the group branch for an individual degree in the proven range of either C or D.
+
+The [generating function proof](../TaylorGalois/BinomialSeries.lean) shows that the normalized series $f$ is characterized by
+
+$
+f(0)=1,\qquad f^b(1-X)^{\max(a,0)}=(1-X)^{\max(-a,0)}.
+$
+
+For two possible solutions the difference of their $b$th powers factors as their difference times a series with constant coefficient $b$. Uniqueness follows in characteristic zero. The truncations are exactly the polynomials used in the classification.
 
 ## D. Central-binomial sections
 
