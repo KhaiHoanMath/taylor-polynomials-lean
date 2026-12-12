@@ -10,7 +10,7 @@ concurrency:
 jobs:
   verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 60
     env:
       LEAN_NUM_THREADS: 3
     steps:
@@ -25,7 +25,7 @@ jobs:
           use-github-cache: "false"
       - name: Fetch the required mathlib modules
         run: |
-          mapfile -t modules < <(awk '/^import Mathlib\./ {print $2}' TaylorGalois/*.lean | sort -u)
+          mapfile -t modules < <(awk '$1 == "import" && $2 ~ /^Mathlib\./ {print $2} $1 == "public" && $2 == "import" && $3 ~ /^Mathlib\./ {print $3}' TaylorGalois/*.lean | sort -u)
           lake exe cache get "${modules[@]}"
       - name: Verify finite arithmetic tables
         run: python3 verification/check_tables.py

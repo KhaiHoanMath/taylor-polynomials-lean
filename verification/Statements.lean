@@ -92,3 +92,44 @@ open TaylorGalois
 #print axioms Central.unramified_classification
 #print axioms Central.exceptional_reciprocal
 #print axioms Catalan.no_two_blocks
+
+-- Main results and their precise hypotheses
+#check Prescription.theorem_A
+#print Prescription.GaloisRealization
+#check Reciprocal.theorem_B
+#print Reciprocal.RowClassification
+#print Reciprocal.UniformCount
+#print Reciprocal.LogCount
+#check Binomial.CountField.theoremC
+#print Binomial.CountField.Conclusions
+#check Central.exact_all
+#check Central.field_of_ramificationBound
+#check Central.count_alternating_all
+#check Central.irreducible_reduction_iff_le_32
+#check Central.theorem_D
+#check Central.reduction_density
+#check Central.reduction_dirichlet_density
+#check Central.irreducible_reduction_iff
+#check Marks.natural_frobenius
+#check Marks.weighted_prime_norm_limit
+#check Binomial.CountField.approximation_error
+#check Binomial.CountField.leading_formula
+#check Prescription.frequency_interval
+#print Central.RelativePrimeDensity
+#print Central.ExactGroup
+#print Central.FieldGroup
+#print Central.fieldTest
+#print Reciprocal.Admissible
+#print PrimeSupply.threshold
+#print Prescription.PointedImage
+#print Prescription.AnalyticConclusions
+#print Binomial.CountField.criterion
+#print Binomial.CountField.constant
+#print axioms Central.theorem_D
+#check Catalan.theorem_E
+#print axioms Prescription.theorem_A
+#print axioms Reciprocal.theorem_B
+#print axioms Binomial.CountField.theoremC
+#print axioms Central.exact_all
+#print axioms Central.field_of_ramificationBound
+#print axioms Catalan.theorem_E

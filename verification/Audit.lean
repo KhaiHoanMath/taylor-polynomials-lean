@@ -11,7 +11,7 @@ and generated declarations. Lean computes the transitive axiom dependencies.
 
 open Lean Elab Command
 
-set_option maxHeartbeats 4000000 in
+set_option maxHeartbeats 20000000 in
 run_cmd do
   let env ← getEnv
   let mut mods : Nat := 0

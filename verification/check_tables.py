@@ -187,7 +187,58 @@ INERTIA = {
 }
 
 
+def central_reductions(source):
+    """Recompute each central witness without using its inverse certificate."""
+    import re
+    matches = re.findall(r"Cert\.check_sound (\d+) (\d+)", source.read_text())
+    pairs = [(int(n), int(p)) for n, p in matches]
+    exceptions = {2 * k * (k + 1) for k in range(1, 4)}
+    check([n for n, _ in pairs] == sorted(set(range(2, 33)) - exceptions),
+          "central witness coverage")
+    for n, p in pairs:
+        f = [comb(2*j, j) for j in range(n+1)][::-1]
+        check(degrees(f, p) == (n,), ("central full cycle", n, p))
+    print(f"{len(pairs)} central full-cycle witnesses checked by polynomial gcd.")
+
+
+def character_weights(source):
+    """Independent evaluations of the finite step-function inequalities."""
+    import ast
+    coeffs = (1, 2, 5, -7, 10, 11, -13, -14, 17, -19, 22, 23, -26)
+    for t in range(2000):
+        bias = sum((1 if j > 0 else -1) * (t // abs(j) % 3 == 1)
+                   for j in coeffs)
+        check(abs(bias - (t > 0)) <= sum(t >= j for j in (29, 38, 59, 380)),
+              ("mod 3 error", t))
+    check(max(sum(j > 0 for j in coeffs) - 1, 1 + sum(j < 0 for j in coeffs)) <= 7,
+          "mod 3 tail")
+    items = ast.literal_eval(source.read_text().split("def weights : List Item :=")[1]
+                             .split("theorem weights_valid")[0].strip())
+    check(len(items) == 28 and sum(k for k, *_ in items) == 62, "weight totals")
+    check(all(k > 0 and j > 0 and 1 <= a <= 4 and 1 <= b <= 4
+              for k, j, a, b in items), "weight domains")
+
+    def slope(t):
+        return t - t//2 - t//3 - t//5 + t//30
+
+    for r in range(1, 5):
+        cost = sum(k for k, _, a, b in items if r*b % 5 < r*a % 5)
+        check(cost <= 32, ("mod 5 tail", r))
+        for t in range(150):
+            score = sum(k * ((r*a % 5 <= t//j % 5) - (r*b % 5 <= t//j % 5))
+                        for k, j, a, b in items)
+            fee = 2*(t >= 10) + (t >= 14) + 7*(t >= 23)
+            reward = 8*(t == 1 and r == 1)
+            check(2*slope(t) <= 2*slope(t//2)+score+fee+reward,
+                  ("mod 5 error", r, t))
+    print("2,000 mod-3 and 600 mod-5 quotient tests and the two tail bounds passed.")
+
+
 def run():
+    from pathlib import Path
+    src = Path(__file__).resolve().parent.parent / "TaylorGalois"
+    central_reductions(src / "CatFrobWitness.lean")
+    character_weights(src / "SekiBiasCert.lean")
     check([n for n, *_ in SMALL] == list(range(3, 33)), "small cases")
     for n, p, q, shape in SMALL:
         f = catalan(n)[::-1]
