@@ -1,0 +1,7 @@
+# Source acknowledgements
+
+The interval proof in [Primes.lean](../TaylorGalois/Primes.lean) uses and modifies the argument in [Mathlib.NumberTheory.Bertrand](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/NumberTheory/Bertrand.lean), by Patrick Stevens and Bolton Bailey. The original copyright is held by Patrick Stevens, 2020. Those portions are covered by the [Apache License 2.0](Apache-2.0.txt). We modify the small-prime count, allow more exceptions above the midpoint and check new finite intervals.
+
+The discriminant proof in [GaloisSign.lean](../TaylorGalois/GaloisSign.lean) adapts [Khai-Hoan Nguyen-Dang’s Laguerre formalization](https://github.com/KhaiHoanMath/generalized-laguerre-polynomials/blob/c363daf4b1200772b7f1cc3b0663be3fdde23c89/Laguerre/GaloisSign.lean) to an arbitrary nonzero leading coefficient.
+
+The mathematical reference for the section numbers and finite data is Khai-Hoan Nguyen-Dang, *Galois groups of Taylor polynomials: prescriptions and arithmetic families*, manuscript dated 24 October 2026.
