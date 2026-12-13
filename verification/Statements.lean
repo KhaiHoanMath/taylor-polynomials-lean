@@ -403,3 +403,71 @@ open TaylorGalois
 #check Binomial.half_classification_of_reduced_threshold_checked
 #print axioms Reciprocal.PolynomialWeights.group_at_half_appendix_bound_checked
 #print axioms Binomial.half_classification_of_reduced_threshold_checked
+
+-- Complete multiplier-three, index-four classification and multiplier-eleven result
+#check Tail.positive_three_four_symmetric
+#check Tail.positive_three_four_odd_reducible
+#check Tail.positive_three_four_symmetric_iff
+#check Tail.positive_three_four_frequency
+#check Tail.positive_eleven_four_symmetric
+#print axioms Tail.positive_three_four_symmetric
+#print axioms Tail.positive_three_four_frequency
+#print axioms Tail.positive_eleven_four_symmetric
+
+-- Actual field discriminants and the local degree budget
+#check Tail.integral_family_discr
+#check Tail.shiftedPowerFamily_discr
+#check Tail.positive_three_four_field_discr
+#check Tail.field_discriminant_valuation_sum
+#check Tail.ramification_inertia_finset_sum
+#check Tail.positive_root_prime_data
+#check Tail.subfield_degree_bound_of_three_additive_discr
+#print axioms Tail.positive_three_four_field_discr
+
+-- Actual joint remainder probabilities and averaged discrepancies
+#check RandomPolynomial.positive_law_joint_bounded_discrepancy_mixing
+#print axioms RandomPolynomial.positive_law_joint_bounded_discrepancy_mixing
+
+#check RandomPolynomial.positive_law_fourPrime_bounded_discrepancy
+#print axioms RandomPolynomial.positive_law_fourPrime_bounded_discrepancy
+
+-- All positive even multiplier-two indices, including exact v3(k)=1
+#check Tail.local_different_three_bound
+#check Tail.positive_two_field_discr_three_surplus
+#check Tail.positive_two_symmetric_iff_even
+#check Tail.positive_two_frequency_even
+#print axioms Tail.local_different_three_bound
+#print axioms Tail.positive_two_symmetric_iff_even
+#print axioms Tail.positive_two_frequency_even
+
+-- Multiplier-four indices divisible by25 and a strict Minkowski margin above5
+#check Tail.positive_multiplier_four_symmetric_square_index
+#check Tail.positive_multiplier_four_frequency_nonexceptional
+#check Tail.five_margin_discr_lower
+#check Tail.subfield_degree_bound_of_five_additive_discr
+#print axioms Tail.positive_multiplier_four_symmetric_square_index
+
+-- All positive even multiplier-four indices, including exact v5(k)=1
+#check Tail.local_different_five_bound
+#check Tail.positive_four_field_discr_five_surplus
+#check Tail.positive_multiplier_four_symmetric_iff_even
+#check Tail.positive_multiplier_four_frequency_even
+#print axioms Tail.local_different_five_bound
+#print axioms Tail.positive_multiplier_four_symmetric_iff_even
+#print axioms Tail.positive_multiplier_four_frequency_even
+
+-- Actual four-prime discrepancy decays faster than every power at half degree
+#check RandomPolynomial.positive_law_fourPrime_half_discrepancy_rapid
+#check RandomPolynomial.positive_law_fourPrime_half_discrepancy_bound
+#print axioms RandomPolynomial.positive_law_fourPrime_half_discrepancy_rapid
+
+-- Rapid decay beyond half the degree, including certified interval laws
+#check RandomPolynomial.fourPrime_lambda2000
+#check RandomPolynomial.positive_law_fourPrime_linear_discrepancy_rapid
+#check RandomPolynomial.positive_law_fourPrime_linear_discrepancy_bound
+#check RandomPolynomial.exists_positive_law_linear_discrepancy
+#check RandomPolynomial.uniform_law_linear_discrepancy_rapid
+#check RandomPolynomial.uniform_law_linear_discrepancy_bound
+#print axioms RandomPolynomial.positive_law_fourPrime_linear_discrepancy_rapid
+#print axioms RandomPolynomial.exists_positive_law_linear_discrepancy
+#print axioms RandomPolynomial.uniform_law_linear_discrepancy_bound

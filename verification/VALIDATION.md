@@ -11,6 +11,7 @@ records the exact mathematical scope and the work still remaining.
 | Lean | `leanprover/lean4:v4.33.1` |
 | mathlib | `0df444a360eaa60ab8c11dca51a86af692955474` |
 | Siegel–Walfisz development | `BombieriVinogradov` at `7a1748306e026825ed6a5555516cc2f28989b2ac` |
+| Prime-three local-different source | `tianyipeng/fermats-last-theorem` at `9e5f05a13048588eeef806e16f4cb2161801bc8a` |
 
 The remaining analytic dependency revisions and their source attribution are
 recorded in [NOTICE.md](NOTICE.md) and the Lake manifest.
@@ -19,10 +20,11 @@ recorded in [NOTICE.md](NOTICE.md) and the Lake manifest.
 
 | Check | Result |
 | --- | --- |
-| `python3 verification/check_imports.py` | All 619 project source modules are imported exactly once |
+| `python3 verification/check_imports.py` | All 687 project source modules are imported exactly once |
 | `python3 verification/check_analytic_sources.py` | Verified 753 analytic source files and four pinned repository revisions |
-| `lake build` | Passed; 5,586 build jobs |
-| `lake env lean verification/Audit.lean` | Passed; 16,189 declarations, including 14,302 theorem declarations, in 620 modules |
+| `python3 verification/check_local_different.py` | Verified five adapted local-different source files and their attribution records |
+| `lake build` | Passed; 5,706 build jobs |
+| `lake env lean verification/Audit.lean` | Passed; 17,668 declarations, including 15,501 theorem declarations, in 688 modules |
 | `lake env lean verification/Statements.lean` | Passed |
 | `lake env lean verification/Examples.lean` | Passed |
 | `python3 verification/check_tables.py` | Passed |
@@ -31,7 +33,7 @@ recorded in [NOTICE.md](NOTICE.md) and the Lake manifest.
 | `git diff --check HEAD` | Passed |
 
 The audit's module count includes the root `TaylorGalois` aggregate in addition
-to the 619 source modules beneath `TaylorGalois/`. Declaration counts include
+to the 687 source modules beneath `TaylorGalois/`. Declaration counts include
 private and generated declarations and finite certificates; they are not counts
 of distinct mathematical results.
 
@@ -47,17 +49,32 @@ the newly imported prime-distribution theorem as used by the project.
 
 `UniformPNT`, `PolylogPrimes`, the generic signed irreducibility criterion,
 both positive-`N=1` and signed frequency formulas, uniform large-gap
-irreducibility for every positive multiplier, and the stated multiplier-two
-and multiplier-four group subfamilies have proofs with no remaining analytic,
+irreducibility for every positive multiplier, and the multiplier-two
+and multiplier-four group classifications for every positive even index
+have proofs with no remaining analytic,
 irreducibility, or Galois-group input. The precise field and parameter
-conditions remain visible in their types. The new finite Fourier identities,
-four-prime averaging bounds, and half-integral results through degree
-1,036,784 are also checked without external mathematical assumptions.
+conditions remain visible in their types. The multiplier-three/index-four
+classification for every degree at least two and the stated multiplier-eleven
+result are also complete. Actual averaged divisor discrepancies decay faster
+than every power through `floor(n/2)+floor(n/2000)`, including certified positive
+laws on every alphabet of at least 26 letters and uniform laws from 35.
+The half-integral results through degree 1,036,784 are checked without
+external mathematical assumptions.
 `FourPrimeEstimate` and the eventual-symmetry hypotheses for the remaining
 larger multipliers are still mathematical hypotheses; an axiom audit does
 not discharge them.
 
-The build replays style warnings from the pinned upstream analytic sources.
+The prime-three local-different proof is an attributed compatibility port.
+The prime-five theorem is a separately checked adaptation of that proof, not
+an upstream theorem silently assumed at another prime. The recorded source
+hashes and patches identify both versions exactly; see
+[local_different/SOURCE.md](local_different/SOURCE.md) and
+[local_different/FIVE_ADAPTATION.md](local_different/FIVE_ADAPTATION.md).
+Both theorems and their actual-field applications are included in the complete
+transitive axiom audit above.
+
+The build replays style warnings from the pinned upstream analytic sources
+and the attributed local-different proof.
 These do not concern missing proofs or additional axioms. The local full build
 was serialized; the final aggregate and audit used a 7,500 MB memory limit.
 All generated certificate files were rebuilt through Lake, in addition to
@@ -92,7 +109,11 @@ length one million. The present update adds a large-gap example with terminal
 coefficient 36, a noncoprime irreducible core and rejection of the corresponding
 full section, the multiplier-two and multiplier-four group criteria including
 an index divisible by nine, and a full symmetric binomial group at degree
-1,000,001.
+1,000,001. The latest examples also cover the multiplier-three/index-four
+degrees 2, 4, 6 and 8, rejection of odd degrees, the multiplier-eleven degree
+8 case, the exact-valuation branches `v₃(k)=1` and `v₅(k)=1`, and an index
+divisible by 25. Both coprime and noncoprime degrees are checked above
+the explicit sufficient cutoffs.
 
 The uniform Fourier witnesses use exact integer square-root bounds. Their
 inequalities and divisor/shift sums are checked by Lean kernel reduction. The

@@ -1,4 +1,4 @@
-import TaylorGalois.TailPrimeRamification
+import TaylorGalois.TailPrimeNormInertia
 import TaylorGalois.TailPositiveSymmetric
 import TaylorGalois.TailTrinomialInertia
 
@@ -23,11 +23,19 @@ def PrimeRamifiedRoot (q : ℚ[X]) (p m : ℕ) : Prop :=
       P.IsPrime ∧ (p : 𝓞 ℚ⟮(β : q.SplittingField)⟯) ∈ P ∧
         P.ramificationIdx ℤ = m
 
+/-- The distinguished prime additionally has absolute norm `p` and residue degree one. -/
+def PrimeRamifiedRootWithNorm (q : ℚ[X]) (p m : ℕ) : Prop :=
+  letI : NumberField q.SplittingField := NumberField.of_module_finite ℚ _
+  ∃ β : q.rootSet q.SplittingField,
+    ∃ P : Ideal (𝓞 ℚ⟮(β : q.SplittingField)⟯),
+      P.IsPrime ∧ (p : 𝓞 ℚ⟮(β : q.SplittingField)⟯) ∈ P ∧
+        P.ramificationIdx ℤ = m ∧ P.absNorm = p ∧ P.inertiaDeg ℤ = 1
+
 set_option backward.isDefEq.respectTransparency false in
 /-- Prime norm realizes the long local degree of the Taylor section. -/
-theorem positive_prime_ramified_root {N k n : ℕ} (hp : (N+1).Prime)
+theorem positive_prime_ramified_root_with_norm {N k n : ℕ} (hp : (N+1).Prime)
     (hk : 0 < k) (hn : k ≤ n) (hc : k.Coprime (n+1)) :
-    PrimeRamifiedRoot (ThreeTerm.overQ (integral N k n).reverse) (N+1) (n+1-k) := by
+    PrimeRamifiedRootWithNorm (ThreeTerm.overQ (integral N k n).reverse) (N+1) (n+1-k) := by
   let f := (integral N k n).reverse
   let q := ThreeTerm.overQ f
   let L := q.SplittingField
@@ -107,8 +115,16 @@ theorem positive_prime_ramified_root {N k n : ℕ} (hp : (N+1).Prime)
     have he : pb.gen^(n+1-k) * pb.gen^k = pb.gen^(n+1) := by
       rw [← pow_add, Nat.sub_add_cancel (by omega)]
     linear_combination he - h
-  obtain ⟨P', hP', _, hpP', heP'⟩ := ramification_of_prime_norm α hp hN
+  obtain ⟨P', hP', _, hpP', heP', hNP', hfP'⟩ := ramification_of_prime_norm_full α hp hN
     (α^k + N) hu (by simpa only [Nat.cast_add, Nat.cast_one] using hrel)
-  exact ⟨β, P', hP', by simpa only [Nat.cast_add, Nat.cast_one] using hpP', heP'⟩
+  exact ⟨β, P', hP', by simpa only [Nat.cast_add, Nat.cast_one] using hpP',
+    heP', hNP', hfP'⟩
+
+/-- Prime norm realizes the long local degree of the Taylor section. -/
+theorem positive_prime_ramified_root {N k n : ℕ} (hp : (N+1).Prime)
+    (hk : 0 < k) (hn : k ≤ n) (hc : k.Coprime (n+1)) :
+    PrimeRamifiedRoot (ThreeTerm.overQ (integral N k n).reverse) (N+1) (n+1-k) := by
+  obtain ⟨β, P, hP, hpP, heP, _, _⟩ := positive_prime_ramified_root_with_norm hp hk hn hc
+  exact ⟨β, P, hP, hpP, heP⟩
 
 end TaylorGalois.Tail

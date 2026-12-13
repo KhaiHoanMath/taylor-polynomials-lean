@@ -34,6 +34,34 @@ These are imported dependencies, not new proofs authored by this project. The lo
 
 [analytic_sources.json](analytic_sources.json) records the 753 external source files in this proof's import closure. [check_analytic_sources.py](check_analytic_sources.py) verifies their SHA-256 hashes and the four repository revisions; GitHub Actions runs that check before compiling the project. The common mathlib revision remains pinned separately in the Lake manifest.
 
+## Local different bounds at three and five
+
+[TailThreeLocalDifferent](../TaylorGalois/TailThreeLocalDifferent.lean) exposes a
+proved local different bound from the Apache-2.0 development
+[tianyipeng/fermats-last-theorem](https://github.com/tianyipeng/fermats-last-theorem),
+revision `9e5f05a13048588eeef806e16f4cb2161801bc8a`. The upstream repository's
+copyright notice identifies Anthropic, PBC and the contributing FLT and Mathlib
+authors. The complete upstream [license](local_different/LICENSE),
+[NOTICE](local_different/NOTICE), and [attribution](local_different/ATTRIBUTION.md)
+are retained. [SOURCE.md](local_different/SOURCE.md) records the exact proof
+slice, source hashes, compatibility changes and theorem scope.
+
+The vendored proof includes the completion, Witt-vector, residue-generator,
+derivative and trace arguments needed for the local different theorem. Its
+public endpoint has no additional mathematical hypothesis. The port changes
+the imports and explicit proof witnesses for this repository's pinned Mathlib;
+it preserves the theorem statements. The project contribution is the modern
+ramification-index wrapper, the local-to-global discriminant identity and
+budget, and their application to the actual positive-section root fields.
+
+[TailFiveLocalDifferent](../TaylorGalois/TailFiveLocalDifferent.lean) gives a
+separately checked prime-five adaptation. This endpoint is a new adaptation
+in this project, rather than an imported prime-five theorem. Its exact
+mathematical changes, source patch, hashes and audit are recorded in
+[FIVE_ADAPTATION.md](local_different/FIVE_ADAPTATION.md). The original
+prime-three proof remains unchanged. Both proof slices are included in the
+whole-library transitive-axiom audit and the CI source-hash check.
+
 ## Mathematical input kept as a hypothesis
 
 [AlphabetMain](../TaylorGalois/AlphabetMain.lean) states the one-degree random-polynomial estimate of L. Bary-Soroker, D. Koukoulopoulos and G. Kozma, *Irreducibility of random polynomials: general measures*, Invent. Math. **233** (2023), 1041–1120, [arXiv:2007.14567](https://arxiv.org/abs/2007.14567), Theorem 8 and (2.9), as the explicit hypothesis `FourPrimeEstimate`. The Fourier verification and the deductions from that input are formalized; the input theorem itself is not yet proved in this project.

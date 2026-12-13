@@ -1,0 +1,20 @@
+{
+  "repository": "https://github.com/tianyipeng/fermats-last-theorem",
+  "revision": "9e5f05a13048588eeef806e16f4cb2161801bc8a",
+  "upstream_proof": "P2M/Sol/S_NumberField_count_normalizedFactors_differentIdeal_le_of_mem_primesOverFinset_three.lean",
+  "upstream_proof_sha256": "e4a83b71ffec89e4fa9ad75ac6f4bafd2a2cdc7b9d148b4e763f3e25e2d41a97",
+  "adapted_from": "TaylorGalois/LocalDifferent/Proof.lean",
+  "adapted_from_sha256": "5780871b581f1c8f0de8fe6ad58198dee36cb52be231c57fcdca2335e4136c68",
+  "adaptation": "Prime 3 to prime 5; prime-square perturbation 9 to 25; checked fifth-power identity; integer primality and nonzero numeral proofs.",
+  "target_mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "lean": "4.33.1",
+  "isolated_endpoint_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "adapted_sources": {
+    "TaylorGalois/LocalDifferent/Five.lean": "636c45a72da0a6fd2e1d06777119a500b0b714b20fa290379e5393c38af7c2fe",
+    "TaylorGalois/TailFiveLocalDifferent.lean": "21c5cbf225eef8997827befb3a87ab24f0b44447bb777e5c3b1770c6182ada93"
+  }
+}

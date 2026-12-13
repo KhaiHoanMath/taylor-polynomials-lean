@@ -208,3 +208,65 @@ example : Central.image (Binomial.B ((1 : ℚ)/2) 1000001) = ⊤ :=
     (by decide) (by decide) (Inertia.unramified_rat _)).2.2 (by decide)
 
 end LargeGapChecks
+
+namespace LocalClassificationChecks
+open TaylorGalois
+
+-- The quadratic endpoint and the small degrees handled by the discriminant route.
+example : Means.symmetric (Tail.positive 3 4 2) :=
+  Tail.positive_three_four_symmetric (by decide) (by decide)
+
+example : Means.symmetric (Tail.positive 3 4 4) :=
+  Tail.positive_three_four_symmetric (by decide) (by decide)
+
+example : Means.symmetric (Tail.positive 3 4 6) :=
+  Tail.positive_three_four_symmetric (by decide) (by decide)
+
+-- Degree eight uses the complementary local-orbit route.
+example : Means.symmetric (Tail.positive 3 4 8) :=
+  Tail.positive_three_four_symmetric (by decide) (by decide)
+
+example : ¬ Irreducible (Tail.positive 3 4 3) :=
+  Tail.positive_three_four_odd_reducible (by decide) (by decide)
+
+example : ¬ Means.symmetric (Tail.positive 3 4 101) := by
+  rw [Tail.positive_three_four_symmetric_iff (by decide)]
+  decide
+
+example : Means.symmetric (Tail.positive 11 4 8) :=
+  Tail.positive_eleven_four_symmetric (by decide) (by decide) (by decide)
+
+end LocalClassificationChecks
+
+namespace WildIndexChecks
+open TaylorGalois
+
+-- This index has exact three-adic valuation one, at the new first permitted degree.
+example : Means.symmetric (Tail.positive 2 6 856) :=
+  Tail.positive_two_symmetric_even (by decide) (by decide) (by decide) (by decide)
+
+example : ¬ Means.symmetric (Tail.positive 2 6 857) := by
+  rw [Tail.positive_two_symmetric_iff_even (by decide) (by decide) (by decide)]
+  decide
+
+-- The newly covered multiplier-four branch has an index divisible by25.
+example : Means.symmetric (Tail.positive 4 50 3088) :=
+  Tail.positive_multiplier_four_symmetric_square_index
+    (by decide) (by decide) (by decide) (by decide) (by decide)
+
+end WildIndexChecks
+
+namespace WildFiveChecks
+open TaylorGalois
+
+-- Exact five-adic valuation one, beyond the common explicit cutoff.
+example : Means.symmetric (Tail.positive 4 10 181146) :=
+  Tail.positive_multiplier_four_symmetric_even
+    (by decide) (by decide) (by decide) (by decide)
+
+example : ¬ Means.symmetric (Tail.positive 4 10 181144) := by
+  rw [Tail.positive_multiplier_four_symmetric_iff_even
+    (by decide) (by decide) (by decide)]
+  decide
+
+end WildFiveChecks

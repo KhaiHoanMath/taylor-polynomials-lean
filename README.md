@@ -4,7 +4,9 @@
 
 Lean 4 proofs of **Theorems A–E** of Khai-Hoan Nguyen-Dang, *Galois groups of Taylor polynomials: prescriptions and arithmetic families*, with further results from the **13 December 2026 revision**. Theorem B now has the uniform sharp $O(\sqrt X)$ exceptional bound.
 
-The [December coverage report](verification/DECEMBER.md) distinguishes complete proofs from results with explicit remaining hypotheses. **Arbitrary logarithmic savings are now unconditional in Lean**, both the positive family `(1+X^k)/(1-X)` and signed family `(2X^k-1)/(1-X)` have their complete symmetric-group classifications for `n ≥ k ≥ 1`, and the general-denominator polynomial-weight group theorem has the manuscript's explicit cutoff. The entire revised manuscript is **not yet fully formalized**: the random-polynomial input for the full bounded-alphabet theorem, the remaining larger-multiplier Galois cases and effective starting-degree refinements remain open.
+The [December coverage report](verification/DECEMBER.md) distinguishes complete proofs from results with explicit remaining hypotheses. **Arbitrary logarithmic savings are unconditional in Lean.** The positive `N=1` and signed rational families have their complete classifications for `n ≥ k ≥ 1`; the eventual multiplier-two and multiplier-four classifications are proved for every positive even index, and the multiplier-three/index-four classification is complete. The general-denominator polynomial-weight group theorem has the manuscript's explicit cutoff.
+
+The entire revised manuscript is **not yet fully formalized**. The full bounded-alphabet probability theorem, the remaining larger-multiplier Galois cases, and effective starting-degree refinements remain open.
 
 The noncyclotomic core is now proved irreducible for **every positive multiplier `N` once `n ≥ 8k`**, with a cutoff independent of `N`. The full positive section is irreducible exactly in the coprime degrees beyond this cutoff, so its irreducibility density is `φ(k)/k`. The [large-gap proof note](verification/LARGE_GAP.md) explains the coefficient-energy argument.
 
@@ -53,12 +55,14 @@ The groups act on the roots in a splitting field or an algebraic closure. [Lette
 | Uniform-law Fourier test for every $L\ge35$ | Complete with margin $199/200$; the probability corollary uses `FourPrimeEstimate L` | [FourierUniform](TaylorGalois/FourierUniform.lean), [AlphabetUniform](TaylorGalois/AlphabetUniform.lean) |
 | Computable upper other-frequency endpoint, preserving any prefix | Complete for every nonempty alphabet and every characteristic-zero field | [BoundedAlphabetUpper](TaylorGalois/BoundedAlphabetUpper.lean) |
 | Computable lower other-frequency endpoint | Complete for every alphabet containing 2, over every number field; the constant-2 word does not prescribe an arbitrary prefix | [AlphabetProbabilityEndpoint](TaylorGalois/AlphabetProbabilityEndpoint.lean) |
-| Finite-field random-polynomial mixing and large-sieve ingredients | Unconditional Fourier inversion, exponential fixed-modulus mixing, Farey separation and the four-prime normalized Fourier cutoff bound; full probability theorem remains | [RandomPolynomialMixing](TaylorGalois/RandomPolynomialMixing.lean), [RandomFourPrimeAverage](TaylorGalois/RandomFourPrimeAverage.lean), [proof and scope note](verification/RANDOM_POLYNOMIALS.md) |
+| Finite-field random-polynomial mixing and large-sieve ingredients | Actual averaged divisor discrepancy decays faster than every power through `floor(n/2)+floor(n/2000)`; unconditional certified positive laws for every alphabet length at least 26 and uniform laws from 35. The full Galois probability theorem remains | [RandomCertifiedDiscrepancy](TaylorGalois/RandomCertifiedDiscrepancy.lean), [RandomLinearDiscrepancy](TaylorGalois/RandomLinearDiscrepancy.lean), [proof and scope note](verification/RANDOM_POLYNOMIALS.md) |
 | Rational-family irreducibility for general $N$ and inertia ingredients | Prime, prime-power and edge criteria, specified examples, Swan formula and local/tower arithmetic proved; the specified larger-$N$ group cases remain | [TailIrreducible](TaylorGalois/TailIrreducible.lean), [TailTrinomialInertia](TaylorGalois/TailTrinomialInertia.lean), [TailDyadicObstruction](TaylorGalois/TailDyadicObstruction.lean) |
 | Uniform large-gap irreducibility for all positive multipliers | Complete: the entire noncyclotomic core is irreducible for `n ≥ 8k`; the full-section irreducibility density is `φ(k)/k` for every `N,k > 0` | [TailLargeGap](TaylorGalois/TailLargeGap.lean) |
 | Positive rational family $N=1$ | Complete for every $n\ge k\ge1$: group $S_n$ exactly when $\gcd(n+1,k)=1$, with unconditional frequency triple $(\varphi(k)/k,0,1-\varphi(k)/k)$ | [TailPositiveFull](TaylorGalois/TailPositiveFull.lean) |
-| Multiplier $N=2$, even $k>0$ with $v_3(k)\ne1$ | Complete for `n > 5(k-1)`, improved to `n > 4(k-1)` when $9\mid k$: group $S_n$ exactly in the coprime degrees, with the unconditional totient frequency triple | [TailTwoGroup](TaylorGalois/TailTwoGroup.lean), [TailTwoNineGroup](TaylorGalois/TailTwoNineGroup.lean) |
-| Multiplier $N=4$, even $k>0$ with $5\nmid k$ | Complete for `n > 63(k-1)`: group $S_n$ exactly in the coprime degrees, with the unconditional totient frequency triple | [TailFourGroup](TaylorGalois/TailFourGroup.lean) |
+| Multiplier $N=2$, every positive even $k$ | Complete eventual classification: group $S_n$ exactly in the coprime degrees for `n > (63+3k²)(k-1)`; unconditional totient frequency triple. Sharper prior cutoffs are retained | [TailTwoFull](TaylorGalois/TailTwoFull.lean) |
+| Multiplier $N=3$, $k=4$ | Complete: every even degree $n\ge2$ has group $S_n$, every odd degree $n\ge3$ is reducible, and the frequency triple is $(1/2,0,1/2)$ | [TailThreeFourFull](TaylorGalois/TailThreeFourFull.lean) |
+| Multiplier $N=11$, $k=4$ | Group $S_n$ for every even $n\ge8$ with $3\nmid n$ | [TailElevenFourSymmetric](TaylorGalois/TailElevenFourSymmetric.lean) |
+| Multiplier $N=4$, every positive even $k$ | Complete eventual classification: group $S_n$ exactly in the coprime degrees for `n > (127+200k²)(k-1)`; unconditional totient frequency triple. Sharper subfamily cutoffs are retained | [TailFourFull](TaylorGalois/TailFourFull.lean) |
 | Signed rational family | Complete for every $n\ge k\ge1$: irreducibility and group $S_n$ exactly when $\gcd(n+1,k)=1$ and $(n,k)\notin\{(6,2),(6,5)\}$; unconditional totient frequency | [SchinzelFull](TaylorGalois/SchinzelFull.lean), [TailSignedFull](TaylorGalois/TailSignedFull.lean) |
 | Signed rational family with $n+1=2^r$, $r\ge2$, and odd $k\le n$ | Irreducibility and full symmetric group complete | [TailSignedPowerTwo](TaylorGalois/TailSignedPowerTwo.lean), [TailSignedSymmetric](TaylorGalois/TailSignedSymmetric.lean) |
 
@@ -83,6 +87,7 @@ cd taylor-polynomials-lean
 lake exe cache get
 python3 verification/check_imports.py
 python3 verification/check_analytic_sources.py
+python3 verification/check_local_different.py
 python3 verification/generate_uniform_witnesses.py
 python3 verification/generate_half_blocks.py
 lake build

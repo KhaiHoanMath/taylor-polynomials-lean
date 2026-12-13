@@ -25,9 +25,7 @@ jobs:
           use-github-cache: "false"
       - name: Fetch the required mathlib modules
         run: |
-          awk '$1 == "import" && $2 ~ /^Mathlib\./ {print $2} $1 == "public" && $2 == "import" && $3 ~ /^Mathlib\./ {print $3}' TaylorGalois/*.lean > "$RUNNER_TEMP/taylor-mathlib-imports.txt"
-          cat verification/analytic_mathlib_imports.txt >> "$RUNNER_TEMP/taylor-mathlib-imports.txt"
-          mapfile -t modules < <(sort -u "$RUNNER_TEMP/taylor-mathlib-imports.txt")
+          mapfile -t modules < <(python3 verification/list_mathlib_imports.py)
           lake exe cache get "${modules[@]}"
       - name: Verify finite arithmetic tables
         run: python3 verification/check_tables.py
@@ -43,6 +41,8 @@ jobs:
         run: python3 verification/check_imports.py
       - name: Verify pinned analytic sources
         run: python3 verification/check_analytic_sources.py
+      - name: Verify adapted local-different sources
+        run: python3 verification/check_local_different.py
       - name: Check the entire library
         run: lake build
       - name: Audit transitive axioms

@@ -1,0 +1,125 @@
+--- upstream/LocalDifferentThree.lean
++++ TaylorGalois/LocalDifferent/Proof.lean
+@@ -1,5 +1,16 @@
+-import Mathlib
+-import P2M.Util
++/-
++# Vendored local-different proof at three
++
++Adapted from tianyipeng/fermats-last-theorem, revision
++`9e5f05a13048588eeef806e16f4cb2161801bc8a`, under Apache-2.0.
++Original copyright notices are preserved below; full license, NOTICE, attribution,
++and adaptation details are in `verification/local_different/`.
++-/
++
++import TaylorGalois.LocalDifferent.Imports
++import TaylorGalois.LocalDifferent.Util
++set_option Elab.async false
++set_option linter.style.haveILetI false
+ namespace P2MW.S_NumberField_count_normalizedFactors_differentIdeal_le_of_mem_primesOverFinset_three
+ 
+ set_option autoImplicit false
+@@ -378,7 +389,6 @@
+ p2m_open "P2MW.S_NumberField_count_normalizedFactors_differentIdeal_le_of_mem_primesOverFinset_three.Deformation.CarayolDescent Matrix P2MW.S_NumberField_count_normalizedFactors_differentIdeal_le_of_mem_primesOverFinset_three.Matrix CategoryTheory P2MW.S_NumberField_count_normalizedFactors_differentIdeal_le_of_mem_primesOverFinset_three.CategoryTheory"
+ namespace ModularCurve
+ namespace AdaptedFamily
+-local notation3 "Γ" K:max => Field.absoluteGaloisGroup K
+ local notation "Ω" K => IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers K)
+ section DefReprDischarge
+ variable (𝓞 : Type) [CommRing 𝓞] [IsLocalRing 𝓞] [IsNoetherianRing 𝓞]
+@@ -402,7 +412,6 @@
+ p2m_open "NumberField P2MW.S_NumberField_count_normalizedFactors_differentIdeal_le_of_mem_primesOverFinset_three.NumberField"
+ variable [NumberField K]
+ variable (v : IsDedekindDomain.HeightOneSpectrum (𝓞 K))
+-local notation3 "Γ" K:max => Field.absoluteGaloisGroup K
+ local notation3 K:max "ᵃˡᵍ" => AlgebraicClosure K
+ local notation3 "𝔪" => IsLocalRing.maximalIdeal
+ local notation3 "κ" => IsLocalRing.ResidueField
+@@ -1368,8 +1377,6 @@
+ namespace PhiGen
+ variable {K : Type*} [Field K] [Algebra ℚ K]
+ variable (ℓ : ℕ) [hℓ : Fact (Nat.Prime ℓ)]
+-variable (conj : Fin (ℓ + 1) → LaurentSeries K)
+-variable (ζ : Kˣ) (J : LaurentSeries K)
+ section Gates
+ 
+ scoped instance instFactPrimeTwoPhiGenDescent : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
+@@ -1962,6 +1969,7 @@
+     ∃ (k : ℕ), (Multiplicative.ofAdd (-(k : ℤ))) = x := by
+   lift x to Multiplicative ℤ using hx
+   norm_cast at hx'
++  change Multiplicative.toAdd x ≤ 0 at hx'
+   obtain ⟨k, hk⟩ := Int.eq_ofNat_of_zero_le (Int.neg_nonneg_of_nonpos hx')
+   use k
+   rw [← hk, Int.neg_neg]
+@@ -2235,9 +2243,12 @@
+       inv_zpow', neg_neg, ← WithZero.coe_zpow, ← Int.ofAdd_mul, one_mul, ofAdd_neg, ofAdd_toAdd,
+       WithZero.coe_inv, WithZero.coe_unzero, inv_mul_cancel₀ hx']
+   let a : v.adicCompletionIntegers K := ⟨π ^ (-m) * x.val, le_of_eq hpow⟩
+-  refine ⟨m.toNat, (ValuationSubring.isUnit_of_valued_eq_one a hpow).unit, Subtype.ext ?_⟩
+-  simp only [zpow_neg, IsUnit.unit_spec, MulMemClass.coe_mul, SubmonoidClass.coe_pow, a,
+-    ← zpow_natCast, m.toNat_of_nonneg hm₀, ← mul_assoc]
++  have ha : IsUnit a := ValuationSubring.isUnit_of_valued_eq_one a hpow
++  refine ⟨m.toNat, ha.unit, Subtype.ext ?_⟩
++  change x.val = π.val ^ m.toNat * (ha.unit : v.adicCompletionIntegers K).val
++  rw [ha.unit_spec]
++  change x.val = π.val ^ m.toNat * (π.val ^ (-m) * x.val)
++  simp only [← zpow_natCast, m.toNat_of_nonneg hm₀, zpow_neg, ← mul_assoc]
+   rw [mul_inv_cancel₀ (zpow_ne_zero _ <| (by simp [uniformizer_ne_zero hπ])), one_mul]
+ 
+ open scoped algebraMap in
+@@ -2519,12 +2530,14 @@
+     refine ⟨⟨z, ?_⟩, rfl⟩
+     rw [hI0]
+     exact Submodule.mem_top
++  have hbij0 : Function.Bijective
++      (coeI (Ideal.map (Ideal.Quotient.mk (P ^ e)) (P ^ (0 : ℕ)))) := ⟨hinj0, hsurj0⟩
+   have htop : LinearMap.trace (R ⧸ p) (S ⧸ P ^ e)
+         (Algebra.lmul (R ⧸ p) (S ⧸ P ^ e) (Ideal.Quotient.mk (P ^ e) x))
+       = LinearMap.trace (R ⧸ p) (Ideal.map (Ideal.Quotient.mk (P ^ e)) (P ^ (0 : ℕ)))
+           (TI (Ideal.map (Ideal.Quotient.mk (P ^ e)) (P ^ (0 : ℕ)))) := by
+     have hconj0 : (LinearEquiv.ofBijective
+-          (coeI (Ideal.map (Ideal.Quotient.mk (P ^ e)) (P ^ (0 : ℕ)))) ⟨hinj0, hsurj0⟩).conj
++          (coeI (Ideal.map (Ideal.Quotient.mk (P ^ e)) (P ^ (0 : ℕ)))) hbij0).conj
+           (TI (Ideal.map (Ideal.Quotient.mk (P ^ e)) (P ^ (0 : ℕ))))
+         = Algebra.lmul (R ⧸ p) (S ⧸ P ^ e) (Ideal.Quotient.mk (P ^ e) x) := by
+       apply LinearMap.ext
+@@ -2532,10 +2545,10 @@
+       have hz : coeI (Ideal.map (Ideal.Quotient.mk (P ^ e)) (P ^ (0 : ℕ)))
+           ((LinearEquiv.ofBijective
+             (coeI (Ideal.map (Ideal.Quotient.mk (P ^ e)) (P ^ (0 : ℕ))))
+-            ⟨hinj0, hsurj0⟩).symm z) = z := by
++            hbij0).symm z) = z := by
+         conv_rhs => rw [← (LinearEquiv.ofBijective
+           (coeI (Ideal.map (Ideal.Quotient.mk (P ^ e)) (P ^ (0 : ℕ))))
+-          ⟨hinj0, hsurj0⟩).apply_symm_apply z]
++          hbij0).apply_symm_apply z]
+         rw [LinearEquiv.ofBijective_apply]
+       rw [LinearEquiv.conj_apply_apply, LinearEquiv.ofBijective_apply, coeTI, hz, lmul_appE]
+     rw [← hconj0, LinearMap.trace_conj']
+@@ -3657,8 +3670,10 @@
+ p2m_open_scoped "NumberField" in
+ 
+ scoped instance NumberField.instIsAdicCompleteMaximalIdealAdicCompletionIntegers :
+-    IsAdicComplete (maximalIdeal (v.adicCompletionIntegers K)) (v.adicCompletionIntegers K) :=
+-  instIsAdicCompleteMaximalIdealOfCompactSpace
++    IsAdicComplete (maximalIdeal (v.adicCompletionIntegers K)) (v.adicCompletionIntegers K) := by
++  letI : IsTopologicalRing (v.adicCompletionIntegers K) :=
++    inferInstanceAs (IsTopologicalRing (v.adicCompletionIntegers K).toSubring)
++  exact instIsAdicCompleteMaximalIdealOfCompactSpace
+ p2m_reactivate "P2MW.S_NumberField_count_normalizedFactors_differentIdeal_le_of_mem_primesOverFinset_three.ModularCurve.AdaptedFamily P2MW.S_NumberField_count_normalizedFactors_differentIdeal_le_of_mem_primesOverFinset_three.ModularCurve P2MW.S_NumberField_count_normalizedFactors_differentIdeal_le_of_mem_primesOverFinset_three.IsLocalRing P2MW.S_NumberField_count_normalizedFactors_differentIdeal_le_of_mem_primesOverFinset_three.ModularCurve.PhiGen P2MW.S_NumberField_count_normalizedFactors_differentIdeal_le_of_mem_primesOverFinset_three.IsDedekindDomain.HeightOneSpectrum.adicCompletion P2MW.S_NumberField_count_normalizedFactors_differentIdeal_le_of_mem_primesOverFinset_three.IsDedekindDomain P2MW.S_NumberField_count_normalizedFactors_differentIdeal_le_of_mem_primesOverFinset_three.IsDedekindDomain.HeightOneSpectrum P2MW.S_NumberField_count_normalizedFactors_differentIdeal_le_of_mem_primesOverFinset_three.NumberField"
+ end AdicCompletionIntegers
+ p2m_reactivate "P2MW.S_NumberField_count_normalizedFactors_differentIdeal_le_of_mem_primesOverFinset_three.ModularCurve.AdaptedFamily P2MW.S_NumberField_count_normalizedFactors_differentIdeal_le_of_mem_primesOverFinset_three.ModularCurve P2MW.S_NumberField_count_normalizedFactors_differentIdeal_le_of_mem_primesOverFinset_three.IsLocalRing P2MW.S_NumberField_count_normalizedFactors_differentIdeal_le_of_mem_primesOverFinset_three.ModularCurve.PhiGen P2MW.S_NumberField_count_normalizedFactors_differentIdeal_le_of_mem_primesOverFinset_three.IsDedekindDomain.HeightOneSpectrum.adicCompletion P2MW.S_NumberField_count_normalizedFactors_differentIdeal_le_of_mem_primesOverFinset_three.IsDedekindDomain P2MW.S_NumberField_count_normalizedFactors_differentIdeal_le_of_mem_primesOverFinset_three.IsDedekindDomain.HeightOneSpectrum P2MW.S_NumberField_count_normalizedFactors_differentIdeal_le_of_mem_primesOverFinset_three.NumberField"
+@@ -3674,8 +3689,10 @@
+ p2m_open_scoped "NumberField" in
+ 
+ scoped instance NumberField.instHenselianLocalRingAdicCompletionIntegers :
+-    HenselianLocalRing (v.adicCompletionIntegers K) :=
+-  instHenselianLocalRingOfCompactSpaceOfIsNoetherianRing
++    HenselianLocalRing (v.adicCompletionIntegers K) := by
++  letI : IsTopologicalRing (v.adicCompletionIntegers K) :=
++    inferInstanceAs (IsTopologicalRing (v.adicCompletionIntegers K).toSubring)
++  exact instHenselianLocalRingOfCompactSpaceOfIsNoetherianRing
+ p2m_reactivate "P2MW.S_NumberField_count_normalizedFactors_differentIdeal_le_of_mem_primesOverFinset_three.ModularCurve.AdaptedFamily P2MW.S_NumberField_count_normalizedFactors_differentIdeal_le_of_mem_primesOverFinset_three.ModularCurve P2MW.S_NumberField_count_normalizedFactors_differentIdeal_le_of_mem_primesOverFinset_three.IsLocalRing P2MW.S_NumberField_count_normalizedFactors_differentIdeal_le_of_mem_primesOverFinset_three.ModularCurve.PhiGen P2MW.S_NumberField_count_normalizedFactors_differentIdeal_le_of_mem_primesOverFinset_three.IsDedekindDomain.HeightOneSpectrum.adicCompletion P2MW.S_NumberField_count_normalizedFactors_differentIdeal_le_of_mem_primesOverFinset_three.IsDedekindDomain P2MW.S_NumberField_count_normalizedFactors_differentIdeal_le_of_mem_primesOverFinset_three.IsDedekindDomain.HeightOneSpectrum P2MW.S_NumberField_count_normalizedFactors_differentIdeal_le_of_mem_primesOverFinset_three.NumberField"
+ end AdicCompletionIntegers
+ p2m_reactivate "P2MW.S_NumberField_count_normalizedFactors_differentIdeal_le_of_mem_primesOverFinset_three.ModularCurve.AdaptedFamily P2MW.S_NumberField_count_normalizedFactors_differentIdeal_le_of_mem_primesOverFinset_three.ModularCurve P2MW.S_NumberField_count_normalizedFactors_differentIdeal_le_of_mem_primesOverFinset_three.IsLocalRing P2MW.S_NumberField_count_normalizedFactors_differentIdeal_le_of_mem_primesOverFinset_three.ModularCurve.PhiGen P2MW.S_NumberField_count_normalizedFactors_differentIdeal_le_of_mem_primesOverFinset_three.IsDedekindDomain.HeightOneSpectrum.adicCompletion P2MW.S_NumberField_count_normalizedFactors_differentIdeal_le_of_mem_primesOverFinset_three.IsDedekindDomain P2MW.S_NumberField_count_normalizedFactors_differentIdeal_le_of_mem_primesOverFinset_three.IsDedekindDomain.HeightOneSpectrum P2MW.S_NumberField_count_normalizedFactors_differentIdeal_le_of_mem_primesOverFinset_three.NumberField"

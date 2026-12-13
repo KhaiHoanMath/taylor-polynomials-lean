@@ -1,0 +1,20 @@
+{
+  "repository": "https://github.com/tianyipeng/fermats-last-theorem",
+  "revision": "9e5f05a13048588eeef806e16f4cb2161801bc8a",
+  "upstream_proof": "P2M/Sol/S_NumberField_count_normalizedFactors_differentIdeal_le_of_mem_primesOverFinset_three.lean",
+  "upstream_proof_sha256": "e4a83b71ffec89e4fa9ad75ac6f4bafd2a2cdc7b9d148b4e763f3e25e2d41a97",
+  "upstream_util_sha256": "3494674a3da681480367490a45eeb3195b80fe9f2f6c9f1f9eb4cdda6c38c887",
+  "upstream_mathlib": "db584cd6d46c92f209a44c0f1c829460d327499d",
+  "target_mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "lean": "4.33.1",
+  "isolated_endpoint_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "adapted_sources": {
+    "TaylorGalois/LocalDifferent/Imports.lean": "400f5489ef045c7c117b580092dbd232f48fd04ffb3e23142459ae217229f373",
+    "TaylorGalois/LocalDifferent/Proof.lean": "5780871b581f1c8f0de8fe6ad58198dee36cb52be231c57fcdca2335e4136c68",
+    "TaylorGalois/LocalDifferent/Util.lean": "3494674a3da681480367490a45eeb3195b80fe9f2f6c9f1f9eb4cdda6c38c887"
+  }
+}
