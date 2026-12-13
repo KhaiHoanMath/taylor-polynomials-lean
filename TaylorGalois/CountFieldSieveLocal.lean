@@ -68,7 +68,7 @@ private theorem root_estimate (hδ : δ ∈ T) (hn : 0 < n) :
   exact Nat.mul_le_mul (show A ≤ (A+1)^2 by nlinarith)
     (hn'.le.trans (Nat.pow_le_pow_left (by omega) 2))
 
-private theorem numerator_le (hδ : δ ∈ T) (hn : 0 < n) (hm : m ≤ 2*n) :
+theorem numerator_le (hδ : δ ∈ T) (hn : 0 < n) (hm : m ≤ 2*n) :
     (δ * discSign m * a * (a + b*(m:ℤ))).natAbs ≤ height T a b*n := by
   simp only [Int.natAbs_mul, discSign_abs, mul_one]
   refine le_trans ?_ (height_le hδ hn)

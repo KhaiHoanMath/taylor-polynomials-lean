@@ -29,6 +29,8 @@ jobs:
           lake exe cache get "${modules[@]}"
       - name: Verify finite arithmetic tables
         run: python3 verification/check_tables.py
+      - name: Verify complete source coverage
+        run: python3 verification/check_imports.py
       - name: Check the entire library
         run: lake build
       - name: Audit transitive axioms

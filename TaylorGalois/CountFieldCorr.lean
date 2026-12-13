@@ -143,7 +143,7 @@ theorem negative_of_ne {d e : ℤ} (hd : Squarefree d) (he : Squarefree e) (hne 
     apply negative_of_factor he hp' hep
     exact fun h => hpd (Nat.mem_primeFactors.mpr ⟨hp',h,hd'.ne_zero⟩)
 
-private theorem coprime_period {d : ℤ} {a : ℕ} (ha : chi d a = -1) :
+theorem coprime_period {d : ℤ} {a : ℕ} (ha : chi d a = -1) :
     (4*d.natAbs).Coprime a := by
   have ho : Odd a := by
     by_contra h

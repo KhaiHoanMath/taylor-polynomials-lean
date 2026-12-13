@@ -78,15 +78,14 @@ theorem root_le {δ a d : ℤ} {b n Y t : ℕ} (hn : n ≤ Y) (hd : d ≠ 0)
 variable {δ a : ℤ} {b Y B : ℕ}
   {S P : Finset ℕ} {d : ℕ → ℤ} {t : ℕ → ℕ}
 
-/-- A fixed square class contributes at most two degrees per positive
-root. Each sign and root determine the degree by a linear equation. -/
-theorem card_of_classes (hδ : δ ≠ 0) (ha : a ≠ 0) (hb : b ≠ 0)
-    (hS : ∀ n ∈ S, n ≤ Y)
-    (hd : ∀ n ∈ S, d n ≠ 0) (ht : ∀ n ∈ S, 0 < t n)
+/-- A sign, a square class and a positive root determine the degree. Keeping
+the root cutoff independent of the degree allows one to sum by class size. -/
+theorem card_of_bounded_roots {R : ℕ} (hδ : δ ≠ 0) (ha : a ≠ 0) (hb : b ≠ 0)
+    (ht : ∀ n ∈ S, 0 < t n) (hR : ∀ n ∈ S, t n ≤ R)
     (he : ∀ n ∈ S, δ * discSign n * a * (a + b*(n : ℤ)) = d n * (t n : ℤ)^2) :
-    S.card ≤ (S.image d).card * (2 * rootBound δ a b Y) := by
-  let T := (S.image d) ×ˢ (({-1,1} : Finset ℤ) ×ˢ Icc 1 (rootBound δ a b Y))
-  have hc : T.card = (S.image d).card * (2 * rootBound δ a b Y) := by
+    S.card ≤ (S.image d).card * (2 * R) := by
+  let T := (S.image d) ×ˢ (({-1,1} : Finset ℤ) ×ˢ Icc 1 (R))
+  have hc : T.card = (S.image d).card * (2 * R) := by
     simp [T, card_product, Nat.card_Icc]
   rw [← hc]
   apply card_le_card_of_injOn (fun n => (d n, discSign n, t n))
@@ -96,7 +95,7 @@ theorem card_of_classes (hδ : δ ≠ 0) (ha : a ≠ 0) (hb : b ≠ 0)
       rw [mem_insert, mem_singleton]
       omega
     exact mem_product.mpr ⟨mem_image_of_mem d hn,
-      mem_product.mpr ⟨hsign, mem_Icc.mpr ⟨ht n hn, root_le (hS n hn) (hd n hn) (he n hn)⟩⟩⟩
+      mem_product.mpr ⟨hsign, mem_Icc.mpr ⟨ht n hn, hR n hn⟩⟩⟩
   · intro m hm n hn e
     simp only [Prod.mk.injEq] at e
     have h₁ := he m hm
@@ -105,6 +104,16 @@ theorem card_of_classes (hδ : δ ≠ 0) (ha : a ≠ 0) (hb : b ≠ 0)
     have h₂ := mul_left_cancel₀ (mul_ne_zero (mul_ne_zero hδ hs) ha) h₁
     have h₃ := mul_left_cancel₀ (Nat.cast_ne_zero.mpr hb) (add_left_cancel h₂)
     exact_mod_cast h₃
+
+/-- A fixed square class contributes at most two degrees per positive
+root. Each sign and root determine the degree by a linear equation. -/
+theorem card_of_classes (hδ : δ ≠ 0) (ha : a ≠ 0) (hb : b ≠ 0)
+    (hS : ∀ n ∈ S, n ≤ Y)
+    (hd : ∀ n ∈ S, d n ≠ 0) (ht : ∀ n ∈ S, 0 < t n)
+    (he : ∀ n ∈ S, δ * discSign n * a * (a + b*(n : ℤ)) = d n * (t n : ℤ)^2) :
+    S.card ≤ (S.image d).card * (2 * rootBound δ a b Y) := by
+  exact card_of_bounded_roots hδ ha hb ht
+    (fun n hn => root_le (hS n hn) (hd n hn) (he n hn)) he
 
 /-- The finite second-moment bound. Each nontrivial class contributes
 the square of the number of test primes. The trivial class is added

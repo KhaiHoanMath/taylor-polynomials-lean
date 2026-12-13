@@ -38,7 +38,7 @@ private theorem step_bits (b q : ℕ) : b * q * ((b + 1) * q) * 3 ≤ 2 ^ weight
       Nat.mul_le_mul (Nat.mul_le_mul (Nat.mul_le_mul hb.le hq) (Nat.mul_le_mul hb hq)) (by decide)
     _ = _ := by unfold weight; rw [← pow_mul, ← pow_add, ← pow_add, ← pow_add]; congr 1; ring
 
-private theorem bad_weight (h : a.natAbs.Coprime b) (hb : 2 ≤ b) (hn : a.natAbs ≤ n)
+theorem bad_weight (h : a.natAbs.Coprime b) (hb : 2 ≤ b) (hn : a.natAbs ≤ n)
     (hq : 0 < q) (hqn : q ∣ n) {s : Finset ℕ}
     (hs : ∀ p ∈ s, ∃ j, Witness a b n p j ∧ q ∣ j) :
     (∏ p ∈ s, p) ≤ 2 ^ (weight b q * (n / q)) := by
@@ -75,7 +75,7 @@ private theorem bad_weight (h : a.natAbs.Coprime b) (hb : 2 ≤ b) (hn : a.natAb
       obtain ⟨c, -, he⟩ := w.special
       rw [he]; exact dvd_mul_left _ _
 
-private theorem weight_term (hq : 0 < q) (hqn : q ∣ n) :
+theorem weight_term (hq : 0 < q) (hqn : q ∣ n) :
     ((weight b q * (n / q) : ℕ) : ℝ) ≤
       ((2 * b + 6 : ℕ) : ℝ) * (1 / Real.sqrt q) * n := by
   have hq' : (1 : ℝ) ≤ Real.sqrt q :=
@@ -156,4 +156,3 @@ theorem rough_degree (h : a.natAbs.Coprime b) (hb : 2 ≤ b)
   exact fun q hq hqj hqn => hw q (Nat.mem_primeFactors.mpr ⟨hq, hqn, hn0⟩) hqj
 
 end TaylorGalois.PrimeSupply
-

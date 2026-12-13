@@ -89,3 +89,26 @@ def packet (pass : Bool) : Packet (fun _ => 1) 1 := ⟨t,0,stage,swaps pass⟩
 #guard !decide (good (fun _ => true) (fun _ => 1) 1 (1/32) (packet true))
 
 end CertificateTest
+
+namespace DecemberChecks
+open TaylorGalois
+
+-- The bounded-alphabet algorithm fixes the complementary-block endpoints.
+def empty26 : Alphabet.Upper.Prefix 26 := ⟨0, Fin.elim0⟩
+
+#guard Alphabet.Upper.length 0 0 = 210
+#guard ([0,1,208,209,418,419] : List ℕ).map
+  (fun i => (Alphabet.Upper.word empty26 i).val + 1) = [1,1,1,26,26,1]
+
+-- This Galois-group example uses the proved 2-adic theorem, not a group oracle.
+example : Central.image (Polylog.L 1 1 9) = ⊤ := by
+  apply Polylog.Two.symmetric (by decide) (by decide)
+  decide
+
+-- The six-multiplier theorem establishes irreducibility in this example.
+example : Irreducible (Tail.positive 8 4 100) := by
+  apply (Tail.small_multiplier_irreducible_iff (by decide) (by decide)
+    (show Even 4 from ⟨2, rfl⟩) (by decide)).mpr
+  decide
+
+end DecemberChecks

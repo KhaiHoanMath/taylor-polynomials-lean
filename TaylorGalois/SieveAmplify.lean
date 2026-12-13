@@ -22,7 +22,7 @@ private theorem diagonal_le (d : ℤ) (M : ℕ) :
       nlinarith
     _ = _ := by simp
 
-private theorem second_moment {D : Finset ℤ} {R : ℕ}
+theorem chi_second_moment {D : Finset ℤ} {R : ℕ}
     (hd : ∀ d ∈ D, Squarefree d ∧ d.natAbs ≤ R) (M : ℕ) :
     (∑ i ∈ range M, (∑ d ∈ D, chi d i)^2) ≤
       D.card * ((M:ℤ) + D.card * (16 * (R:ℤ)^2)) := by
@@ -64,7 +64,7 @@ theorem amplify {D : Finset ℤ} {P : Finset ℕ} {R H : ℕ}
       _ ≤ ∑ i ∈ range (H^3), (∑ d ∈ D, chi d i)^2 :=
         sum_le_sum_of_subset_of_nonneg (triples_subset fun p h => (hp p h).2)
           (fun _ _ _ => sq_nonneg _)
-      _ ≤ _ := second_moment hd _
+      _ ≤ _ := chi_second_moment hd _
   calc
     _ ≤ 6 * (triples P).card * D.card^2 :=
       Nat.mul_le_mul_right _ (card_triples fun p h => (hp p h).1)

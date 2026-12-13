@@ -183,3 +183,106 @@ open TaylorGalois
 #check Letters.central_field
 #check Letters.catalan_rat
 #check Letters.catalan_field
+
+-- December revision: sharp estimates and their actual quantifier order
+#check Sieve.quadratic_tests
+#check Sieve.weighted_classes_bias
+#check Reciprocal.theorem_B_sharp
+#print Reciprocal.SharpCount
+#print Reciprocal.SharpCountReal
+#check PrimeSupply.six_mul_dvd_modulus
+#print axioms Sieve.quadratic_tests
+#print axioms Reciprocal.theorem_B_sharp
+
+-- Extremal comparison, field extension and attainment
+#check HalfUnits.closure_eq_top_iff
+#check Extremal.same_field_conclusions
+#check Extremal.extremal_rat
+#check Extremal.extremal_ordinary
+#check Extremal.extremal_no_quadratic
+#check Extremal.exists_comparison_extension
+#check Extremal.comparison_at_most_quadratic
+#print axioms Extremal.same_field_conclusions
+#print axioms Extremal.comparison_at_most_quadratic
+
+-- The logarithmic rate still has the prime-supply input shown here
+#print Extremal.PolylogPrimes
+#print Extremal.UniformPNT
+#check Extremal.UniformPNT.polylog
+#check Extremal.comparison_log
+
+-- Robust prime supply and polynomial weights
+#check Reciprocal.subexponential
+#check Reciprocal.exists_small_loss
+#check Reciprocal.exists_fractional_loss
+#check Slice.numerical_loss
+#check Reciprocal.PolynomialWeights.main
+#check Reciprocal.PolynomialWeights.at_explicitThreshold
+#check Reciprocal.PolynomialWeights.half_at_appendix_bound
+#print axioms Reciprocal.PolynomialWeights.main
+#print axioms Slice.numerical_loss
+
+-- Logarithm and higher polylogarithms
+#check Polylog.eventually_alternating
+#check Polylog.eventually_symmetric
+#check Polylog.even_weight_count
+#check Polylog.sqrt_count_real
+#check Polylog.density_one
+#check Polylog.residual_limit
+#check Polylog.higher_limit
+#check Polylog.X_mul_derivative
+#check Polylog.logarithm_discriminant_resultant
+#check Polylog.logarithm_norm_identity
+#check Polylog.logarithm_discriminant_roots_of_unity
+#check Polylog.Two.odd_square_symmetric
+#print axioms Polylog.sqrt_count_real
+#print axioms Polylog.even_weight_count
+#print axioms Polylog.higher_limit
+#print axioms Polylog.logarithm_discriminant_roots_of_unity
+#print axioms Polylog.Two.odd_square_symmetric
+
+-- These two statements retain PolylogPrimes as an explicit hypothesis
+#check Polylog.residual_log
+#check Polylog.higher_log
+
+-- Fourier certificates and unconditional computable upper endpoint
+#check Fourier26.exists_law
+#check Fourier26.four_prime_iff
+#check Alphabet.Upper.word_spec
+#check Alphabet.Upper.word_visits
+#print axioms Fourier26.four_prime_iff
+#print axioms Alphabet.Upper.word_spec
+
+-- Remaining probability inputs for full bounded-alphabet conclusions
+#print Alphabet.FourPrimeEstimate
+#print Alphabet.UniformEstimate
+#check Alphabet.proposition_2_12
+#check Alphabet.proposition_2_13
+#check Alphabet.uniform_ae_zero
+
+-- Rational-family irreducibility: no implicit claim of full symmetric groups
+#check Tail.positive_irreducible_iff
+#check Tail.reduced_irreducible_prime_power
+#check Tail.positive_of_edges_iff
+#check Tail.positive_eleven_iff
+#check Tail.positive_three_iff
+#check Tail.small_multiplier_irreducible_iff
+#check Tail.small_multiplier_irreducible_density
+#check Tail.signed_cubics
+#check Tail.positive_frequency
+#check Tail.signed_frequency
+#print axioms Tail.small_multiplier_irreducible_iff
+
+-- Arithmetic ingredients for the remaining rational-family group proof
+#check Tail.swan
+#check Tail.swan_quotient
+#check Tail.Swan.valuation
+#check Tail.orbitField_eq_inf
+#check Tail.orbitField_relative_degree
+#check Tail.ThreeTerm.inertia
+#check Tail.symmetric_label_of_orbitField_degree_one
+#check Tail.three_halves_bound
+#check Tail.two_power_quadratic
+#print axioms Tail.ThreeTerm.inertia
+#print axioms Tail.symmetric_label_of_orbitField_degree_one
+#print axioms Tail.two_power_quadratic

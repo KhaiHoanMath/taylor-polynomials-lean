@@ -17,11 +17,32 @@ open Reciprocal
 /-- The modulus `Q = lcm(b rad(b), 6)` in the paper. -/
 def modulus (b : ℕ) : ℕ := Nat.lcm (b * ∏ p ∈ b.primeFactors, p) 6
 
+/-- Both primes dividing six occur in the quotient Q / b.
+If a prime already divides b, its additional copy comes from rad(b). -/
+theorem six_mul_dvd_modulus {b : ℕ} (hb : 2 ≤ b) : 6 * b ∣ modulus b := by
+  have hbQ : b * (∏ p ∈ b.primeFactors, p) ∣ modulus b := Nat.dvd_lcm_left _ _
+  have h₆ : 6 ∣ modulus b := Nat.dvd_lcm_right _ _
+  obtain ⟨k, hk⟩ := dvd_trans (dvd_mul_right b _) hbQ
+  rw [hk] at hbQ h₆ ⊢
+  have hrad := Nat.dvd_of_mul_dvd_mul_left (by omega : 0 < b) hbQ
+  have divides (p : ℕ) (hp : p.Prime) (hp₆ : p ∣ 6) : p ∣ k := by
+    rcases hp.dvd_mul.mp (dvd_trans hp₆ h₆) with hd | hd
+    · exact dvd_trans (dvd_prod_of_mem (fun q => q)
+        (Nat.mem_primeFactors.mpr ⟨hp, hd, by omega⟩)) hrad
+    · exact hd
+  have hk₆ : 6 ∣ k := (show Nat.Coprime 2 3 by decide).mul_dvd_of_dvd_of_dvd
+    (divides 2 Nat.prime_two (by decide)) (divides 3 Nat.prime_three (by decide))
+  rw [mul_comm 6]
+  exact Nat.mul_dvd_mul_left b hk₆
+
 theorem le_modulus {b : ℕ} (hb : 2 ≤ b) : b ≤ modulus b := by
   have hpos : 0 < b * ∏ p ∈ b.primeFactors, p :=
     Nat.mul_pos (by omega) (prod_pos fun p hp => (Nat.prime_of_mem_primeFactors hp).pos)
   exact Nat.le_of_dvd (Nat.lcm_pos hpos (by decide))
     (dvd_trans (dvd_mul_right _ _) (Nat.dvd_lcm_left _ _))
+
+theorem six_mul_le_modulus {b : ℕ} (hb : 2 ≤ b) : 6 * b ≤ modulus b :=
+  Nat.le_of_dvd (lt_of_lt_of_le (by omega) (le_modulus hb)) (six_mul_dvd_modulus hb)
 
 variable (F : Type*) [Field F] [NumberField F]
 
@@ -43,7 +64,7 @@ theorem ramificationBound_le {n : ℕ} (hn : 1 ≤ n) (hF : UnramifiedAbove F n)
 
 /-- The exact threshold `N(a,b,C,F)` in the paper. -/
 noncomputable def threshold (a : ℤ) (b : ℕ) (C : ℝ) : ℕ :=
-  ⌈max (Real.exp (max 60 (modulus b : ℝ)))
+  ⌈max (Real.exp (max 60 ((modulus b : ℝ) / 5)))
     (100 * max (max (max 3 (a.natAbs : ℝ)) b) (max (C + 1) (ramificationBound F)))⌉₊
 
 private theorem exp_sixty : (2 : ℝ) ^ 80 ≤ Real.exp 60 := by
@@ -70,7 +91,9 @@ theorem threshold_spec {a : ℤ} {b n : ℕ} {C : ℝ} (hb : 2 ≤ b) (hC : 0 �
   rw [threshold, Nat.ceil_le, max_le_iff] at hn
   obtain ⟨he, hh⟩ := hn
   have h₁ := exp_sixty.trans ((Real.exp_monotone (le_max_left _ _)).trans he)
-  have hb' : (b : ℝ) ≤ modulus b := by exact_mod_cast le_modulus hb
+  have hb' : (b : ℝ) ≤ (modulus b : ℝ) / 5 := by
+    rw [le_div_iff₀ (by norm_num : (0:ℝ) < 5)]
+    exact_mod_cast (show b * 5 ≤ modulus b by have := six_mul_le_modulus hb; omega)
   have h₂ := (pow_le_pow_left₀ (by positivity) (hb'.trans (le_max_right 60 _)) 4).trans
     ((exp_fourth (le_max_left _ _)).trans he)
   let H := max (max (max 3 (a.natAbs : ℝ)) b) (max (C + 1) (ramificationBound F))
@@ -131,4 +154,3 @@ theorem Binomial.eventually_irreducible_B (h : a.natAbs.Coprime b) (hb : 2 ≤ b
   exact Binomial.irreducible_B_of_threshold F h hb hn
 
 end TaylorGalois
-

@@ -1,6 +1,6 @@
 # Proof guide for the five main theorems
 
-The reference is Khai-Hoan Nguyen-Dang, *Galois groups of Taylor polynomials: prescriptions and arithmetic families*, dated 24 October 2026. The proofs follow the conclusions of the manuscript. Several use a different argument, particularly for specialization, prime selection, alternating containment and the exceptional count. The [statement audit](Statements.lean) prints the formal hypotheses and the definitions of the bundled conclusions.
+The reference is Khai-Hoan Nguyen-Dang, *Galois groups of Taylor polynomials: prescriptions and arithmetic families*, including the revision of 13 December 2026. The [December coverage report](DECEMBER.md) records the added proofs and the remaining hypotheses; the sections below explain the five main theorem arguments. The proofs follow the conclusions of the manuscript. Several use a different argument, particularly for specialization, prime selection, alternating containment and the exceptional count. The [statement audit](Statements.lean) prints the formal hypotheses and the definitions of the bundled conclusions.
 
 [Letters](../TaylorGalois/Letters.lean) numbers the roots by `Fin n` and transports the images to subgroups of its permutation group. This checks the cardinalities separately from the permutation identities. In degree one the alternating and symmetric subgroups coincide. The rational classification in D uses implications in that degree and gives both equivalences [from degree two onward](../TaylorGalois/InertiaAll.lean).
 
@@ -46,7 +46,7 @@ For a rational radius $R>0$ and precision $k$, [the disk approximation](../Taylo
 The parameter is in lowest terms and $b\ge 2$. The [threshold](../TaylorGalois/PrimeSupplyThreshold.lean) is exactly
 
 $$
-\left\lceil\max\left\{\exp(\max(60,\operatorname{lcm}(b\,\operatorname{rad}(b),6))),
+\left\lceil\max\left\{\exp(\max(60,\operatorname{lcm}(b\,\operatorname{rad}(b),6)/5)),
 100\max(3,|a|,b,C+1,R_F)\right\}\right\rceil .
 $$
 
@@ -76,7 +76,11 @@ $$
 |P|^3 |D|^2 \le 6 |D| (H^3 + 16R^2 |D|).
 $$
 
-Eventually $|P|^3\ge192R^2$, giving $|D|\ll(1+\log n)^3$. For fixed $d,\delta,t$ there are at most two choices of degree, one for each sign. Also $t=O(\sqrt n)$. [Summing the interval bounds](../TaylorGalois/CountFieldSieveGlobal.lean) yields $O(\sqrt X(1+\log X)^3)$. This implies the asserted bound for every positive $\varepsilon$. In [SieveWindow](../TaylorGalois/SieveWindow.lean) the constant is quantified before the entire array of multipliers.
+Eventually $|P|^3\ge192R^2$, giving $|D|\ll(1+\log n)^3$. This is the original cubic estimate, retained for compatibility.
+
+The December proof keeps the factor $|d|^{-1/2}$ in the number of degrees represented by a class. [SieveWeightedMoment](../TaylorGalois/SieveWeightedMoment.lean) inserts a squared divisor weight into the second moment. Its harmonic mass at primes gives an extra logarithmic factor in the comparison, which [SieveSmall](../TaylorGalois/SieveSmall.lean) uses to bound the number of classes with $|d|\le(1+\log_2 n)^6$ by a constant. For larger classes, the cubic count and the weight $|d|^{-1/2}$ cancel the logarithmic powers. [WeightedClassBound](../TaylorGalois/WeightedClassBound.lean) proves the resulting bounded weighted sum, including the $19/20$ success condition.
+
+[The sharp local count](../TaylorGalois/SieveSharpLocal.lean) and [globalization](../TaylorGalois/CountFieldSieveGlobal.lean) now yield $O(\sqrt X)$. [`Reciprocal.theorem_B_sharp`](../TaylorGalois/SieveSharpMain.lean) assembles classification, the integer and real sharp counts, and limiting frequencies. Its constants are quantified before the entire multiplier array. No Brun–Titchmarsh or Siegel–Walfisz estimate is assumed in this formal proof of the sharp count.
 
 ### Half-integral sections
 

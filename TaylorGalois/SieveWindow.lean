@@ -34,7 +34,7 @@ theorem Witness.size (w : Witness a b n p j) (ha : a.natAbs ≤ n) : p ≤ (b+1)
 theorem Witness.extend (w : Witness a b n p j) {m : ℕ} (h : n ≤ m) (hp : m < p) :
     Witness a b m p j := ⟨w.prime,hp,w.b_unit,w.pos,w.le.trans h,w.special⟩
 
-private theorem many {S : Finset ℕ} (hn : b+1 ≤ n)
+theorem count_of_prime_product {S : Finset ℕ} (hn : b+1 ≤ n)
     (h : 2^(n/1024) < ∏ p ∈ S, p) (hu : ∀ p ∈ S, p ≤ (b+1)*n) :
     n ≤ 2048*(Nat.log 2 n + 1)*S.card := by
   have ht := (Nat.lt_pow_succ_log_self (by decide : 1 < 2) n).le
@@ -84,7 +84,7 @@ theorem uniform_windows (ha : a ≠ 0) (hb : b ≠ 0) (hs : OddSupply a b ⌊C�
     obtain ⟨j,w,-⟩ := (hp _ h).2
     exact ⟨w.prime,w.size ha'⟩
   intro u hu
-  refine hwin P hp' (many hb' hl fun p h => (hp' _ h).2) u
+  refine hwin P hp' (count_of_prime_product hb' hl fun p h => (hp' _ h).2) u
     (fun m h => (hu m (by have := (mem_Icc.mp h).1; omega)).1)
     (fun m h => hg u hu m (hn.trans (mem_Icc.mp h).1)) ?_
   intro m hm p h

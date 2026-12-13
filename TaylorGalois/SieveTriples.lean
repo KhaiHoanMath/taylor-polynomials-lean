@@ -52,6 +52,16 @@ private theorem in_orders {a b c p q r : ℕ} (ha : a.Prime) (hb : b.Prime)
 /-- The distinct three-prime products used for amplification. -/
 def triples (P : Finset ℕ) := (P ×ˢ (P ×ˢ P)).image prod3
 
+private theorem card_triple_fiber {P : Finset ℕ} (hp : ∀ p ∈ P, p.Prime)
+    {x : ℕ} (hx : x ∈ triples P) :
+    ((P ×ˢ (P ×ˢ P)).filter (fun t => prod3 t = x)).card ≤ 6 := by
+  obtain ⟨⟨p,q,r⟩,h,rfl⟩ := mem_image.mp hx
+  simp only [mem_product] at h
+  refine le_trans (card_le_card ?_) (card_orders p q r)
+  rintro ⟨a,b,c⟩ ht
+  simp only [mem_filter, mem_product] at ht
+  exact in_orders (hp _ ht.1.1) (hp _ ht.1.2.1) (hp _ h.1) (hp _ h.2.1) (hp _ h.2.2) ht.2
+
 theorem card_triples {P : Finset ℕ} (hp : ∀ p ∈ P, p.Prime) :
     P.card ^ 3 ≤ 6 * (triples P).card := by
   let U := P ×ˢ (P ×ˢ P)
@@ -60,14 +70,25 @@ theorem card_triples {P : Finset ℕ} (hp : ∀ p ∈ P, p.Prime) :
     _ = U.card := by simp [U, pow_succ, mul_assoc]
     _ = _ := card_eq_sum_card_fiberwise hm
     _ ≤ ∑ _ ∈ triples P, 6 := by
-      refine sum_le_sum fun x hx => ?_
-      obtain ⟨⟨p,q,r⟩,h,rfl⟩ := mem_image.mp hx
-      simp only [mem_product] at h
-      refine le_trans (card_le_card ?_) (card_orders p q r)
-      rintro ⟨a,b,c⟩ ht
-      simp only [mem_filter, U, mem_product] at ht
-      exact in_orders (hp _ ht.1.1) (hp _ ht.1.2.1) (hp _ h.1) (hp _ h.2.1) (hp _ h.2.2) ht.2
+      exact sum_le_sum fun _ hx => card_triple_fiber hp hx
     _ = _ := by simp [mul_comm]
+
+/-- Every product occurs at most six times in the ordered sum, even
+when one or more of the primes are repeated. -/
+theorem sum_ordered_triples_le {P : Finset ℕ} (hp : ∀ p ∈ P, p.Prime)
+    (w : ℕ → ℤ) (hw : ∀ x, 0 ≤ w x) :
+    (∑ p ∈ P, ∑ q ∈ P, ∑ r ∈ P, w (p*(q*r))) ≤ 6 * ∑ x ∈ triples P, w x := by
+  let U := P ×ˢ (P ×ˢ P)
+  have hm : ∀ t ∈ U, prod3 t ∈ triples P := fun _ ht => mem_image_of_mem _ ht
+  calc
+    _ = ∑ t ∈ U, w (prod3 t) := by simp only [U, sum_product, prod3]
+    _ = ∑ x ∈ triples P, ∑ _ ∈ U.filter (fun t => prod3 t = x), w x :=
+      (sum_fiberwise_of_maps_to' hm w).symm
+    _ ≤ _ := by
+      rw [mul_sum]
+      refine sum_le_sum fun x hx => ?_
+      rw [sum_const, nsmul_eq_mul]
+      exact mul_le_mul_of_nonneg_right (by exact_mod_cast card_triple_fiber hp hx) (hw x)
 
 theorem triples_subset {P : Finset ℕ} {H : ℕ} (hp : ∀ p ∈ P, p < H) :
     triples P ⊆ range (H^3) := by
