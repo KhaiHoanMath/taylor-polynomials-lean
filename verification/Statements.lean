@@ -344,3 +344,62 @@ open TaylorGalois
 #print axioms Tail.signed_irreducible_iff
 #print axioms Tail.signed_symmetric_iff
 #print axioms Tail.signed_frequency_unconditional
+
+-- Uniform large-gap irreducibility, including noncoprime cores
+#check Tail.integralReduced_irreducible_large_gap
+#check Tail.reduced_irreducible_large_gap
+#check Tail.core_irreducible_large_gap
+#check Tail.positive_large_gap_iff
+#check Tail.positive_irreducible_density
+#print axioms Tail.core_irreducible_large_gap
+#print axioms Tail.positive_irreducible_density
+
+-- Exact ramification and ordinary-Minkowski obstructions
+#check Tail.ramification_of_prime_norm
+#check Tail.positive_prime_ramified_root
+#check Tail.positive_prime_constant_discr
+#check Tail.inertia_root_orbit_card
+#check Tail.three_power_discr_lower
+#check Tail.five_power_discr_lower
+#check Tail.three_power_le_four
+#check Tail.subfield_prime_power_exponent_le
+#check Tail.symmetric_of_prime_three_orbit
+#check Tail.symmetric_of_prime_five_orbit
+#check Tail.positive_two_symmetric_iff
+#check Tail.positive_two_frequency
+#check Tail.positive_two_nine_symmetric_iff
+#check Tail.positive_two_symmetric_iff_nonexceptional
+#check Tail.positive_two_frequency_valuation_ne_one
+#check Tail.positive_multiplier_four_symmetric_iff
+#check Tail.positive_multiplier_four_frequency
+#print axioms Tail.positive_two_symmetric_iff
+#print axioms Tail.positive_two_frequency
+#print axioms Tail.positive_two_nine_symmetric_iff
+#print axioms Tail.positive_two_frequency_valuation_ne_one
+#print axioms Tail.positive_multiplier_four_symmetric_iff
+#print axioms Tail.positive_multiplier_four_frequency
+#print axioms Tail.positive_prime_ramified_root
+#check Inertia.exists_wild_character
+#print axioms Inertia.exists_wild_character
+
+-- Unconditional probability ingredients and one explicit endpoint word
+#check Alphabet.constantTwoWord_endpoint
+#check RandomPolynomial.positive_law_remainder_mixing
+#check RandomPolynomial.polynomial_large_sieve
+#check RandomPolynomial.fourPrime_farey_normalized
+#check RandomPolynomial.fourPrime_farey_cutoff_long
+#check RandomPolynomial.jointRemainderProbability_intervalFourier
+#check RandomPolynomial.jointRemainderProbability_interval_discrepancy
+#print axioms Alphabet.constantTwoWord_endpoint
+#print axioms RandomPolynomial.positive_law_remainder_mixing
+#print axioms RandomPolynomial.polynomial_large_sieve
+#print axioms RandomPolynomial.fourPrime_farey_cutoff_long
+#print axioms RandomPolynomial.jointRemainderProbability_intervalFourier
+#print axioms RandomPolynomial.jointRemainderProbability_interval_discrepancy
+
+-- The reduced half-integral appendix cutoff through degree 1,036,784
+#check Reciprocal.half_group_of_reduced_threshold_checked
+#check Reciprocal.PolynomialWeights.group_at_half_appendix_bound_checked
+#check Binomial.half_classification_of_reduced_threshold_checked
+#print axioms Reciprocal.PolynomialWeights.group_at_half_appendix_bound_checked
+#print axioms Binomial.half_classification_of_reduced_threshold_checked

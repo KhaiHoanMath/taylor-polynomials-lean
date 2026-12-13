@@ -6,6 +6,8 @@ Lean 4 proofs of **Theorems A–E** of Khai-Hoan Nguyen-Dang, *Galois groups of 
 
 The [December coverage report](verification/DECEMBER.md) distinguishes complete proofs from results with explicit remaining hypotheses. **Arbitrary logarithmic savings are now unconditional in Lean**, both the positive family `(1+X^k)/(1-X)` and signed family `(2X^k-1)/(1-X)` have their complete symmetric-group classifications for `n ≥ k ≥ 1`, and the general-denominator polynomial-weight group theorem has the manuscript's explicit cutoff. The entire revised manuscript is **not yet fully formalized**: the random-polynomial input for the full bounded-alphabet theorem, the remaining larger-multiplier Galois cases and effective starting-degree refinements remain open.
 
+The noncyclotomic core is now proved irreducible for **every positive multiplier `N` once `n ≥ 8k`**, with a cutoff independent of `N`. The full positive section is irreducible exactly in the coprime degrees beyond this cutoff, so its irreducibility density is `φ(k)/k`. The [large-gap proof note](verification/LARGE_GAP.md) explains the coefficient-energy argument.
+
 The [proof guide](verification/REVIEW.md) explains how the formal arguments fit together and where they differ from the paper. The [statement audit](verification/Statements.lean) exposes the hypotheses, the definitions of the conclusions and the axiom dependencies.
 
 The [validation record](verification/VALIDATION.md) reports the successful full build, all-source axiom audit, executable examples and independent arithmetic checks for this update.
@@ -46,12 +48,17 @@ The groups act on the roots in a splitting field or an algebraic closure. [Lette
 | Rational 2-adic obstruction for logarithmic odd-square degrees | Complete outside the specified dyadic interval | [PolylogTwo](TaylorGalois/PolylogTwo.lean) |
 | Polynomial weights and losses of witness primes | Eventual group and sharp-count conclusions complete; exact effective scope in the report | [PrimeSupplyCorollaries](TaylorGalois/PrimeSupplyCorollaries.lean), [PrimeSupplyBudgetMain](TaylorGalois/PrimeSupplyBudgetMain.lean), [SliceMain](TaylorGalois/SliceMain.lean) |
 | Polynomial-weight group theorem at the general appendix cutoff | Complete for every denominator $b\ge2$, with the $100J$ prefix term | [PrimeSupplyBudgetPolynomialTail](TaylorGalois/PrimeSupplyBudgetPolynomialTail.lean) |
-| Reduced half-integral cutoff | Complete for prime-unit rows and binomial sections with $n<3000$; larger degrees and polynomial tails with excluded witness primes remain | [HalfFiniteGroup](TaylorGalois/HalfFiniteGroup.lean), [HalfFiniteBinomial](TaylorGalois/HalfFiniteBinomial.lean) |
+| Reduced half-integral cutoff | Complete through degree 1,036,784 for prime-unit rows, binomial classification and polynomial tails with excluded witness primes; the infinite range remains | [HalfBlockConclusions](TaylorGalois/HalfBlockConclusions.lean), [HalfBlockBinomial](TaylorGalois/HalfBlockBinomial.lean) |
 | Four-prime Fourier test | Exact optimal alphabet length $26$, positive laws and strict margins proved | [FourierKernel](TaylorGalois/FourierKernel.lean) |
 | Uniform-law Fourier test for every $L\ge35$ | Complete with margin $199/200$; the probability corollary uses `FourPrimeEstimate L` | [FourierUniform](TaylorGalois/FourierUniform.lean), [AlphabetUniform](TaylorGalois/AlphabetUniform.lean) |
 | Computable upper other-frequency endpoint, preserving any prefix | Complete for every nonempty alphabet and every characteristic-zero field | [BoundedAlphabetUpper](TaylorGalois/BoundedAlphabetUpper.lean) |
+| Computable lower other-frequency endpoint | Complete for every alphabet containing 2, over every number field; the constant-2 word does not prescribe an arbitrary prefix | [AlphabetProbabilityEndpoint](TaylorGalois/AlphabetProbabilityEndpoint.lean) |
+| Finite-field random-polynomial mixing and large-sieve ingredients | Unconditional Fourier inversion, exponential fixed-modulus mixing, Farey separation and the four-prime normalized Fourier cutoff bound; full probability theorem remains | [RandomPolynomialMixing](TaylorGalois/RandomPolynomialMixing.lean), [RandomFourPrimeAverage](TaylorGalois/RandomFourPrimeAverage.lean), [proof and scope note](verification/RANDOM_POLYNOMIALS.md) |
 | Rational-family irreducibility for general $N$ and inertia ingredients | Prime, prime-power and edge criteria, specified examples, Swan formula and local/tower arithmetic proved; the specified larger-$N$ group cases remain | [TailIrreducible](TaylorGalois/TailIrreducible.lean), [TailTrinomialInertia](TaylorGalois/TailTrinomialInertia.lean), [TailDyadicObstruction](TaylorGalois/TailDyadicObstruction.lean) |
+| Uniform large-gap irreducibility for all positive multipliers | Complete: the entire noncyclotomic core is irreducible for `n ≥ 8k`; the full-section irreducibility density is `φ(k)/k` for every `N,k > 0` | [TailLargeGap](TaylorGalois/TailLargeGap.lean) |
 | Positive rational family $N=1$ | Complete for every $n\ge k\ge1$: group $S_n$ exactly when $\gcd(n+1,k)=1$, with unconditional frequency triple $(\varphi(k)/k,0,1-\varphi(k)/k)$ | [TailPositiveFull](TaylorGalois/TailPositiveFull.lean) |
+| Multiplier $N=2$, even $k>0$ with $v_3(k)\ne1$ | Complete for `n > 5(k-1)`, improved to `n > 4(k-1)` when $9\mid k$: group $S_n$ exactly in the coprime degrees, with the unconditional totient frequency triple | [TailTwoGroup](TaylorGalois/TailTwoGroup.lean), [TailTwoNineGroup](TaylorGalois/TailTwoNineGroup.lean) |
+| Multiplier $N=4$, even $k>0$ with $5\nmid k$ | Complete for `n > 63(k-1)`: group $S_n$ exactly in the coprime degrees, with the unconditional totient frequency triple | [TailFourGroup](TaylorGalois/TailFourGroup.lean) |
 | Signed rational family | Complete for every $n\ge k\ge1$: irreducibility and group $S_n$ exactly when $\gcd(n+1,k)=1$ and $(n,k)\notin\{(6,2),(6,5)\}$; unconditional totient frequency | [SchinzelFull](TaylorGalois/SchinzelFull.lean), [TailSignedFull](TaylorGalois/TailSignedFull.lean) |
 | Signed rational family with $n+1=2^r$, $r\ge2$, and odd $k\le n$ | Irreducibility and full symmetric group complete | [TailSignedPowerTwo](TaylorGalois/TailSignedPowerTwo.lean), [TailSignedSymmetric](TaylorGalois/TailSignedSymmetric.lean) |
 
@@ -64,7 +71,7 @@ The $O(\sqrt X/(1+\log X)^B)$ statements in [LogSavingComplete](TaylorGalois/Log
 * [`effective_interval`](TaylorGalois/EffectiveFrequency.lean) realizes the exact frequency cluster set $\{(t,0,1-t):\alpha\le t\le\beta\}$ from two rational sequences converging to the endpoints.
 * [`evaluate`](TaylorGalois/CountFieldEnumerate.lean) returns a rational lower approximation with error at most $1/(N+1)$. [`vanishes`](TaylorGalois/CountFieldDecision.lean) uses the finite congruences to detect a zero constant.
 
-The [executable examples](verification/Examples.lean) include a certificate over $\mathbb Q(\sqrt2)$, two deliberately invalid inputs, and sample multiplication tables.
+The [executable examples](verification/Examples.lean) include a certificate over $\mathbb Q(\sqrt2)$, two deliberately invalid inputs, sample multiplication tables, large-gap cores with and without a cyclotomic factor, and the new multiplier-two and multiplier-four group criteria.
 
 ## Reproducing the checks
 
@@ -76,6 +83,8 @@ cd taylor-polynomials-lean
 lake exe cache get
 python3 verification/check_imports.py
 python3 verification/check_analytic_sources.py
+python3 verification/generate_uniform_witnesses.py
+python3 verification/generate_half_blocks.py
 lake build
 lake env lean verification/Audit.lean
 lake env lean verification/Statements.lean
@@ -83,7 +92,7 @@ lake env lean verification/Examples.lean
 python3 verification/check_tables.py
 ```
 
-[GitHub Actions](.github/workflows/lean.yml) downloads the cache for the imported mathlib modules. The [source coverage check](verification/check_imports.py) ensures every project module is included in the build and audit. The [audit](verification/Audit.lean) checks the transitive axioms of all declarations originating in the project modules, including private and generated declarations. It permits only `propext`, `Classical.choice` and `Quot.sound`. Hypotheses of conditional results are visible in their types. The [Python checks](verification/check_tables.py) are independent of the Lean proofs and use only the standard library. CI also reproduces the [uniform Fourier witnesses](verification/generate_uniform_witnesses.py) byte for byte; their mathematical validity is separately proved by kernel reduction in Lean.
+[GitHub Actions](.github/workflows/lean.yml) downloads the cache for the imported mathlib modules. The [source coverage check](verification/check_imports.py) ensures every project module is included in the build and audit. The [audit](verification/Audit.lean) checks the transitive axioms of all declarations originating in the project modules, including private and generated declarations. It permits only `propext`, `Classical.choice` and `Quot.sound`. Hypotheses of conditional results are visible in their types. The [Python checks](verification/check_tables.py) are independent of the Lean proofs and use only the standard library. CI also reproduces the [uniform Fourier witnesses](verification/generate_uniform_witnesses.py) and [half-integral prime certificates](verification/generate_half_blocks.py) byte for byte; their mathematical validity is separately proved by kernel reduction in Lean.
 
 ## Related developments
 

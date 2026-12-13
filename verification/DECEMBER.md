@@ -204,15 +204,19 @@ $$
 
 Here `H_prefix` bounds the numerator and denominator of every prefix coefficient. The tail-index argument forces witness indices to occur after the prefix, removing the earlier stronger condition `|a|+bJ ≤ n`. The theorem concerns the original Taylor section and all denominator branches. A second theorem, `group_at_tailThreshold`, gives an elementary alternative threshold based on `2^80` and `b^4`.
 
-[HalfFiniteGroup](../TaylorGalois/HalfFiniteGroup.lean) proves the reduced half-integral cutoff
+[HalfBlockConclusions](../TaylorGalois/HalfBlockConclusions.lean) proves the reduced half-integral cutoff
 
 $$
 n\ge\left\lceil\max\{100|a|,2C,R_F\}\right\rceil
 $$
 
-throughout **`n < 3000`**, for every odd numerator, every nonnegative margin `C`, and every number field, provided the nonzero row multipliers are `p`-adic units at every prime `p > n+C`. [HalfFiniteCertificates](../TaylorGalois/HalfFiniteCertificates.lean) uses 130 prime-pair bands, 12 singleton coprime-index certificates, and 14 two-prime bands. These cover the 45,000 admissible `(a,n)` pairs. [HalfFiniteBinomial](../TaylorGalois/HalfFiniteBinomial.lean) additionally proves both alternating/symmetric classification equivalences for the binomial sections in that range.
+throughout **`n ≤ 1,036,784`**, for every odd numerator, every nonnegative margin `C`, and every number field, provided the nonzero row multipliers are `p`-adic units at every prime `p > n+C`. [HalfBlockBinomial](../TaylorGalois/HalfBlockBinomial.lean) proves both alternating/symmetric classification equivalences for the binomial sections throughout the same range.
 
-**Remaining:** the reduced half-integral cutoff for unit rows and binomial sections in degrees `n ≥ 3000`; replacement of the general base cutoff by the manuscript's `N₂` in the `b=2` polynomial-weight theorem; and the explicit onset of the numerical-loss theorem in `SliceMain`. The prime-unit hypothesis of `HalfFiniteGroup` does not automatically cover the possible losses of witness primes for polynomial tails, even within the finite range. The finite-range theorem also does not assert the missing quantitative prime-distribution estimate. These limitations do not affect the unconditional eventual conclusions or their sharp counts.
+The polynomial-weight theorem `group_at_half_appendix_bound_checked` also replaces the general base cutoff by `halfThreshold F a 0` in that finite range, retaining the terms `100J`, `100D`, `100|K|`, `100(d+2)^2`, `100(d+1)H(A)` and `100H_prefix`. It handles prime exclusions from the leading value and the bounds needed for the finite prefix; it does not assume that these polynomial tails satisfy the stronger prime-unit hypothesis.
+
+The proof combines the earlier initial-range certificates with 73 geometric degree blocks and four prime residue classes modulo 12. The new block data contain 10,540 smooth-difference prime pairs, with disjoint endpoints within each block and residue collection, and 2,708 short-window prime entries. Each block supplies two irreducibility witnesses and all required inertia tests after the permitted exclusions. [generate_half_blocks.py](generate_half_blocks.py) constructs the candidate data. Lean proves the primality and all arithmetic checks by ordinary kernel reduction, including the soundness of the finite trial-divisor basis; no primality oracle or native-code axiom is used.
+
+**Remaining:** the reduced half-integral cutoff beyond degree 1,036,784 for unit rows, binomial sections and polynomial-weight tails; and the explicit onset of the numerical-loss theorem in `SliceMain`. The finite certificates do not assert the missing infinite quantitative prime-distribution estimate. These limitations do not affect the unconditional eventual conclusions or their sharp counts.
 
 ## 5. Bounded positive coefficients
 
@@ -230,11 +234,61 @@ $$
 
 The program searches a decidable inequality involving a totient ratio and appends complementary blocks. It stops at the first stage covering the requested coefficient. It uses no Galois decision algorithm or probability hypothesis. This theorem establishes the upper endpoint, with no assertion about the lower endpoint.
 
+### An unconditional lower endpoint and random-polynomial ingredients
+
+[AlphabetProbabilityEndpoint](../TaylorGalois/AlphabetProbabilityEndpoint.lean)
+proves that the computable constant-2 word has radius one and limiting
+other-frequency zero over every number field, for every alphabet of
+length at least two. Over the rationals every positive-degree row has
+full symmetric group. This endpoint does not prescribe an arbitrary
+finite prefix, so it does not supply the lower-density step needed in
+the full category and oscillation constructions.
+
+The new `Random` modules prove these inputs without `FourPrimeEstimate`:
+
+- finite Fourier inversion for independent weighted sums, including exact
+  joint polynomial-remainder identities over arbitrary positive integer
+  moduli and their nontrivial-character discrepancy bounds;
+- a strict scalar Fourier contraction for every positive interval law
+  modulo a fixed positive integer;
+- for every monic modulus polynomial with unit constant coefficient,
+  error at most `β^(n/d)` in each prescribed remainder probability,
+  with the same `β < 1` for all such polynomials of degree `d`;
+- injection of reduced proper fractions of denominator degree `d`
+  into their first `2d` reciprocal-series coefficients, and the
+  corresponding finite-field polynomial large-sieve inequality;
+- the actual manuscript Fourier test implies the shifted single-prime
+  normalized estimate `(199/200)^(2d)`;
+- four-field weighted iteration and CRT identities giving the actual normalized bound
+  `210^(max(D-M,0)) * (199/200)^(2*min(D,M))` for length `n ≥ 2M`,
+  where `D` is the largest of the four denominator degrees.
+
+The main declarations are
+`RandomPolynomial.positive_law_remainder_mixing`,
+`RandomPolynomial.polynomial_large_sieve`,
+`RandomPolynomial.fourPrime_farey_normalized`, and
+`RandomPolynomial.fourPrime_farey_cutoff_long`. The last bound is
+`(199/200)^(2D)` when `n ≥ 2D`. The primes are ordered together with their
+denominator degrees; the theorem includes the necessary coprimalities and
+product `210`. These formalize concrete Fourier and averaging ingredients
+of Bary-Soroker–Koukoulopoulos–Kozma. The [random-polynomial proof note](RANDOM_POLYNOMIALS.md)
+records the precise finite sum and its relation to the remaining probability theorem.
+
 ### The remaining random-polynomial theorem
 
 For `L ≥ 26` and every number field, `Alphabet.proposition_2_12` proves the full measure/category conclusion **assuming `FourPrimeEstimate L`**. The input is the one-degree probability estimate of Bary-Soroker, Koukoulopoulos and Kozma, [Theorem 8 and (2.9)](https://arxiv.org/pdf/2007.14567). The new `uniform_ae_zero_of_fourPrime` in [AlphabetUniform](../TaylorGalois/AlphabetUniform.lean) proves the uniform-law conclusion for `L ≥ 35` from that same input. `uniformEstimate_of_fourPrime` also supplies the legacy global `UniformEstimate` interface. Thus the uniform Fourier calculation is complete; the random-polynomial probability theorem remains to be formalized.
 
 The effective zero-frequency and full-oscillation constructions retain that same probability input. The non-enumerability result in `AlphabetPromise` is proved for two explicit template families of partial-recursive codes. Its transfer to an arbitrary numbering of programs additionally requires a computable compiler and an evaluation-correctness hypothesis. The current project does not silently supply those coding assumptions.
+
+The exact joint-divisor formulas are proved in
+[RandomJointDivisors](../TaylorGalois/RandomJointDivisors.lean) and
+[RandomJointPhases](../TaylorGalois/RandomJointPhases.lean). They retain
+the dependence between reductions of the same coefficient vector.
+Discharging `FourPrimeEstimate` still requires identifying these quotient
+characters with reciprocal-series fractions, regrouping by reduced
+denominator, and completing the asymptotic assembly, factor-degree sieve
+and permutation-group argument. The new constant-2 endpoint does not
+replace those measure and prescribed-prefix conclusions.
 
 ## 6. Rational families and the inertia argument
 
@@ -247,6 +301,24 @@ For `positive N k n`, the generating function is `(1+N X^k)/(1-X)`, so the termi
 - The general valuation criterion is proved with the original length `n+1-k` and the stated additional degree inequality.
 - `h_{11,4}` is irreducible exactly in even degrees from degree 6, including the boundary sextic; `h_{3,4}` has the analogous assertion from degree 4.
 - [TailIrreducibleSmallMultipliers](../TaylorGalois/TailIrreducibleSmallMultipliers.lean) proves the exact irreducibility equivalence for every `N` in `{2,3,4,6,8,16}`, every positive even `k`, and every `n ≥ k`. Its density theorem counts irreducibility and gives `phi(k)/k`.
+
+### Uniform large-gap irreducibility for every positive multiplier
+
+[TailLargeGap](../TaylorGalois/TailLargeGap.lean) proves
+`core_irreducible_large_gap` for every `N,k > 0` and `n ≥ 8k`.
+This is the complete noncyclotomic quotient by `X^gcd(k,n+1)-1`,
+including noncoprime degrees. `positive_large_gap_iff` identifies
+irreducibility of the full section with `gcd(k,n+1)=1` in that range,
+and `positive_irreducible_density` proves the density `phi(k)/k` for
+every positive multiplier.
+
+The eight `LargeGap` modules prove a reciprocal-product rigidity
+criterion specialized to `1+N*X^k` and `-(N+1)`. A completion of squares
+leaves a coefficient-energy allowance of exactly two, giving a
+truncation threshold `4k+1` and the final cutoff `n ≥ 8k` independent
+of `N`. The [proof note](LARGE_GAP.md) gives the argument and its
+relationship to Sawin–Shusterman–Stoll. No large-gap irreducibility
+hypothesis is retained.
 
 ### Complete positive-family classification for `N=1`
 
@@ -269,6 +341,61 @@ $$
 This completes the positive `N=1` family in `thm:powers2`, including `k=1`, odd indices and even section degrees. It does not assert the analogous group classification for arbitrary terminal coefficient `N+1`.
 
 The new arithmetic resolves the quadratic boundary left by the strict discriminant bound. [TailDyadicObstruction](../TaylorGalois/TailDyadicObstruction.lean) excludes a nontrivial orbit field when it has an unramified dyadic prime: the sole possible quadratic field is generated by a square root of `-1`, and its primes over 2 ramify. Simple roots in reduction supply the required unramified prime in the odd-index cases with `k>1`. For `k=1`, [TailTotalRamification](../TaylorGalois/TailTotalRamification.lean) obtains total ramification from an integral element of absolute norm 2 whose power at the field degree belongs to the ideal `(2)`. [TailDyadicObstructionRamified](../TaylorGalois/TailDyadicObstructionRamified.lean) shows that the quadratic boundary would force the relative different to have odd absolute norm and hence absolute ramification index at most 2. [TailFirstIndex](../TaylorGalois/TailFirstIndex.lean) applies this contradiction in higher degrees and handles the low degrees directly.
+
+### Multiplier two, except indices of exact three-adic valuation one
+
+[TailTwoGroup](../TaylorGalois/TailTwoGroup.lean) proves
+`positive_two_symmetric_iff`: for every positive even `k` with `3 ∤ k`
+and every `n > 5*(k-1)`, the section of `(1+2*X^k)/(1-X)` has full
+symmetric group exactly when `gcd(k,n+1)=1`. Its
+`positive_two_frequency` proves the unconditional triple
+`(phi(k)/k,0,1-phi(k)/k)`.
+
+The proof constructs a prime in the root field of exact ramification
+index `n+1-k` from a generator of norm of absolute value three. The
+inertia orbit has this exact size, and the simple reduction root
+`-1` supplies a fixed root. Inertia away from three generates a normal
+subgroup of transpositions. Its orbit field has discriminant `3^e`
+with exponent at most its degree; the ordinary Minkowski bound limits
+that degree to five. Every proper normal block has at most `k-1`
+roots, contradicting `n > 5*(k-1)`. No local-field factorization,
+Galois-group conclusion, or analytic estimate is assumed.
+
+[TailTwoNineGroup](../TaylorGalois/TailTwoNineGroup.lean) also proves
+`positive_two_nine_symmetric_iff` for every positive even `k` with
+`9 ∣ k`, at the sharper cutoff `n > 4*(k-1)`. In this branch Swan's
+two valuations are again distinct. A signature-sensitive Minkowski
+estimate excludes degree five and bounds the orbit-field degree by
+four. The block-divisibility argument does not require an inertia-fixed
+root: a proper block is either too small, or its number of translates
+divides both the odd long orbit and its complement `k-1`. The only
+possible remaining block count is three, which cannot divide `k-1`.
+
+The combined theorem `positive_two_symmetric_iff_nonexceptional`
+takes `(¬3 ∣ k) ∨ 9 ∣ k` and the common cutoff `n > 5*(k-1)`.
+`positive_two_frequency_valuation_ne_one` gives the unconditional
+totient frequency triple for every positive even `k` with `v₃(k) ≠ 1`.
+Thus the multiplier-two part of `rem:katz-small-prime-tails` remains
+open exactly for the indices with `v₃(k)=1` in this formalization.
+The equal-valuation cancellation in that branch is not covered by
+the new Swan calculation.
+
+### Multiplier four, for even indices prime to five
+
+[TailFourGroup](../TaylorGalois/TailFourGroup.lean) proves
+`positive_multiplier_four_symmetric_iff`: for every positive even `k`
+with `5 ∤ k` and every `n > 63*(k-1)`, the section of
+`(1+4*X^k)/(1-X)` has full symmetric group exactly when
+`gcd(k,n+1)=1`. The theorem `positive_multiplier_four_frequency`
+gives the unconditional triple `(phi(k)/k,0,1-phi(k)/k)`.
+
+Here the prime of exact ramification index is above five. The simple
+reduction root is again `-1`, and the other inertia groups act as
+identities or transpositions. The orbit field has discriminant `5^e`
+with exponent at most its degree. An explicit ordinary-Minkowski
+estimate bounds that degree by 63; the normal-block argument then
+gives the stated cutoff. The indices divisible by five remain outside
+this theorem.
 
 ### Complete signed-family classification
 
@@ -305,11 +432,19 @@ This identity remains valid when `Q(1)=0`. [TailSwanValuation](../TaylorGalois/T
 
 [TailTrinomial](../TaylorGalois/TailTrinomial.lean) proves the at-most-one-double-root assertion in reduction for coprime positive exponents and nonzero reduced coefficients. [TailTrinomialInertia](../TaylorGalois/TailTrinomialInertia.lean) passes to the actual inertia image on the roots of monic integral factors separable over the rationals, at primes not dividing `a*b`: the entire image is trivial or generated by one transposition.
 
+[InertiaWildCharacter](../TaylorGalois/InertiaWildCharacter.lean) proves
+that the kernel of the actual cotangent inertia character is a group
+of prime-power order in the residue characteristic, and that its
+quotient is cyclic of order prime to that characteristic. It also
+proves that a normal `p`-subgroup fixes an ambient orbit whose size is
+prime to `p`. These structural results do not yet assemble the
+remaining multiplier-three or multiplier-eleven classifications.
+
 [TailOrbit](../TaylorGalois/TailOrbit.lean) identifies the orbit field with the intersection of the root field and the fixed field of the normal subgroup, and proves the degree identities. For an irreducible rational polynomial, [TailOrbitAction](../TaylorGalois/TailOrbitAction.lean) concludes full symmetric root action if that orbit field is rational and the specified normal generators act as identities or swaps.
 
 [TailMinkowski](../TaylorGalois/TailMinkowski.lean) proves the strict discriminant-exponent inequality `3*(r-1) < 2*e` whenever the absolute field discriminant divides `2^e` and `r>1`. [TailMinkowskiQuadratic](../TaylorGalois/TailMinkowskiQuadratic.lean) finishes the borderline classification: if also `e ≤ r`, then `r=2`, the field discriminant is `-4`, and a square root of `-1` generates the field.
 
-**Remaining:** the larger-`N` group cases stated in `prop:katz-three-four` and `rem:katz-small-prime-tails`; and general eventual irreducibility based on the large-gap theorem. The general-`N` theorem `positive_frequency` in [TailFrequencies](../TaylorGalois/TailFrequencies.lean) retains its eventual-symmetry hypothesis; `positive_frequency_unconditional` discharges it for `N=1`. The signed frequency theorem is now unconditional for every positive `k`. The irreducibility densities for other values of `N` alone do not establish their Galois-group frequencies. The unrestricted multiplier-frequency assertion in `rem:katz-multipliers` is a question in the manuscript, not an established theorem awaiting formalization.
+**Remaining:** the group cases in `prop:katz-three-four`, and the parts of `rem:katz-small-prime-tails` outside the multiplier-two and multiplier-four subfamilies just proved. General eventual irreducibility is now proved with the uniform cutoff above. The general-`N` theorem `positive_frequency` in [TailFrequencies](../TaylorGalois/TailFrequencies.lean) retains its eventual-symmetry hypothesis; the complete `N=1` theorem and the stated `N=2,4` subfamilies discharge it. The signed frequency theorem is unconditional for every positive `k`. The irreducibility densities for other values of `N` alone do not establish their Galois-group frequencies. The unrestricted multiplier-frequency assertion in `rem:katz-multipliers` is a question in the manuscript, not an established theorem awaiting formalization.
 
 ## Reproduction
 

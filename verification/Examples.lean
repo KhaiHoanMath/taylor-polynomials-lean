@@ -158,3 +158,53 @@ example : Fourier26.FourierTest (fun _ : Fin 1000000 => (1000000:ℝ)⁻¹) := b
   exact Fourier26.Uniform.fourierTest (by decide)
 
 end ContinuationChecks
+
+namespace LargeGapChecks
+open TaylorGalois
+
+-- Final coefficient 36 has valuation two at both of its prime divisors,
+-- while the long segment has even length: the earlier edge criteria do
+-- not supply this example. The uniform large-gap proof does.
+example : Irreducible (Tail.positive 35 3 24) := by
+  apply (Tail.positive_large_gap_iff (by decide) (by decide) (by decide)).mpr
+  decide
+
+-- The entire core is irreducible even when a cyclotomic factor is present.
+example : Irreducible (Tail.core 35 3 26) :=
+  Tail.core_irreducible_large_gap (by decide) (by decide) (by decide)
+
+example : ¬ Irreducible (Tail.positive 35 3 26) := by
+  rw [Tail.positive_large_gap_iff (by decide) (by decide) (by decide)]
+  decide
+
+example : Alphabet.rate ℚ (Alphabet.constantTwoWord (L := 2) (by decide)) 1000 = 0 :=
+  Alphabet.constantTwoWord_rate (by decide) _
+
+-- The multiplier-two group theorem includes its first permitted degree.
+example : Means.symmetric (Tail.positive 2 2 6) :=
+  Tail.positive_two_symmetric (by decide) (by decide) (by decide) (by decide) (by decide)
+
+example : ¬ Means.symmetric (Tail.positive 2 4 17) := by
+  rw [Tail.positive_two_symmetric_iff (by decide) (by decide) (by decide) (by decide)]
+  decide
+
+-- An index divisible by nine uses the new block-divisibility argument.
+example : Means.symmetric (Tail.positive 2 18 70) :=
+  Tail.positive_two_nine_symmetric
+    (by decide) (by decide) (by decide) (by decide) (by decide)
+
+example : Means.symmetric (Tail.positive 4 2 64) :=
+  Tail.positive_multiplier_four_symmetric
+    (by decide) (by decide) (by decide) (by decide) (by decide)
+
+example : ¬ Means.symmetric (Tail.positive 4 2 65) := by
+  rw [Tail.positive_multiplier_four_symmetric_iff
+    (by decide) (by decide) (by decide) (by decide)]
+  decide
+
+-- The new finite range includes an odd degree above one million.
+example : Central.image (Binomial.B ((1 : ℚ)/2) 1000001) = ⊤ :=
+  (Binomial.half_group_checked ℚ (a := 1) (by decide) (by decide)
+    (by decide) (by decide) (Inertia.unramified_rat _)).2.2 (by decide)
+
+end LargeGapChecks

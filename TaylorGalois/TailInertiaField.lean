@@ -86,15 +86,15 @@ theorem orbitField_not_dvd_discr (H : Subgroup Gal(L/ℚ)) [H.Normal] (β : L)
   exact (mem_fixedField_iff H (x : L)).mp
     (orbitField_le_fixed H β x.property) σ (hH J hJ hpJ hσ)
 
-/-- An integral nonzero discriminant having no odd prime divisor is
-an absolute power of two. -/
-theorem discr_two_power (E : Type*) [Field E] [NumberField E]
-    (hu : ∀ p : ℕ, p.Prime → p ≠ 2 → ¬ (p : ℤ) ∣ NumberField.discr E) :
-    ∃ e : ℕ, (NumberField.discr E).natAbs = 2^e := by
-  refine ⟨(NumberField.discr E).natAbs.factorization 2,
+/-- A nonzero field discriminant supported at one prime is an
+absolute power of that prime. -/
+theorem discr_prime_power (E : Type*) [Field E] [NumberField E] (q : ℕ)
+    (hu : ∀ p : ℕ, p.Prime → p ≠ q → ¬ (p : ℤ) ∣ NumberField.discr E) :
+    ∃ e : ℕ, (NumberField.discr E).natAbs = q^e := by
+  refine ⟨(NumberField.discr E).natAbs.factorization q,
     Nat.eq_pow_of_factorization_eq_single (Int.natAbs_ne_zero.mpr (discr_ne_zero E)) ?_⟩
   ext p
-  by_cases he : p = 2
+  by_cases he : p = q
   · subst p
     simp
   rw [Finsupp.single_eq_of_ne he]
@@ -102,6 +102,23 @@ theorem discr_two_power (E : Type*) [Field E] [NumberField E]
   · apply Nat.factorization_eq_zero_of_not_dvd
     simpa only [← Int.natCast_dvd] using hu p hp he
   · exact Nat.factorization_eq_zero_of_not_prime _ hp
+
+/-- An integral nonzero discriminant having no odd prime divisor is
+an absolute power of two. -/
+theorem discr_two_power (E : Type*) [Field E] [NumberField E]
+    (hu : ∀ p : ℕ, p.Prime → p ≠ 2 → ¬ (p : ℤ) ∣ NumberField.discr E) :
+    ∃ e : ℕ, (NumberField.discr E).natAbs = 2^e :=
+  discr_prime_power E 2 hu
+
+/-- Inertia outside one exceptional prime removes every other prime
+from the discriminant of the orbit field. -/
+theorem orbitField_discr_prime_power (H : Subgroup Gal(L/ℚ)) [H.Normal] (β : L)
+    (q : ℕ)
+    (hH : ∀ (p : ℕ), p.Prime → p ≠ q → ∀ (J : Ideal (𝓞 L)),
+      J.IsPrime → (p : 𝓞 L) ∈ J → J.inertia Gal(L/ℚ) ≤ H) :
+    ∃ e : ℕ, (NumberField.discr (orbitField H β)).natAbs = q^e := by
+  apply discr_prime_power
+  exact fun p hp he => orbitField_not_dvd_discr H β hp (hH p hp he)
 
 theorem orbitField_discr_two_power (H : Subgroup Gal(L/ℚ)) [H.Normal] (β : L)
     (hH : ∀ (p : ℕ), p.Prime → p ≠ 2 → ∀ (J : Ideal (𝓞 L)),

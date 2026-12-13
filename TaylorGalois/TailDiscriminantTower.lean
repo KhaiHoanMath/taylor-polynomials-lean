@@ -134,4 +134,49 @@ theorem subfield_degree_one_of_discr_bound (E : Type*) [Field E] [NumberField E]
     omega
   exact two_power_bound E (by rw [he]) hbound
 
+/-- The tower formula preserves an upper bound of one on the
+discriminant exponent divided by degree, for any exceptional prime. -/
+theorem subfield_prime_power_exponent_le (E : Type*) [Field E] [NumberField E]
+    [Algebra E K] (pb : PowerBasis ℚ K) (hi : IsIntegral ℤ pb.gen)
+    (p : ℕ) [Fact p.Prime]
+    (he : ∃ e : ℕ, (NumberField.discr E).natAbs = p^e)
+    (hv : padicValRat p (minpoly ℚ pb.gen).discr ≤ finrank ℚ K) :
+    ∃ e : ℕ, (NumberField.discr E).natAbs = p^e ∧ e ≤ finrank ℚ E := by
+  obtain ⟨e,he⟩ := he
+  refine ⟨e, he, ?_⟩
+  have hd := field_discr_pow_dvd (K := K) E
+  rw [he, ← pow_mul] at hd
+  have hle := (padicValNat_dvd_iff_le
+    (Int.natAbs_ne_zero.mpr (NumberField.discr_ne_zero K))).mp hd
+  have hpol := integral_powerBasis_valuation pb hi p
+  have ht := Module.finrank_mul_finrank ℚ E K
+  have hs : 0 < finrank E K := Module.finrank_pos
+  have hb : e * finrank E K ≤ finrank ℚ K := by
+    exact_mod_cast (show ((e * finrank E K : ℕ) : ℤ) ≤ finrank ℚ K from
+      (by exact_mod_cast hle : ((e * finrank E K : ℕ) : ℤ) ≤
+        padicValNat p (NumberField.discr K).natAbs).trans (hpol.trans hv))
+  nlinarith
+
+/-- The ordinary Minkowski bound makes a subfield supported only at
+three have degree at most five under the same exponent bound. -/
+theorem subfield_degree_le_five_of_discr_bound (E : Type*) [Field E] [NumberField E]
+    [Algebra E K] (pb : PowerBasis ℚ K) (hi : IsIntegral ℤ pb.gen)
+    (he : ∃ e : ℕ, (NumberField.discr E).natAbs = 3^e)
+    (hv : padicValRat 3 (minpoly ℚ pb.gen).discr ≤ finrank ℚ K) :
+    finrank ℚ E ≤ 5 := by
+  let : Fact (Nat.Prime 3) := ⟨by decide⟩
+  obtain ⟨e, he, hb⟩ := subfield_prime_power_exponent_le E pb hi 3 he hv
+  exact three_power_le E (by rw [he]) hb
+
+/-- The explicit root-discriminant bound at five gives a uniform
+degree bound for every corresponding orbit field. -/
+theorem subfield_degree_le_sixtythree_of_discr_bound (E : Type*) [Field E] [NumberField E]
+    [Algebra E K] (pb : PowerBasis ℚ K) (hi : IsIntegral ℤ pb.gen)
+    (he : ∃ e : ℕ, (NumberField.discr E).natAbs = 5^e)
+    (hv : padicValRat 5 (minpoly ℚ pb.gen).discr ≤ finrank ℚ K) :
+    finrank ℚ E ≤ 63 := by
+  let : Fact (Nat.Prime 5) := ⟨by decide⟩
+  obtain ⟨e, he, hb⟩ := subfield_prime_power_exponent_le E pb hi 5 he hv
+  exact five_power_le E (by rw [he]) hb
+
 end TaylorGalois.Tail

@@ -46,3 +46,27 @@ These are imported dependencies, not new proofs authored by this project. The lo
 [SchinzelFull](../TaylorGalois/SchinzelFull.lean) and its supporting modules give a new Lean formalization of the coprime signed-quotient argument in A. Schinzel, *Solution d'un problème de K. Zarankiewicz sur les suites de puissances consécutives de nombres irrationnels*, Colloquium Mathematicum **9** (1962), 291–296, [doi:10.4064/cm-9-2-291-296](https://doi.org/10.4064/cm-9-2-291-296), together with the correction, **12** (1964), 289, [doi:10.4064/cm-12-2-289](https://doi.org/10.4064/cm-12-2-289). The original paper and correction were both checked. The coefficient identities in the exceptional six-term analysis are proved directly in Lean, including the sign affected by the correction.
 
 The proof uses Thomas Browning's Mathlib criterion `Polynomial.irreducible_of_mirror` and the mirror/trinomial infrastructure, under Mathlib's Apache-2.0 license. The new contribution is the coefficient-square dichotomy, symbolic support-parity classification, exceptional sign calculation, quotient–mirror coprimality, and assembly for the actual signed Taylor sections. [TailSignedFull](../TaylorGalois/TailSignedFull.lean) combines this with the local Galois argument to prove the exact irreducibility and symmetric-group classifications and unconditional frequency formula.
+
+## The positive large-gap argument
+
+The `LargeGap` modules follow the reciprocal-product and coefficient-norm
+method in W. Sawin, M. Shusterman and M. Stoll, *Irreducibility of
+polynomials with a large gap*, Acta Arithmetica **192** (2020), 111–139,
+Section 4, [doi:10.4064/aa180526-12-6](https://doi.org/10.4064/aa180526-12-6),
+[arXiv:1803.10811](https://arxiv.org/abs/1803.10811). The specialized
+two-unit coefficient-energy estimate, the uniform cutoff `n ≥ 8k`,
+and the application to the entire noncyclotomic core are proved here.
+No Schinzel or large-gap theorem is retained as an assumption. The
+final irreducibility step uses Mathlib's proved
+`Polynomial.irreducible_of_mirror`. [LARGE_GAP.md](LARGE_GAP.md) explains
+the argument and its correspondence with the Lean modules.
+
+## Random-polynomial Fourier and sieve ingredients
+
+The `Random` modules give Lean proofs of finite Fourier inversion,
+power-basis mixing, rational-function separation, polynomial large-sieve
+bounds and four-field averaging steps. Their mathematical reference is
+Sections 5–6 of the Bary-Soroker–Koukoulopoulos–Kozma paper cited above.
+These are ingredients of the input theorem; `FourPrimeEstimate` itself
+remains an explicit hypothesis of the full measure and category
+conclusions. No theorem from that paper is supplied as a new axiom.

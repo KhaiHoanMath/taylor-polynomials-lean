@@ -35,6 +35,10 @@ jobs:
         run: |
           python3 verification/generate_uniform_witnesses.py
           git diff --exit-code -- TaylorGalois/FourierUniformData.lean TaylorGalois/FourierUniformCertificate.lean
+      - name: Reproduce the half-integral prime certificates
+        run: |
+          python3 verification/generate_half_blocks.py
+          git diff --exit-code -- TaylorGalois/HalfBlockCertificates*.lean
       - name: Verify complete source coverage
         run: python3 verification/check_imports.py
       - name: Verify pinned analytic sources
