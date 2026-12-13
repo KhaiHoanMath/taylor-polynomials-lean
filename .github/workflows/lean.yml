@@ -10,7 +10,7 @@ concurrency:
 jobs:
   verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 180
     env:
       LEAN_NUM_THREADS: 1
     steps:
@@ -43,6 +43,10 @@ jobs:
         run: python3 verification/check_analytic_sources.py
       - name: Verify adapted local-different sources
         run: python3 verification/check_local_different.py
+      - name: Verify pinned Poitou--Odlyzko sources
+        run: python3 verification/check_odlyzko.py
+      - name: Check the general local-different proof
+        run: lake build TaylorGalois.LocalDifferent.Generic
       - name: Check the entire library
         run: lake build
       - name: Audit transitive axioms

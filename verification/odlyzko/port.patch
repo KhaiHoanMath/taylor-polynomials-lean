@@ -1,0 +1,2217 @@
+--- upstream/FLT/Slop/Odlyzko/CompletedZeta/ClassDecomposition.lean
++++ TaylorGalois/Odlyzko/CompletedZeta/ClassDecomposition.lean
+@@ -5,8 +5,8 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.CompletedZeta.FundamentalConeSeries
+-public import FLT.Slop.Odlyzko.DedekindZeta.IdealSeries
++public import TaylorGalois.Odlyzko.CompletedZeta.FundamentalConeSeries
++public import TaylorGalois.Odlyzko.DedekindZeta.IdealSeries
+ public import Mathlib.Data.Fintype.BigOperators
+ 
+ /-! TODO: Add doc-string. -/
+--- upstream/FLT/Slop/Odlyzko/CompletedZeta/ClassRepresentatives.lean
++++ TaylorGalois/Odlyzko/CompletedZeta/ClassRepresentatives.lean
+@@ -5,7 +5,7 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.CompletedZeta.PrincipalClass
++public import TaylorGalois.Odlyzko.CompletedZeta.PrincipalClass
+ 
+ /-! TODO: Add doc-string. -/
+ 
+--- upstream/FLT/Slop/Odlyzko/CompletedZeta/ClassThetaCenter.lean
++++ TaylorGalois/Odlyzko/CompletedZeta/ClassThetaCenter.lean
+@@ -5,8 +5,8 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.CompletedZeta.ClassThetaRadial
+-public import FLT.Slop.Odlyzko.CompletedZeta.LogarithmicMellinHalfIntegral
++public import TaylorGalois.Odlyzko.CompletedZeta.ClassThetaRadial
++public import TaylorGalois.Odlyzko.CompletedZeta.LogarithmicMellinHalfIntegral
+ 
+ /-! TODO: Add doc-string. -/
+ 
+--- upstream/FLT/Slop/Odlyzko/CompletedZeta/ClassThetaCenteredClassInvariant.lean
++++ TaylorGalois/Odlyzko/CompletedZeta/ClassThetaCenteredClassInvariant.lean
+@@ -5,7 +5,7 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.CompletedZeta.ClassThetaCenteredFractionalContinuation
++public import TaylorGalois.Odlyzko.CompletedZeta.ClassThetaCenteredFractionalContinuation
+ 
+ /-! TODO: Add doc-string. -/
+ 
+--- upstream/FLT/Slop/Odlyzko/CompletedZeta/ClassThetaCenteredContinuation.lean
++++ TaylorGalois/Odlyzko/CompletedZeta/ClassThetaCenteredContinuation.lean
+@@ -5,7 +5,7 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.CompletedZeta.ClassThetaCenteredIntegral
++public import TaylorGalois.Odlyzko.CompletedZeta.ClassThetaCenteredIntegral
+ 
+ /-! TODO: Add doc-string. -/
+ 
+--- upstream/FLT/Slop/Odlyzko/CompletedZeta/ClassThetaCenteredFractionalContinuation.lean
++++ TaylorGalois/Odlyzko/CompletedZeta/ClassThetaCenteredFractionalContinuation.lean
+@@ -5,7 +5,7 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.CompletedZeta.ClassThetaCenteredHolomorphy
++public import TaylorGalois.Odlyzko.CompletedZeta.ClassThetaCenteredHolomorphy
+ 
+ /-! TODO: Add doc-string. -/
+ 
+--- upstream/FLT/Slop/Odlyzko/CompletedZeta/ClassThetaCenteredHolomorphy.lean
++++ TaylorGalois/Odlyzko/CompletedZeta/ClassThetaCenteredHolomorphy.lean
+@@ -5,7 +5,7 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.CompletedZeta.ClassThetaCenteredRepresentative
++public import TaylorGalois.Odlyzko.CompletedZeta.ClassThetaCenteredRepresentative
+ public import Mathlib.Analysis.Calculus.ParametricIntegral
+ 
+ /-! TODO: Add doc-string. -/
+--- upstream/FLT/Slop/Odlyzko/CompletedZeta/ClassThetaCenteredIntegral.lean
++++ TaylorGalois/Odlyzko/CompletedZeta/ClassThetaCenteredIntegral.lean
+@@ -5,8 +5,8 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.CompletedZeta.ClassThetaCenteredReflection
+-public import FLT.Slop.Odlyzko.CompletedZeta.ClassThetaIntegral
++public import TaylorGalois.Odlyzko.CompletedZeta.ClassThetaCenteredReflection
++public import TaylorGalois.Odlyzko.CompletedZeta.ClassThetaIntegral
+ 
+ /-! TODO: Add doc-string. -/
+ 
+--- upstream/FLT/Slop/Odlyzko/CompletedZeta/ClassThetaCenteredReflection.lean
++++ TaylorGalois/Odlyzko/CompletedZeta/ClassThetaCenteredReflection.lean
+@@ -5,7 +5,7 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.CompletedZeta.ClassThetaCenter
++public import TaylorGalois.Odlyzko.CompletedZeta.ClassThetaCenter
+ 
+ /-! TODO: Add doc-string. -/
+ 
+--- upstream/FLT/Slop/Odlyzko/CompletedZeta/ClassThetaCenteredRepresentative.lean
++++ TaylorGalois/Odlyzko/CompletedZeta/ClassThetaCenteredRepresentative.lean
+@@ -5,7 +5,7 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.CompletedZeta.ClassThetaCenteredContinuation
++public import TaylorGalois.Odlyzko.CompletedZeta.ClassThetaCenteredContinuation
+ 
+ /-! TODO: Add doc-string. -/
+ 
+--- upstream/FLT/Slop/Odlyzko/CompletedZeta/ClassThetaCenteredVerticalBound.lean
++++ TaylorGalois/Odlyzko/CompletedZeta/ClassThetaCenteredVerticalBound.lean
+@@ -5,7 +5,7 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.CompletedZeta.ClassThetaCenteredHolomorphy
++public import TaylorGalois.Odlyzko.CompletedZeta.ClassThetaCenteredHolomorphy
+ 
+ @[expose] public section
+ 
+--- upstream/FLT/Slop/Odlyzko/CompletedZeta/ClassThetaIntegral.lean
++++ TaylorGalois/Odlyzko/CompletedZeta/ClassThetaIntegral.lean
+@@ -5,9 +5,9 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.CompletedZeta.ClassRepresentatives
+-public import FLT.Slop.Odlyzko.CompletedZeta.ShapeMellinTranslation
+-public import FLT.Slop.Odlyzko.CompletedZeta.TotallyComplex
++public import TaylorGalois.Odlyzko.CompletedZeta.ClassRepresentatives
++public import TaylorGalois.Odlyzko.CompletedZeta.ShapeMellinTranslation
++public import TaylorGalois.Odlyzko.CompletedZeta.TotallyComplex
+ 
+ /-! TODO: Add doc-string. -/
+ 
+--- upstream/FLT/Slop/Odlyzko/CompletedZeta/ClassThetaPoisson.lean
++++ TaylorGalois/Odlyzko/CompletedZeta/ClassThetaPoisson.lean
+@@ -5,8 +5,8 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.CompletedZeta.ClassThetaIntegral
+-public import FLT.Slop.Odlyzko.CompletedZeta.TraceDualClass
++public import TaylorGalois.Odlyzko.CompletedZeta.ClassThetaIntegral
++public import TaylorGalois.Odlyzko.CompletedZeta.TraceDualClass
+ 
+ /-! TODO: Add doc-string. -/
+ 
+--- upstream/FLT/Slop/Odlyzko/CompletedZeta/ClassThetaRadial.lean
++++ TaylorGalois/Odlyzko/CompletedZeta/ClassThetaRadial.lean
+@@ -5,8 +5,8 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.CompletedZeta.ClassThetaPoisson
+-public import FLT.Slop.Odlyzko.CompletedZeta.UnitSlabRadial
++public import TaylorGalois.Odlyzko.CompletedZeta.ClassThetaPoisson
++public import TaylorGalois.Odlyzko.CompletedZeta.UnitSlabRadial
+ 
+ /-! TODO: Add doc-string. -/
+ 
+--- upstream/FLT/Slop/Odlyzko/CompletedZeta/ComplexPlaceIntegral.lean
++++ TaylorGalois/Odlyzko/CompletedZeta/ComplexPlaceIntegral.lean
+@@ -5,7 +5,7 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.CompletedZeta.GammaFactor
++public import TaylorGalois.Odlyzko.CompletedZeta.GammaFactor
+ public import Mathlib.Analysis.MellinTransform
+ public import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+ public import Mathlib.MeasureTheory.Integral.Pi
+--- upstream/FLT/Slop/Odlyzko/CompletedZeta/ConeGaussianIntegral.lean
++++ TaylorGalois/Odlyzko/CompletedZeta/ConeGaussianIntegral.lean
+@@ -5,8 +5,8 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.CompletedZeta.FundamentalConeSeries
+-public import FLT.Slop.Odlyzko.CompletedZeta.UnitAveragedGaussian
++public import TaylorGalois.Odlyzko.CompletedZeta.FundamentalConeSeries
++public import TaylorGalois.Odlyzko.CompletedZeta.UnitAveragedGaussian
+ 
+ /-! TODO: Add doc-string. -/
+ 
+--- upstream/FLT/Slop/Odlyzko/CompletedZeta/ConeGaussianInterchange.lean
++++ TaylorGalois/Odlyzko/CompletedZeta/ConeGaussianInterchange.lean
+@@ -5,7 +5,7 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.CompletedZeta.ConeGaussianIntegral
++public import TaylorGalois.Odlyzko.CompletedZeta.ConeGaussianIntegral
+ 
+ /-! TODO: Add doc-string. -/
+ 
+--- upstream/FLT/Slop/Odlyzko/CompletedZeta/ConeGaussianRadial.lean
++++ TaylorGalois/Odlyzko/CompletedZeta/ConeGaussianRadial.lean
+@@ -5,8 +5,8 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.CompletedZeta.ConeGaussianInterchange
+-public import FLT.Slop.Odlyzko.CompletedZeta.UnitDecomposition
++public import TaylorGalois.Odlyzko.CompletedZeta.ConeGaussianInterchange
++public import TaylorGalois.Odlyzko.CompletedZeta.UnitDecomposition
+ 
+ /-! TODO: Add doc-string. -/
+ 
+--- upstream/FLT/Slop/Odlyzko/CompletedZeta/Expansion.lean
++++ TaylorGalois/Odlyzko/CompletedZeta/Expansion.lean
+@@ -5,8 +5,8 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.CompletedZeta.LogDeriv
+-public import FLT.Slop.Odlyzko.CompletedZeta.TotallyComplex
++public import TaylorGalois.Odlyzko.CompletedZeta.LogDeriv
++public import TaylorGalois.Odlyzko.CompletedZeta.TotallyComplex
+ 
+ /-! TODO: Add doc-string. -/
+ 
+--- upstream/FLT/Slop/Odlyzko/CompletedZeta/FractionalShapeTheta.lean
++++ TaylorGalois/Odlyzko/CompletedZeta/FractionalShapeTheta.lean
+@@ -5,7 +5,7 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.CompletedZeta.ShapeCovolume
++public import TaylorGalois.Odlyzko.CompletedZeta.ShapeCovolume
+ 
+ /-! TODO: Add doc-string. -/
+ 
+--- upstream/FLT/Slop/Odlyzko/CompletedZeta/FunctionalEquation.lean
++++ TaylorGalois/Odlyzko/CompletedZeta/FunctionalEquation.lean
+@@ -5,7 +5,7 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.CompletedZeta.ClassThetaCenteredClassInvariant
++public import TaylorGalois.Odlyzko.CompletedZeta.ClassThetaCenteredClassInvariant
+ 
+ /-! TODO: Add doc-string. -/
+ 
+--- upstream/FLT/Slop/Odlyzko/CompletedZeta/FunctionalEquationLogDeriv.lean
++++ TaylorGalois/Odlyzko/CompletedZeta/FunctionalEquationLogDeriv.lean
+@@ -5,8 +5,8 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.CompletedZeta.FunctionalEquation
+-public import FLT.Slop.Odlyzko.CompletedZeta.Xi
++public import TaylorGalois.Odlyzko.CompletedZeta.FunctionalEquation
++public import TaylorGalois.Odlyzko.CompletedZeta.Xi
+ 
+ /-! TODO: Add doc-string. -/
+ 
+--- upstream/FLT/Slop/Odlyzko/CompletedZeta/FundamentalConeSeries.lean
++++ TaylorGalois/Odlyzko/CompletedZeta/FundamentalConeSeries.lean
+@@ -5,8 +5,8 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.DedekindZeta.Convergence
+-public import FLT.Slop.Odlyzko.DedekindZeta.FiniteFiberSeries
++public import TaylorGalois.Odlyzko.DedekindZeta.Convergence
++public import TaylorGalois.Odlyzko.DedekindZeta.FiniteFiberSeries
+ public import Mathlib.NumberTheory.LSeries.Linearity
+ public import Mathlib.NumberTheory.NumberField.CanonicalEmbedding.FundamentalCone
+ 
+--- upstream/FLT/Slop/Odlyzko/CompletedZeta/GammaFactor.lean
++++ TaylorGalois/Odlyzko/CompletedZeta/GammaFactor.lean
+@@ -5,7 +5,7 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.CompletedZeta.Defs
++public import TaylorGalois.Odlyzko.CompletedZeta.Defs
+ public import Mathlib.Analysis.Calculus.LogDeriv
+ public import Mathlib.Analysis.SpecialFunctions.Gamma.Digamma
+ 
+--- upstream/FLT/Slop/Odlyzko/CompletedZeta/GammaVerticalNorm.lean
++++ TaylorGalois/Odlyzko/CompletedZeta/GammaVerticalNorm.lean
+@@ -5,7 +5,7 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.CompletedZeta.GammaFactor
++public import TaylorGalois.Odlyzko.CompletedZeta.GammaFactor
+ public import Mathlib.Analysis.SpecialFunctions.Gamma.Beta
+ public import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
+ 
+--- upstream/FLT/Slop/Odlyzko/CompletedZeta/IdealElementDecomposition.lean
++++ TaylorGalois/Odlyzko/CompletedZeta/IdealElementDecomposition.lean
+@@ -5,7 +5,7 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.CompletedZeta.ConeGaussianRadial
++public import TaylorGalois.Odlyzko.CompletedZeta.ConeGaussianRadial
+ 
+ /-! TODO: Add doc-string. -/
+ 
+--- upstream/FLT/Slop/Odlyzko/CompletedZeta/IdealThetaUnfolding.lean
++++ TaylorGalois/Odlyzko/CompletedZeta/IdealThetaUnfolding.lean
+@@ -5,7 +5,7 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.CompletedZeta.IdealElementDecomposition
++public import TaylorGalois.Odlyzko.CompletedZeta.IdealElementDecomposition
+ 
+ /-! TODO: Add doc-string. -/
+ 
+--- upstream/FLT/Slop/Odlyzko/CompletedZeta/LogDeriv.lean
++++ TaylorGalois/Odlyzko/CompletedZeta/LogDeriv.lean
+@@ -5,7 +5,7 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.CompletedZeta.Defs
++public import TaylorGalois.Odlyzko.CompletedZeta.Defs
+ public import Mathlib.Analysis.Calculus.LogDeriv
+ 
+ /-! TODO: Add doc-string. -/
+--- upstream/FLT/Slop/Odlyzko/CompletedZeta/LogarithmicMellinHalfIntegral.lean
++++ TaylorGalois/Odlyzko/CompletedZeta/LogarithmicMellinHalfIntegral.lean
+@@ -5,8 +5,8 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.CompletedZeta.ShapeMellinTranslation
+-public import FLT.Slop.Odlyzko.CompletedZeta.UnitSlabRadialIntegral
++public import TaylorGalois.Odlyzko.CompletedZeta.ShapeMellinTranslation
++public import TaylorGalois.Odlyzko.CompletedZeta.UnitSlabRadialIntegral
+ 
+ /-! TODO: Add doc-string. -/
+ 
+--- upstream/FLT/Slop/Odlyzko/CompletedZeta/PrincipalClass.lean
++++ TaylorGalois/Odlyzko/CompletedZeta/PrincipalClass.lean
+@@ -5,7 +5,7 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.CompletedZeta.ClassDecomposition
++public import TaylorGalois.Odlyzko.CompletedZeta.ClassDecomposition
+ 
+ /-! TODO: Add doc-string. -/
+ 
+--- upstream/FLT/Slop/Odlyzko/CompletedZeta/RadialKernelFormula.lean
++++ TaylorGalois/Odlyzko/CompletedZeta/RadialKernelFormula.lean
+@@ -5,7 +5,7 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.CompletedZeta.IdealThetaUnfolding
++public import TaylorGalois.Odlyzko.CompletedZeta.IdealThetaUnfolding
+ public import Mathlib.MeasureTheory.Function.LpSpace.InfiniteSum
+ public import Mathlib.MeasureTheory.Integral.DominatedConvergence
+ 
+--- upstream/FLT/Slop/Odlyzko/CompletedZeta/RightHalfPlane.lean
++++ TaylorGalois/Odlyzko/CompletedZeta/RightHalfPlane.lean
+@@ -5,9 +5,9 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.CompletedZeta.Expansion
+-public import FLT.Slop.Odlyzko.DedekindZeta.PrimePowerExpansion
+-public import FLT.Slop.Odlyzko.DedekindZeta.RightHalfPlane
++public import TaylorGalois.Odlyzko.CompletedZeta.Expansion
++public import TaylorGalois.Odlyzko.DedekindZeta.PrimePowerExpansion
++public import TaylorGalois.Odlyzko.DedekindZeta.RightHalfPlane
+ 
+ /-! TODO: Add doc-string. -/
+ 
+--- upstream/FLT/Slop/Odlyzko/CompletedZeta/ShapeCovolume.lean
++++ TaylorGalois/Odlyzko/CompletedZeta/ShapeCovolume.lean
+@@ -5,8 +5,8 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.CompletedZeta.ShapeTheta
+-public import FLT.Slop.Odlyzko.Theta.TraceCovolume
++public import TaylorGalois.Odlyzko.CompletedZeta.ShapeTheta
++public import TaylorGalois.Odlyzko.Theta.TraceCovolume
+ 
+ /-! TODO: Add doc-string. -/
+ 
+--- upstream/FLT/Slop/Odlyzko/CompletedZeta/ShapeLattice.lean
++++ TaylorGalois/Odlyzko/CompletedZeta/ShapeLattice.lean
+@@ -5,9 +5,9 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.CompletedZeta.RadialKernelFormula
+-public import FLT.Slop.Odlyzko.Theta.PoissonSummation
+-public import FLT.Slop.Odlyzko.Theta.TraceDualLattice
++public import TaylorGalois.Odlyzko.CompletedZeta.RadialKernelFormula
++public import TaylorGalois.Odlyzko.Theta.PoissonSummation
++public import TaylorGalois.Odlyzko.Theta.TraceDualLattice
+ 
+ /-! TODO: Add doc-string. -/
+ 
+--- upstream/FLT/Slop/Odlyzko/CompletedZeta/ShapeMellinTranslation.lean
++++ TaylorGalois/Odlyzko/CompletedZeta/ShapeMellinTranslation.lean
+@@ -5,7 +5,7 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.CompletedZeta.ShapeThetaPeriodicity
++public import TaylorGalois.Odlyzko.CompletedZeta.ShapeThetaPeriodicity
+ 
+ /-! TODO: Add doc-string. -/
+ 
+--- upstream/FLT/Slop/Odlyzko/CompletedZeta/ShapeTheta.lean
++++ TaylorGalois/Odlyzko/CompletedZeta/ShapeTheta.lean
+@@ -5,7 +5,7 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.CompletedZeta.ShapeLattice
++public import TaylorGalois.Odlyzko.CompletedZeta.ShapeLattice
+ 
+ /-! TODO: Add doc-string. -/
+ 
+--- upstream/FLT/Slop/Odlyzko/CompletedZeta/ShapeThetaPeriodicity.lean
++++ TaylorGalois/Odlyzko/CompletedZeta/ShapeThetaPeriodicity.lean
+@@ -5,8 +5,8 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.CompletedZeta.FractionalShapeTheta
+-public import FLT.Slop.Odlyzko.CompletedZeta.UnitSlabTranslation
++public import TaylorGalois.Odlyzko.CompletedZeta.FractionalShapeTheta
++public import TaylorGalois.Odlyzko.CompletedZeta.UnitSlabTranslation
+ 
+ /-! TODO: Add doc-string. -/
+ 
+--- upstream/FLT/Slop/Odlyzko/CompletedZeta/TotallyComplex.lean
++++ TaylorGalois/Odlyzko/CompletedZeta/TotallyComplex.lean
+@@ -5,7 +5,7 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.CompletedZeta.GammaFactor
++public import TaylorGalois.Odlyzko.CompletedZeta.GammaFactor
+ public import Mathlib.NumberTheory.NumberField.InfinitePlace.TotallyRealComplex
+ 
+ /-! TODO: Add doc-string. -/
+--- upstream/FLT/Slop/Odlyzko/CompletedZeta/TotallyComplexGaussian.lean
++++ TaylorGalois/Odlyzko/CompletedZeta/TotallyComplexGaussian.lean
+@@ -5,7 +5,7 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.CompletedZeta.ComplexPlaceIntegral
++public import TaylorGalois.Odlyzko.CompletedZeta.ComplexPlaceIntegral
+ public import Mathlib.NumberTheory.NumberField.CanonicalEmbedding.Basic
+ 
+ /-! TODO: Add doc-string. -/
+--- upstream/FLT/Slop/Odlyzko/CompletedZeta/TraceDualClass.lean
++++ TaylorGalois/Odlyzko/CompletedZeta/TraceDualClass.lean
+@@ -5,9 +5,9 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.CompletedZeta.ClassRepresentatives
+-public import FLT.Slop.Odlyzko.CompletedZeta.FractionalShapeTheta
+-public import FLT.Slop.Odlyzko.Theta.TraceDualIdeal
++public import TaylorGalois.Odlyzko.CompletedZeta.ClassRepresentatives
++public import TaylorGalois.Odlyzko.CompletedZeta.FractionalShapeTheta
++public import TaylorGalois.Odlyzko.Theta.TraceDualIdeal
+ 
+ /-! TODO: Add doc-string. -/
+ 
+--- upstream/FLT/Slop/Odlyzko/CompletedZeta/UnitAveragedGaussian.lean
++++ TaylorGalois/Odlyzko/CompletedZeta/UnitAveragedGaussian.lean
+@@ -5,8 +5,8 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.CompletedZeta.TotallyComplexGaussian
+-public import FLT.Slop.Odlyzko.CompletedZeta.UnitFundamentalDomain
++public import TaylorGalois.Odlyzko.CompletedZeta.TotallyComplexGaussian
++public import TaylorGalois.Odlyzko.CompletedZeta.UnitFundamentalDomain
+ 
+ /-! TODO: Add doc-string. -/
+ 
+--- upstream/FLT/Slop/Odlyzko/CompletedZeta/UnitDecomposition.lean
++++ TaylorGalois/Odlyzko/CompletedZeta/UnitDecomposition.lean
+@@ -5,7 +5,7 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.CompletedZeta.UnitFundamentalDomain
++public import TaylorGalois.Odlyzko.CompletedZeta.UnitFundamentalDomain
+ 
+ /-! TODO: Add doc-string. -/
+ 
+--- upstream/FLT/Slop/Odlyzko/CompletedZeta/UnitSlabRadial.lean
++++ TaylorGalois/Odlyzko/CompletedZeta/UnitSlabRadial.lean
+@@ -5,7 +5,7 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.CompletedZeta.UnitSlabTranslation
++public import TaylorGalois.Odlyzko.CompletedZeta.UnitSlabTranslation
+ public import Mathlib.MeasureTheory.Measure.Lebesgue.Integral
+ 
+ /-! TODO: Add doc-string. -/
+--- upstream/FLT/Slop/Odlyzko/CompletedZeta/UnitSlabRadialIntegral.lean
++++ TaylorGalois/Odlyzko/CompletedZeta/UnitSlabRadialIntegral.lean
+@@ -5,7 +5,7 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.CompletedZeta.UnitSlabRadial
++public import TaylorGalois.Odlyzko.CompletedZeta.UnitSlabRadial
+ public import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
+ 
+ /-! TODO: Add doc-string. -/
+--- upstream/FLT/Slop/Odlyzko/CompletedZeta/UnitSlabTranslation.lean
++++ TaylorGalois/Odlyzko/CompletedZeta/UnitSlabTranslation.lean
+@@ -5,7 +5,7 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.CompletedZeta.UnitFundamentalDomain
++public import TaylorGalois.Odlyzko.CompletedZeta.UnitFundamentalDomain
+ public import Mathlib.MeasureTheory.Integral.IntegrableOn
+ 
+ /-! TODO: Add doc-string. -/
+--- upstream/FLT/Slop/Odlyzko/CompletedZeta/VerticalGrowth.lean
++++ TaylorGalois/Odlyzko/CompletedZeta/VerticalGrowth.lean
+@@ -5,8 +5,8 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.CompletedZeta.ClassThetaCenteredVerticalBound
+-public import FLT.Slop.Odlyzko.CompletedZeta.FunctionalEquation
++public import TaylorGalois.Odlyzko.CompletedZeta.ClassThetaCenteredVerticalBound
++public import TaylorGalois.Odlyzko.CompletedZeta.FunctionalEquation
+ 
+ @[expose] public section
+ 
+--- upstream/FLT/Slop/Odlyzko/CompletedZeta/VerticalLowerBound.lean
++++ TaylorGalois/Odlyzko/CompletedZeta/VerticalLowerBound.lean
+@@ -5,10 +5,10 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.CompletedZeta.FunctionalEquation
+-public import FLT.Slop.Odlyzko.CompletedZeta.GammaVerticalNorm
+-public import FLT.Slop.Odlyzko.CompletedZeta.TotallyComplex
+-public import FLT.Slop.Odlyzko.DedekindZeta.VerticalLowerBound
++public import TaylorGalois.Odlyzko.CompletedZeta.FunctionalEquation
++public import TaylorGalois.Odlyzko.CompletedZeta.GammaVerticalNorm
++public import TaylorGalois.Odlyzko.CompletedZeta.TotallyComplex
++public import TaylorGalois.Odlyzko.DedekindZeta.VerticalLowerBound
+ 
+ @[expose] public section
+ 
+--- upstream/FLT/Slop/Odlyzko/CompletedZeta/Xi.lean
++++ TaylorGalois/Odlyzko/CompletedZeta/Xi.lean
+@@ -5,7 +5,7 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.CompletedZeta.RightHalfPlane
++public import TaylorGalois.Odlyzko.CompletedZeta.RightHalfPlane
+ 
+ /-! TODO: Add doc-string. -/
+ 
+--- upstream/FLT/Slop/Odlyzko/DedekindZeta/Convergence.lean
++++ TaylorGalois/Odlyzko/DedekindZeta/Convergence.lean
+@@ -5,7 +5,7 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.DedekindZeta.Coefficients
++public import TaylorGalois.Odlyzko.DedekindZeta.Coefficients
+ public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+ public import Mathlib.NumberTheory.LSeries.SumCoeff
+ 
+--- upstream/FLT/Slop/Odlyzko/DedekindZeta/EncodedIdealSummability.lean
++++ TaylorGalois/Odlyzko/DedekindZeta/EncodedIdealSummability.lean
+@@ -5,9 +5,9 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.DedekindZeta.EncodedIdealSummand
+-public import FLT.Slop.Odlyzko.DedekindZeta.PrimeIdealSummability
+-public import FLT.Slop.Odlyzko.DedekindZeta.SummableZeroExtension
++public import TaylorGalois.Odlyzko.DedekindZeta.EncodedIdealSummand
++public import TaylorGalois.Odlyzko.DedekindZeta.PrimeIdealSummability
++public import TaylorGalois.Odlyzko.DedekindZeta.SummableZeroExtension
+ 
+ /-! TODO: Add doc-string. -/
+ 
+--- upstream/FLT/Slop/Odlyzko/DedekindZeta/EncodedIdealSummand.lean
++++ TaylorGalois/Odlyzko/DedekindZeta/EncodedIdealSummand.lean
+@@ -5,9 +5,9 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.DedekindZeta.IdealPrimeCode
+-public import FLT.Slop.Odlyzko.DedekindZeta.IdealPrimeWeights
+-public import FLT.Slop.Odlyzko.DedekindZeta.PrimeValueHom
++public import TaylorGalois.Odlyzko.DedekindZeta.IdealPrimeCode
++public import TaylorGalois.Odlyzko.DedekindZeta.IdealPrimeWeights
++public import TaylorGalois.Odlyzko.DedekindZeta.PrimeValueHom
+ 
+ /-! TODO: Add doc-string. -/
+ 
+--- upstream/FLT/Slop/Odlyzko/DedekindZeta/EulerProduct.lean
++++ TaylorGalois/Odlyzko/DedekindZeta/EulerProduct.lean
+@@ -5,7 +5,7 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.DedekindZeta.Convergence
++public import TaylorGalois.Odlyzko.DedekindZeta.Convergence
+ public import Mathlib.NumberTheory.EulerProduct.Basic
+ 
+ /-! TODO: Add doc-string. -/
+--- upstream/FLT/Slop/Odlyzko/DedekindZeta/EulerProductLogDeriv.lean
++++ TaylorGalois/Odlyzko/DedekindZeta/EulerProductLogDeriv.lean
+@@ -5,7 +5,7 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.DedekindZeta.PrimeIdealLogDerivSummability
++public import TaylorGalois.Odlyzko.DedekindZeta.PrimeIdealLogDerivSummability
+ 
+ /-! TODO: Add doc-string. -/
+ 
+--- upstream/FLT/Slop/Odlyzko/DedekindZeta/IdealPrimeCode.lean
++++ TaylorGalois/Odlyzko/DedekindZeta/IdealPrimeCode.lean
+@@ -5,7 +5,7 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.DedekindZeta.PrimeIdealEncoding
++public import TaylorGalois.Odlyzko.DedekindZeta.PrimeIdealEncoding
+ public import Mathlib.RingTheory.UniqueFactorizationDomain.Nat
+ 
+ /-! TODO: Add doc-string. -/
+--- upstream/FLT/Slop/Odlyzko/DedekindZeta/IdealPrimeWeights.lean
++++ TaylorGalois/Odlyzko/DedekindZeta/IdealPrimeWeights.lean
+@@ -5,8 +5,8 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.DedekindZeta.IdealPrimeFactorization
+-public import FLT.Slop.Odlyzko.DedekindZeta.PrimeIdealFactor
++public import TaylorGalois.Odlyzko.DedekindZeta.IdealPrimeFactorization
++public import TaylorGalois.Odlyzko.DedekindZeta.PrimeIdealFactor
+ 
+ /-! TODO: Add doc-string. -/
+ 
+--- upstream/FLT/Slop/Odlyzko/DedekindZeta/IdealSeries.lean
++++ TaylorGalois/Odlyzko/DedekindZeta/IdealSeries.lean
+@@ -5,10 +5,10 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.DedekindZeta.EulerProduct
+-public import FLT.Slop.Odlyzko.DedekindZeta.FiniteFiberSeries
+-public import FLT.Slop.Odlyzko.DedekindZeta.IdealPrimeFactorization
+-public import FLT.Slop.Odlyzko.DedekindZeta.PrimeIdealSummability
++public import TaylorGalois.Odlyzko.DedekindZeta.EulerProduct
++public import TaylorGalois.Odlyzko.DedekindZeta.FiniteFiberSeries
++public import TaylorGalois.Odlyzko.DedekindZeta.IdealPrimeFactorization
++public import TaylorGalois.Odlyzko.DedekindZeta.PrimeIdealSummability
+ public import Mathlib.Topology.Algebra.InfiniteSum.Constructions
+ 
+ /-! TODO: Add doc-string. -/
+--- upstream/FLT/Slop/Odlyzko/DedekindZeta/LocalFactor.lean
++++ TaylorGalois/Odlyzko/DedekindZeta/LocalFactor.lean
+@@ -5,7 +5,7 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.DedekindZeta.Coefficients
++public import TaylorGalois.Odlyzko.DedekindZeta.Coefficients
+ public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+ 
+ @[expose] public section
+--- upstream/FLT/Slop/Odlyzko/DedekindZeta/LocalLogDeriv.lean
++++ TaylorGalois/Odlyzko/DedekindZeta/LocalLogDeriv.lean
+@@ -5,7 +5,7 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.DedekindZeta.LocalFactor
++public import TaylorGalois.Odlyzko.DedekindZeta.LocalFactor
+ public import Mathlib.Analysis.Calculus.LogDeriv
+ 
+ /-! TODO: Add doc-string. -/
+--- upstream/FLT/Slop/Odlyzko/DedekindZeta/LocallyUniformEulerProduct.lean
++++ TaylorGalois/Odlyzko/DedekindZeta/LocallyUniformEulerProduct.lean
+@@ -5,9 +5,9 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.DedekindZeta.PrimeIdealEulerProduct
+-public import FLT.Slop.Odlyzko.DedekindZeta.PrimeIdealLogDeriv
+-public import FLT.Slop.Odlyzko.DedekindZeta.PrimeIdealSummability
++public import TaylorGalois.Odlyzko.DedekindZeta.PrimeIdealEulerProduct
++public import TaylorGalois.Odlyzko.DedekindZeta.PrimeIdealLogDeriv
++public import TaylorGalois.Odlyzko.DedekindZeta.PrimeIdealSummability
+ public import Mathlib.Analysis.Calculus.LogDerivUniformlyOn
+ public import Mathlib.Analysis.Normed.Module.MultipliableUniformlyOn
+ 
+--- upstream/FLT/Slop/Odlyzko/DedekindZeta/PrimeIdealEncoding.lean
++++ TaylorGalois/Odlyzko/DedekindZeta/PrimeIdealEncoding.lean
+@@ -5,7 +5,7 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.DedekindZeta.IdealPrimeFactorization
++public import TaylorGalois.Odlyzko.DedekindZeta.IdealPrimeFactorization
+ public import Mathlib.Data.Nat.Prime.Nth
+ 
+ /-! TODO: Add doc-string. -/
+--- upstream/FLT/Slop/Odlyzko/DedekindZeta/PrimeIdealEulerProduct.lean
++++ TaylorGalois/Odlyzko/DedekindZeta/PrimeIdealEulerProduct.lean
+@@ -5,8 +5,8 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.DedekindZeta.EncodedIdealSummability
+-public import FLT.Slop.Odlyzko.DedekindZeta.IdealSeries
++public import TaylorGalois.Odlyzko.DedekindZeta.EncodedIdealSummability
++public import TaylorGalois.Odlyzko.DedekindZeta.IdealSeries
+ 
+ /-! TODO: Add doc-string. -/
+ 
+--- upstream/FLT/Slop/Odlyzko/DedekindZeta/PrimeIdealFactor.lean
++++ TaylorGalois/Odlyzko/DedekindZeta/PrimeIdealFactor.lean
+@@ -5,7 +5,7 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.DedekindZeta.LocalFactor
++public import TaylorGalois.Odlyzko.DedekindZeta.LocalFactor
+ public import Mathlib.RingTheory.DedekindDomain.Ideal.Lemmas
+ 
+ /-! TODO: Add doc-string. -/
+--- upstream/FLT/Slop/Odlyzko/DedekindZeta/PrimeIdealLogDeriv.lean
++++ TaylorGalois/Odlyzko/DedekindZeta/PrimeIdealLogDeriv.lean
+@@ -5,8 +5,8 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.DedekindZeta.LocalLogDeriv
+-public import FLT.Slop.Odlyzko.DedekindZeta.PrimeIdealFactor
++public import TaylorGalois.Odlyzko.DedekindZeta.LocalLogDeriv
++public import TaylorGalois.Odlyzko.DedekindZeta.PrimeIdealFactor
+ 
+ /-! TODO: Add doc-string. -/
+ 
+--- upstream/FLT/Slop/Odlyzko/DedekindZeta/PrimeIdealLogDerivSummability.lean
++++ TaylorGalois/Odlyzko/DedekindZeta/PrimeIdealLogDerivSummability.lean
+@@ -5,7 +5,7 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.DedekindZeta.LocallyUniformEulerProduct
++public import TaylorGalois.Odlyzko.DedekindZeta.LocallyUniformEulerProduct
+ 
+ /-! TODO: Add doc-string. -/
+ 
+--- upstream/FLT/Slop/Odlyzko/DedekindZeta/PrimeIdealSummability.lean
++++ TaylorGalois/Odlyzko/DedekindZeta/PrimeIdealSummability.lean
+@@ -5,8 +5,8 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.DedekindZeta.Convergence
+-public import FLT.Slop.Odlyzko.DedekindZeta.PrimeIdealFactor
++public import TaylorGalois.Odlyzko.DedekindZeta.Convergence
++public import TaylorGalois.Odlyzko.DedekindZeta.PrimeIdealFactor
+ public import Mathlib.Analysis.SpecialFunctions.Log.Summable
+ public import Mathlib.Topology.Algebra.InfiniteSum.Real
+ 
+--- upstream/FLT/Slop/Odlyzko/DedekindZeta/PrimePowerExpansion.lean
++++ TaylorGalois/Odlyzko/DedekindZeta/PrimePowerExpansion.lean
+@@ -5,7 +5,7 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.DedekindZeta.EulerProductLogDeriv
++public import TaylorGalois.Odlyzko.DedekindZeta.EulerProductLogDeriv
+ public import Mathlib.Topology.Algebra.InfiniteSum.Real
+ 
+ /-! TODO: Add doc-string. -/
+--- upstream/FLT/Slop/Odlyzko/DedekindZeta/RightHalfPlane.lean
++++ TaylorGalois/Odlyzko/DedekindZeta/RightHalfPlane.lean
+@@ -5,7 +5,7 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.DedekindZeta.Convergence
++public import TaylorGalois.Odlyzko.DedekindZeta.Convergence
+ public import Mathlib.NumberTheory.LSeries.Deriv
+ 
+ /-! TODO: Add doc-string. -/
+--- upstream/FLT/Slop/Odlyzko/DedekindZeta/VerticalLowerBound.lean
++++ TaylorGalois/Odlyzko/DedekindZeta/VerticalLowerBound.lean
+@@ -5,8 +5,8 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.DedekindZeta.PrimeIdealEulerProduct
+-public import FLT.Slop.Odlyzko.DedekindZeta.PrimeIdealSummability
++public import TaylorGalois.Odlyzko.DedekindZeta.PrimeIdealEulerProduct
++public import TaylorGalois.Odlyzko.DedekindZeta.PrimeIdealSummability
+ public import Mathlib.Topology.Algebra.InfiniteSum.Order
+ 
+ @[expose] public section
+--- upstream/FLT/Slop/Odlyzko/ExplicitFormula/ArchimedeanKernel.lean
++++ TaylorGalois/Odlyzko/ExplicitFormula/ArchimedeanKernel.lean
+@@ -5,9 +5,9 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.ExplicitFormula.GaussDigammaEqDigamma
+-public import FLT.Slop.Odlyzko.ExplicitFormula.TartarPoitouTransform
+-public import FLT.Slop.Odlyzko.Numerics.Integrability
++public import TaylorGalois.Odlyzko.ExplicitFormula.GaussDigammaEqDigamma
++public import TaylorGalois.Odlyzko.ExplicitFormula.TartarPoitouTransform
++public import TaylorGalois.Odlyzko.Numerics.Integrability
+ public import Mathlib.MeasureTheory.Integral.IntegralEqImproper
+ 
+ @[expose] public section
+--- upstream/FLT/Slop/Odlyzko/ExplicitFormula/Assembly.lean
++++ TaylorGalois/Odlyzko/ExplicitFormula/Assembly.lean
+@@ -5,10 +5,10 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.Numerics.Certificate
+-public import FLT.Slop.Odlyzko.Numerics.Degree
+-public import FLT.Slop.Odlyzko.Numerics.IntegralTail
+-public import FLT.Slop.Odlyzko.Reduction
++public import TaylorGalois.Odlyzko.Numerics.Certificate
++public import TaylorGalois.Odlyzko.Numerics.Degree
++public import TaylorGalois.Odlyzko.Numerics.IntegralTail
++public import TaylorGalois.Odlyzko.Reduction
+ 
+ /-! TODO: Add doc-string. -/
+ 
+--- upstream/FLT/Slop/Odlyzko/ExplicitFormula/CanonicalAnalyticFactorization.lean
++++ TaylorGalois/Odlyzko/ExplicitFormula/CanonicalAnalyticFactorization.lean
+@@ -5,7 +5,7 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.ExplicitFormula.CanonicalProductLogDerivative
++public import TaylorGalois.Odlyzko.ExplicitFormula.CanonicalProductLogDerivative
+ 
+ @[expose] public section
+ 
+--- upstream/FLT/Slop/Odlyzko/ExplicitFormula/CanonicalJensenBound.lean
++++ TaylorGalois/Odlyzko/ExplicitFormula/CanonicalJensenBound.lean
+@@ -5,7 +5,7 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.ExplicitFormula.CanonicalAnalyticFactorization
++public import TaylorGalois.Odlyzko.ExplicitFormula.CanonicalAnalyticFactorization
+ 
+ @[expose] public section
+ 
+--- upstream/FLT/Slop/Odlyzko/ExplicitFormula/CanonicalLogDerivativeBound.lean
++++ TaylorGalois/Odlyzko/ExplicitFormula/CanonicalLogDerivativeBound.lean
+@@ -5,9 +5,9 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.ExplicitFormula.CanonicalAnalyticFactorization
+-public import FLT.Slop.Odlyzko.ExplicitFormula.DiskMaximumNorm
+-public import FLT.Slop.Odlyzko.ExplicitFormula.ZeroFreeLogDerivativeBound
++public import TaylorGalois.Odlyzko.ExplicitFormula.CanonicalAnalyticFactorization
++public import TaylorGalois.Odlyzko.ExplicitFormula.DiskMaximumNorm
++public import TaylorGalois.Odlyzko.ExplicitFormula.ZeroFreeLogDerivativeBound
+ 
+ @[expose] public section
+ 
+--- upstream/FLT/Slop/Odlyzko/ExplicitFormula/CanonicalProductLogDerivative.lean
++++ TaylorGalois/Odlyzko/ExplicitFormula/CanonicalProductLogDerivative.lean
+@@ -5,7 +5,7 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.ExplicitFormula.CanonicalZeroSumBound
++public import TaylorGalois.Odlyzko.ExplicitFormula.CanonicalZeroSumBound
+ public import Mathlib.Analysis.Complex.AbsMax
+ 
+ @[expose] public section
+--- upstream/FLT/Slop/Odlyzko/ExplicitFormula/CanonicalZeroSumBound.lean
++++ TaylorGalois/Odlyzko/ExplicitFormula/CanonicalZeroSumBound.lean
+@@ -5,8 +5,8 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.ExplicitFormula.CenteredCanonicalZeroFactor
+-public import FLT.Slop.Odlyzko.ExplicitFormula.FiniteZeroSumBound
++public import TaylorGalois.Odlyzko.ExplicitFormula.CenteredCanonicalZeroFactor
++public import TaylorGalois.Odlyzko.ExplicitFormula.FiniteZeroSumBound
+ 
+ @[expose] public section
+ 
+--- upstream/FLT/Slop/Odlyzko/ExplicitFormula/CenteredCanonicalZeroFactor.lean
++++ TaylorGalois/Odlyzko/ExplicitFormula/CenteredCanonicalZeroFactor.lean
+@@ -5,7 +5,7 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.ExplicitFormula.CanonicalZeroFactor
++public import TaylorGalois.Odlyzko.ExplicitFormula.CanonicalZeroFactor
+ 
+ @[expose] public section
+ 
+--- upstream/FLT/Slop/Odlyzko/ExplicitFormula/CompletedZetaCanonicalLogDerivative.lean
++++ TaylorGalois/Odlyzko/ExplicitFormula/CompletedZetaCanonicalLogDerivative.lean
+@@ -5,10 +5,10 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.ExplicitFormula.CanonicalJensenBound
+-public import FLT.Slop.Odlyzko.ExplicitFormula.CanonicalLogDerivativeBound
+-public import FLT.Slop.Odlyzko.ExplicitFormula.CompletedZetaMovingJensen
+-public import FLT.Slop.Odlyzko.ExplicitFormula.ZeroFreeCircleSelection
++public import TaylorGalois.Odlyzko.ExplicitFormula.CanonicalJensenBound
++public import TaylorGalois.Odlyzko.ExplicitFormula.CanonicalLogDerivativeBound
++public import TaylorGalois.Odlyzko.ExplicitFormula.CompletedZetaMovingJensen
++public import TaylorGalois.Odlyzko.ExplicitFormula.ZeroFreeCircleSelection
+ 
+ @[expose] public section
+ 
+--- upstream/FLT/Slop/Odlyzko/ExplicitFormula/CompletedZetaCenterLogBound.lean
++++ TaylorGalois/Odlyzko/ExplicitFormula/CompletedZetaCenterLogBound.lean
+@@ -5,8 +5,8 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.CompletedZeta.VerticalLowerBound
+-public import FLT.Slop.Odlyzko.ExplicitFormula.CompletedZetaCanonicalLogDerivative
++public import TaylorGalois.Odlyzko.CompletedZeta.VerticalLowerBound
++public import TaylorGalois.Odlyzko.ExplicitFormula.CompletedZetaCanonicalLogDerivative
+ 
+ @[expose] public section
+ 
+--- upstream/FLT/Slop/Odlyzko/ExplicitFormula/CompletedZetaDisk.lean
++++ TaylorGalois/Odlyzko/ExplicitFormula/CompletedZetaDisk.lean
+@@ -5,8 +5,8 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.ExplicitFormula.CompletedZetaZeros
+-public import FLT.Slop.Odlyzko.ExplicitFormula.WeightedDiskArgumentPrinciple
++public import TaylorGalois.Odlyzko.ExplicitFormula.CompletedZetaZeros
++public import TaylorGalois.Odlyzko.ExplicitFormula.WeightedDiskArgumentPrinciple
+ 
+ @[expose] public section
+ 
+--- upstream/FLT/Slop/Odlyzko/ExplicitFormula/CompletedZetaJensenCount.lean
++++ TaylorGalois/Odlyzko/ExplicitFormula/CompletedZetaJensenCount.lean
+@@ -5,8 +5,8 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.ExplicitFormula.CompletedZetaRectangle
+-public import FLT.Slop.Odlyzko.ExplicitFormula.JensenZeroCount
++public import TaylorGalois.Odlyzko.ExplicitFormula.CompletedZetaRectangle
++public import TaylorGalois.Odlyzko.ExplicitFormula.JensenZeroCount
+ 
+ @[expose] public section
+ 
+--- upstream/FLT/Slop/Odlyzko/ExplicitFormula/CompletedZetaMovingCenterLogBound.lean
++++ TaylorGalois/Odlyzko/ExplicitFormula/CompletedZetaMovingCenterLogBound.lean
+@@ -5,7 +5,7 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.ExplicitFormula.CompletedZetaCenterLogBound
++public import TaylorGalois.Odlyzko.ExplicitFormula.CompletedZetaCenterLogBound
+ 
+ @[expose] public section
+ 
+--- upstream/FLT/Slop/Odlyzko/ExplicitFormula/CompletedZetaMovingJensen.lean
++++ TaylorGalois/Odlyzko/ExplicitFormula/CompletedZetaMovingJensen.lean
+@@ -5,8 +5,8 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.CompletedZeta.VerticalGrowth
+-public import FLT.Slop.Odlyzko.ExplicitFormula.CompletedZetaJensenCount
++public import TaylorGalois.Odlyzko.CompletedZeta.VerticalGrowth
++public import TaylorGalois.Odlyzko.ExplicitFormula.CompletedZetaJensenCount
+ 
+ @[expose] public section
+ 
+--- upstream/FLT/Slop/Odlyzko/ExplicitFormula/CompletedZetaPoleContour.lean
++++ TaylorGalois/Odlyzko/ExplicitFormula/CompletedZetaPoleContour.lean
+@@ -5,9 +5,9 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.ExplicitFormula.RectangleSymmetry
+-public import FLT.Slop.Odlyzko.ExplicitFormula.TartarPoitouTransform
+-public import FLT.Slop.Odlyzko.ExplicitFormula.WeightedRectangleArgumentPrinciple
++public import TaylorGalois.Odlyzko.ExplicitFormula.RectangleSymmetry
++public import TaylorGalois.Odlyzko.ExplicitFormula.TartarPoitouTransform
++public import TaylorGalois.Odlyzko.ExplicitFormula.WeightedRectangleArgumentPrinciple
+ 
+ @[expose] public section
+ 
+--- upstream/FLT/Slop/Odlyzko/ExplicitFormula/CompletedZetaRectangle.lean
++++ TaylorGalois/Odlyzko/ExplicitFormula/CompletedZetaRectangle.lean
+@@ -5,8 +5,8 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.ExplicitFormula.CompletedZetaDisk
+-public import FLT.Slop.Odlyzko.ExplicitFormula.WeightedRectangleArgumentPrinciple
++public import TaylorGalois.Odlyzko.ExplicitFormula.CompletedZetaDisk
++public import TaylorGalois.Odlyzko.ExplicitFormula.WeightedRectangleArgumentPrinciple
+ 
+ @[expose] public section
+ 
+--- upstream/FLT/Slop/Odlyzko/ExplicitFormula/CompletedZetaZeroPositivity.lean
++++ TaylorGalois/Odlyzko/ExplicitFormula/CompletedZetaZeroPositivity.lean
+@@ -5,8 +5,8 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.ExplicitFormula.ZeroFreeRectangles
+-public import FLT.Slop.Odlyzko.ExplicitFormula.TartarPoitouPositivity
++public import TaylorGalois.Odlyzko.ExplicitFormula.ZeroFreeRectangles
++public import TaylorGalois.Odlyzko.ExplicitFormula.TartarPoitouPositivity
+ 
+ @[expose] public section
+ 
+--- upstream/FLT/Slop/Odlyzko/ExplicitFormula/CompletedZetaZeros.lean
++++ TaylorGalois/Odlyzko/ExplicitFormula/CompletedZetaZeros.lean
+@@ -5,8 +5,8 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.CompletedZeta.FunctionalEquationLogDeriv
+-public import FLT.Slop.Odlyzko.FromPrimeNumberTheoremAnd.LogDerivativeResidue
++public import TaylorGalois.Odlyzko.CompletedZeta.FunctionalEquationLogDeriv
++public import TaylorGalois.Odlyzko.FromPrimeNumberTheoremAnd.LogDerivativeResidue
+ 
+ /-! TODO: Add doc-string. -/
+ 
+--- upstream/FLT/Slop/Odlyzko/ExplicitFormula/FinitePunctureRemoval.lean
++++ TaylorGalois/Odlyzko/ExplicitFormula/FinitePunctureRemoval.lean
+@@ -5,7 +5,7 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.FromPrimeNumberTheoremAnd.LogDerivativeResidue
++public import TaylorGalois.Odlyzko.FromPrimeNumberTheoremAnd.LogDerivativeResidue
+ 
+ @[expose] public section
+ 
+--- upstream/FLT/Slop/Odlyzko/ExplicitFormula/GammaSeqIntegralConvergence.lean
++++ TaylorGalois/Odlyzko/ExplicitFormula/GammaSeqIntegralConvergence.lean
+@@ -5,7 +5,7 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.ExplicitFormula.GammaSeqIntegralUniform
++public import TaylorGalois.Odlyzko.ExplicitFormula.GammaSeqIntegralUniform
+ 
+ @[expose] public section
+ 
+--- upstream/FLT/Slop/Odlyzko/ExplicitFormula/GammaSeqIntegralUniform.lean
++++ TaylorGalois/Odlyzko/ExplicitFormula/GammaSeqIntegralUniform.lean
+@@ -5,7 +5,7 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.ExplicitFormula.GammaSeqLogDerivUniform
++public import TaylorGalois.Odlyzko.ExplicitFormula.GammaSeqLogDerivUniform
+ 
+ @[expose] public section
+ 
+--- upstream/FLT/Slop/Odlyzko/ExplicitFormula/GammaSeqLogDeriv.lean
++++ TaylorGalois/Odlyzko/ExplicitFormula/GammaSeqLogDeriv.lean
+@@ -5,7 +5,7 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.ExplicitFormula.GaussDigammaSeries
++public import TaylorGalois.Odlyzko.ExplicitFormula.GaussDigammaSeries
+ public import Mathlib.Analysis.SpecialFunctions.Gamma.Beta
+ 
+ @[expose] public section
+--- upstream/FLT/Slop/Odlyzko/ExplicitFormula/GammaSeqLogDerivLimit.lean
++++ TaylorGalois/Odlyzko/ExplicitFormula/GammaSeqLogDerivLimit.lean
+@@ -5,7 +5,7 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.ExplicitFormula.GammaSeqLogDeriv
++public import TaylorGalois.Odlyzko.ExplicitFormula.GammaSeqLogDeriv
+ public import Mathlib.Analysis.Normed.Field.Lemmas
+ 
+ @[expose] public section
+--- upstream/FLT/Slop/Odlyzko/ExplicitFormula/GammaSeqLogDerivUniform.lean
++++ TaylorGalois/Odlyzko/ExplicitFormula/GammaSeqLogDerivUniform.lean
+@@ -5,7 +5,7 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.ExplicitFormula.GaussDigammaUniformSeries
++public import TaylorGalois.Odlyzko.ExplicitFormula.GaussDigammaUniformSeries
+ 
+ @[expose] public section
+ 
+--- upstream/FLT/Slop/Odlyzko/ExplicitFormula/GaussDigammaBounds.lean
++++ TaylorGalois/Odlyzko/ExplicitFormula/GaussDigammaBounds.lean
+@@ -5,7 +5,7 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.ExplicitFormula.GaussDigammaIntegral
++public import TaylorGalois.Odlyzko.ExplicitFormula.GaussDigammaIntegral
+ 
+ @[expose] public section
+ 
+--- upstream/FLT/Slop/Odlyzko/ExplicitFormula/GaussDigammaEqDigamma.lean
++++ TaylorGalois/Odlyzko/ExplicitFormula/GaussDigammaEqDigamma.lean
+@@ -5,7 +5,7 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.ExplicitFormula.GammaSeqIntegralConvergence
++public import TaylorGalois.Odlyzko.ExplicitFormula.GammaSeqIntegralConvergence
+ public import Mathlib.Analysis.SpecialFunctions.Gamma.Digamma
+ 
+ @[expose] public section
+--- upstream/FLT/Slop/Odlyzko/ExplicitFormula/GaussDigammaFunction.lean
++++ TaylorGalois/Odlyzko/ExplicitFormula/GaussDigammaFunction.lean
+@@ -5,7 +5,7 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.ExplicitFormula.GaussDigammaBounds
++public import TaylorGalois.Odlyzko.ExplicitFormula.GaussDigammaBounds
+ 
+ @[expose] public section
+ 
+--- upstream/FLT/Slop/Odlyzko/ExplicitFormula/GaussDigammaSeries.lean
++++ TaylorGalois/Odlyzko/ExplicitFormula/GaussDigammaSeries.lean
+@@ -5,7 +5,7 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.ExplicitFormula.GaussDigammaFunction
++public import TaylorGalois.Odlyzko.ExplicitFormula.GaussDigammaFunction
+ 
+ @[expose] public section
+ 
+--- upstream/FLT/Slop/Odlyzko/ExplicitFormula/GaussDigammaUniformSeries.lean
++++ TaylorGalois/Odlyzko/ExplicitFormula/GaussDigammaUniformSeries.lean
+@@ -5,7 +5,7 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.ExplicitFormula.GammaSeqLogDerivLimit
++public import TaylorGalois.Odlyzko.ExplicitFormula.GammaSeqLogDerivLimit
+ public import Mathlib.Analysis.Complex.LocallyUniformLimit
+ public import Mathlib.Analysis.PSeries
+ 
+--- upstream/FLT/Slop/Odlyzko/ExplicitFormula/GaussDigammaVerticalSqrtBound.lean
++++ TaylorGalois/Odlyzko/ExplicitFormula/GaussDigammaVerticalSqrtBound.lean
+@@ -5,7 +5,7 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.ExplicitFormula.RegularizedGaussKernelIntegral
++public import TaylorGalois.Odlyzko.ExplicitFormula.RegularizedGaussKernelIntegral
+ 
+ @[expose] public section
+ 
+--- upstream/FLT/Slop/Odlyzko/ExplicitFormula/PoitouKernelDerivative.lean
++++ TaylorGalois/Odlyzko/ExplicitFormula/PoitouKernelDerivative.lean
+@@ -5,7 +5,7 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.ExplicitFormula.PoitouTransform
++public import TaylorGalois.Odlyzko.ExplicitFormula.PoitouTransform
+ public import Mathlib.Analysis.Complex.RealDeriv
+ public import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
+ 
+--- upstream/FLT/Slop/Odlyzko/ExplicitFormula/PoitouKernelSecondDerivative.lean
++++ TaylorGalois/Odlyzko/ExplicitFormula/PoitouKernelSecondDerivative.lean
+@@ -5,7 +5,7 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.ExplicitFormula.PoitouKernelDerivative
++public import TaylorGalois.Odlyzko.ExplicitFormula.PoitouKernelDerivative
+ 
+ @[expose] public section
+ 
+--- upstream/FLT/Slop/Odlyzko/ExplicitFormula/PoitouTransform.lean
++++ TaylorGalois/Odlyzko/ExplicitFormula/PoitouTransform.lean
+@@ -5,7 +5,7 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.TestFunction.ComplexFourier
++public import TaylorGalois.Odlyzko.TestFunction.ComplexFourier
+ 
+ @[expose] public section
+ 
+--- upstream/FLT/Slop/Odlyzko/ExplicitFormula/QuantitativeZeroFreeHeights.lean
++++ TaylorGalois/Odlyzko/ExplicitFormula/QuantitativeZeroFreeHeights.lean
+@@ -5,8 +5,8 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.ExplicitFormula.CompletedZetaRectangle
+-public import FLT.Slop.Odlyzko.ExplicitFormula.FiniteSetAvoidance
++public import TaylorGalois.Odlyzko.ExplicitFormula.CompletedZetaRectangle
++public import TaylorGalois.Odlyzko.ExplicitFormula.FiniteSetAvoidance
+ 
+ @[expose] public section
+ 
+--- upstream/FLT/Slop/Odlyzko/ExplicitFormula/RectangleIntegralLinear.lean
++++ TaylorGalois/Odlyzko/ExplicitFormula/RectangleIntegralLinear.lean
+@@ -5,7 +5,7 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.FromPrimeNumberTheoremAnd.RectangleIntegral
++public import TaylorGalois.Odlyzko.FromPrimeNumberTheoremAnd.RectangleIntegral
+ 
+ @[expose] public section
+ 
+--- upstream/FLT/Slop/Odlyzko/ExplicitFormula/RectangleSymmetry.lean
++++ TaylorGalois/Odlyzko/ExplicitFormula/RectangleSymmetry.lean
+@@ -5,7 +5,7 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.FromPrimeNumberTheoremAnd.RectangleIntegral
++public import TaylorGalois.Odlyzko.FromPrimeNumberTheoremAnd.RectangleIntegral
+ 
+ @[expose] public section
+ 
+--- upstream/FLT/Slop/Odlyzko/ExplicitFormula/RegularizedArchimedeanKernel.lean
++++ TaylorGalois/Odlyzko/ExplicitFormula/RegularizedArchimedeanKernel.lean
+@@ -5,8 +5,8 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.ExplicitFormula.ArchimedeanKernel
+-public import FLT.Slop.Odlyzko.ExplicitFormula.RegularizedPrimePowerSeriesIntegral
++public import TaylorGalois.Odlyzko.ExplicitFormula.ArchimedeanKernel
++public import TaylorGalois.Odlyzko.ExplicitFormula.RegularizedPrimePowerSeriesIntegral
+ 
+ @[expose] public section
+ 
+--- upstream/FLT/Slop/Odlyzko/ExplicitFormula/RegularizedCompletedZetaZeroPositivity.lean
++++ TaylorGalois/Odlyzko/ExplicitFormula/RegularizedCompletedZetaZeroPositivity.lean
+@@ -5,8 +5,8 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.ExplicitFormula.CompletedZetaZeroPositivity
+-public import FLT.Slop.Odlyzko.ExplicitFormula.RegularizedPoitouPositivity
++public import TaylorGalois.Odlyzko.ExplicitFormula.CompletedZetaZeroPositivity
++public import TaylorGalois.Odlyzko.ExplicitFormula.RegularizedPoitouPositivity
+ 
+ @[expose] public section
+ 
+--- upstream/FLT/Slop/Odlyzko/ExplicitFormula/RegularizedDigammaVerticalIntegral.lean
++++ TaylorGalois/Odlyzko/ExplicitFormula/RegularizedDigammaVerticalIntegral.lean
+@@ -5,8 +5,8 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.ExplicitFormula.GaussDigammaEqDigamma
+-public import FLT.Slop.Odlyzko.ExplicitFormula.RegularizedGaussFullFubini
++public import TaylorGalois.Odlyzko.ExplicitFormula.GaussDigammaEqDigamma
++public import TaylorGalois.Odlyzko.ExplicitFormula.RegularizedGaussFullFubini
+ 
+ @[expose] public section
+ 
+--- upstream/FLT/Slop/Odlyzko/ExplicitFormula/RegularizedGaussFubini.lean
++++ TaylorGalois/Odlyzko/ExplicitFormula/RegularizedGaussFubini.lean
+@@ -5,7 +5,7 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.ExplicitFormula.RegularizedGaussKernelIntegral
++public import TaylorGalois.Odlyzko.ExplicitFormula.RegularizedGaussKernelIntegral
+ public import Mathlib.MeasureTheory.Integral.Prod
+ 
+ @[expose] public section
+--- upstream/FLT/Slop/Odlyzko/ExplicitFormula/RegularizedGaussFullFubini.lean
++++ TaylorGalois/Odlyzko/ExplicitFormula/RegularizedGaussFullFubini.lean
+@@ -5,8 +5,8 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.ExplicitFormula.RegularizedGaussFubini
+-public import FLT.Slop.Odlyzko.ExplicitFormula.RegularizedPoitouSqrtWeightedIntegrable
++public import TaylorGalois.Odlyzko.ExplicitFormula.RegularizedGaussFubini
++public import TaylorGalois.Odlyzko.ExplicitFormula.RegularizedPoitouSqrtWeightedIntegrable
+ 
+ @[expose] public section
+ 
+--- upstream/FLT/Slop/Odlyzko/ExplicitFormula/RegularizedGaussKernelIntegral.lean
++++ TaylorGalois/Odlyzko/ExplicitFormula/RegularizedGaussKernelIntegral.lean
+@@ -5,7 +5,7 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.ExplicitFormula.RegularizedArchimedeanKernel
++public import TaylorGalois.Odlyzko.ExplicitFormula.RegularizedArchimedeanKernel
+ 
+ @[expose] public section
+ 
+--- upstream/FLT/Slop/Odlyzko/ExplicitFormula/RegularizedInverseGaussIntegrability.lean
++++ TaylorGalois/Odlyzko/ExplicitFormula/RegularizedInverseGaussIntegrability.lean
+@@ -5,7 +5,7 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.ExplicitFormula.RegularizedGaussFubini
++public import TaylorGalois.Odlyzko.ExplicitFormula.RegularizedGaussFubini
+ 
+ @[expose] public section
+ 
+--- upstream/FLT/Slop/Odlyzko/ExplicitFormula/RegularizedInverseGaussLimit.lean
++++ TaylorGalois/Odlyzko/ExplicitFormula/RegularizedInverseGaussLimit.lean
+@@ -5,7 +5,7 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.ExplicitFormula.RegularizedInverseGaussIntegrability
++public import TaylorGalois.Odlyzko.ExplicitFormula.RegularizedInverseGaussIntegrability
+ 
+ @[expose] public section
+ 
+--- upstream/FLT/Slop/Odlyzko/ExplicitFormula/RegularizedPoitouContour.lean
++++ TaylorGalois/Odlyzko/ExplicitFormula/RegularizedPoitouContour.lean
+@@ -5,9 +5,9 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.ExplicitFormula.RectangleSymmetry
+-public import FLT.Slop.Odlyzko.ExplicitFormula.RegularizedCompletedZetaZeroPositivity
+-public import FLT.Slop.Odlyzko.ExplicitFormula.ZeroFreeRectangles
++public import TaylorGalois.Odlyzko.ExplicitFormula.RectangleSymmetry
++public import TaylorGalois.Odlyzko.ExplicitFormula.RegularizedCompletedZetaZeroPositivity
++public import TaylorGalois.Odlyzko.ExplicitFormula.ZeroFreeRectangles
+ 
+ @[expose] public section
+ 
+--- upstream/FLT/Slop/Odlyzko/ExplicitFormula/RegularizedPoitouContourLimit.lean
++++ TaylorGalois/Odlyzko/ExplicitFormula/RegularizedPoitouContourLimit.lean
+@@ -5,8 +5,8 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.ExplicitFormula.RegularizedPoitouEstimateLimit
+-public import FLT.Slop.Odlyzko.ExplicitFormula.RegularizedPoitouSubtractedContour
++public import TaylorGalois.Odlyzko.ExplicitFormula.RegularizedPoitouEstimateLimit
++public import TaylorGalois.Odlyzko.ExplicitFormula.RegularizedPoitouSubtractedContour
+ public import Mathlib.MeasureTheory.Integral.IntegralEqImproper
+ 
+ @[expose] public section
+--- upstream/FLT/Slop/Odlyzko/ExplicitFormula/RegularizedPoitouEstimateLimit.lean
++++ TaylorGalois/Odlyzko/ExplicitFormula/RegularizedPoitouEstimateLimit.lean
+@@ -5,10 +5,10 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.ExplicitFormula.Assembly
+-public import FLT.Slop.Odlyzko.ExplicitFormula.RegularizedInverseGaussLimit
+-public import FLT.Slop.Odlyzko.ExplicitFormula.RegularizedRightVerticalIntegral
+-public import FLT.Slop.Odlyzko.ExplicitFormula.RegularizedTartarLimit
++public import TaylorGalois.Odlyzko.ExplicitFormula.Assembly
++public import TaylorGalois.Odlyzko.ExplicitFormula.RegularizedInverseGaussLimit
++public import TaylorGalois.Odlyzko.ExplicitFormula.RegularizedRightVerticalIntegral
++public import TaylorGalois.Odlyzko.ExplicitFormula.RegularizedTartarLimit
+ 
+ @[expose] public section
+ 
+--- upstream/FLT/Slop/Odlyzko/ExplicitFormula/RegularizedPoitouExponentialInversion.lean
++++ TaylorGalois/Odlyzko/ExplicitFormula/RegularizedPoitouExponentialInversion.lean
+@@ -5,7 +5,7 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.ExplicitFormula.RegularizedPoitouFourierInversion
++public import TaylorGalois.Odlyzko.ExplicitFormula.RegularizedPoitouFourierInversion
+ 
+ @[expose] public section
+ 
+--- upstream/FLT/Slop/Odlyzko/ExplicitFormula/RegularizedPoitouFourierIntegrable.lean
++++ TaylorGalois/Odlyzko/ExplicitFormula/RegularizedPoitouFourierIntegrable.lean
+@@ -5,7 +5,7 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.ExplicitFormula.RegularizedPoitouQuadraticDecay
++public import TaylorGalois.Odlyzko.ExplicitFormula.RegularizedPoitouQuadraticDecay
+ public import Mathlib.Analysis.Fourier.Inversion
+ public import Mathlib.Analysis.Real.Pi.Bounds
+ public import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
+--- upstream/FLT/Slop/Odlyzko/ExplicitFormula/RegularizedPoitouFourierInversion.lean
++++ TaylorGalois/Odlyzko/ExplicitFormula/RegularizedPoitouFourierInversion.lean
+@@ -5,7 +5,7 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.ExplicitFormula.RegularizedPoitouFourierIntegrable
++public import TaylorGalois.Odlyzko.ExplicitFormula.RegularizedPoitouFourierIntegrable
+ 
+ @[expose] public section
+ 
+--- upstream/FLT/Slop/Odlyzko/ExplicitFormula/RegularizedPoitouPoleContour.lean
++++ TaylorGalois/Odlyzko/ExplicitFormula/RegularizedPoitouPoleContour.lean
+@@ -5,8 +5,8 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.ExplicitFormula.CompletedZetaPoleContour
+-public import FLT.Slop.Odlyzko.ExplicitFormula.RegularizedPoitouContour
++public import TaylorGalois.Odlyzko.ExplicitFormula.CompletedZetaPoleContour
++public import TaylorGalois.Odlyzko.ExplicitFormula.RegularizedPoitouContour
+ 
+ @[expose] public section
+ 
+--- upstream/FLT/Slop/Odlyzko/ExplicitFormula/RegularizedPoitouPositivity.lean
++++ TaylorGalois/Odlyzko/ExplicitFormula/RegularizedPoitouPositivity.lean
+@@ -5,8 +5,8 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.ExplicitFormula.RegularizedTartarFourier
+-public import FLT.Slop.Odlyzko.ExplicitFormula.TartarPoitouPositivity
++public import TaylorGalois.Odlyzko.ExplicitFormula.RegularizedTartarFourier
++public import TaylorGalois.Odlyzko.ExplicitFormula.TartarPoitouPositivity
+ 
+ @[expose] public section
+ 
+--- upstream/FLT/Slop/Odlyzko/ExplicitFormula/RegularizedPoitouProfileDerivative.lean
++++ TaylorGalois/Odlyzko/ExplicitFormula/RegularizedPoitouProfileDerivative.lean
+@@ -5,9 +5,9 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.ExplicitFormula.PoitouKernelDerivative
+-public import FLT.Slop.Odlyzko.ExplicitFormula.RegularizedTartarTransform
+-public import FLT.Slop.Odlyzko.TestFunction.TartarDerivativeBounds
++public import TaylorGalois.Odlyzko.ExplicitFormula.PoitouKernelDerivative
++public import TaylorGalois.Odlyzko.ExplicitFormula.RegularizedTartarTransform
++public import TaylorGalois.Odlyzko.TestFunction.TartarDerivativeBounds
+ 
+ @[expose] public section
+ 
+--- upstream/FLT/Slop/Odlyzko/ExplicitFormula/RegularizedPoitouProfileSecondDerivative.lean
++++ TaylorGalois/Odlyzko/ExplicitFormula/RegularizedPoitouProfileSecondDerivative.lean
+@@ -5,9 +5,9 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.ExplicitFormula.PoitouKernelSecondDerivative
+-public import FLT.Slop.Odlyzko.ExplicitFormula.RegularizedPoitouQuantitativeDecay
+-public import FLT.Slop.Odlyzko.ExplicitFormula.RegularizedTartarSecondDerivative
++public import TaylorGalois.Odlyzko.ExplicitFormula.PoitouKernelSecondDerivative
++public import TaylorGalois.Odlyzko.ExplicitFormula.RegularizedPoitouQuantitativeDecay
++public import TaylorGalois.Odlyzko.ExplicitFormula.RegularizedTartarSecondDerivative
+ 
+ @[expose] public section
+ 
+--- upstream/FLT/Slop/Odlyzko/ExplicitFormula/RegularizedPoitouQuadraticDecay.lean
++++ TaylorGalois/Odlyzko/ExplicitFormula/RegularizedPoitouQuadraticDecay.lean
+@@ -5,7 +5,7 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.ExplicitFormula.RegularizedPoitouProfileSecondDerivative
++public import TaylorGalois.Odlyzko.ExplicitFormula.RegularizedPoitouProfileSecondDerivative
+ 
+ @[expose] public section
+ 
+--- upstream/FLT/Slop/Odlyzko/ExplicitFormula/RegularizedPoitouQuadraticLittleO.lean
++++ TaylorGalois/Odlyzko/ExplicitFormula/RegularizedPoitouQuadraticLittleO.lean
+@@ -5,7 +5,7 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.ExplicitFormula.RegularizedPoitouQuadraticDecay
++public import TaylorGalois.Odlyzko.ExplicitFormula.RegularizedPoitouQuadraticDecay
+ public import Mathlib.Analysis.Fourier.RiemannLebesgueLemma
+ 
+ @[expose] public section
+--- upstream/FLT/Slop/Odlyzko/ExplicitFormula/RegularizedPoitouQuantitativeDecay.lean
++++ TaylorGalois/Odlyzko/ExplicitFormula/RegularizedPoitouQuantitativeDecay.lean
+@@ -5,8 +5,8 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.ExplicitFormula.RegularizedPoitouProfileDerivative
+-public import FLT.Slop.Odlyzko.ExplicitFormula.RegularizedTartarDecay
++public import TaylorGalois.Odlyzko.ExplicitFormula.RegularizedPoitouProfileDerivative
++public import TaylorGalois.Odlyzko.ExplicitFormula.RegularizedTartarDecay
+ public import Mathlib.Analysis.Fourier.FourierTransformDeriv
+ 
+ @[expose] public section
+--- upstream/FLT/Slop/Odlyzko/ExplicitFormula/RegularizedPoitouSqrtWeightedIntegrable.lean
++++ TaylorGalois/Odlyzko/ExplicitFormula/RegularizedPoitouSqrtWeightedIntegrable.lean
+@@ -5,8 +5,8 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.ExplicitFormula.GaussDigammaVerticalSqrtBound
+-public import FLT.Slop.Odlyzko.ExplicitFormula.RegularizedPoitouQuadraticDecay
++public import TaylorGalois.Odlyzko.ExplicitFormula.GaussDigammaVerticalSqrtBound
++public import TaylorGalois.Odlyzko.ExplicitFormula.RegularizedPoitouQuadraticDecay
+ public import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
+ 
+ @[expose] public section
+--- upstream/FLT/Slop/Odlyzko/ExplicitFormula/RegularizedPoitouSubtractedContour.lean
++++ TaylorGalois/Odlyzko/ExplicitFormula/RegularizedPoitouSubtractedContour.lean
+@@ -5,8 +5,8 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.ExplicitFormula.RectangleIntegralLinear
+-public import FLT.Slop.Odlyzko.ExplicitFormula.RegularizedPoitouPoleContour
++public import TaylorGalois.Odlyzko.ExplicitFormula.RectangleIntegralLinear
++public import TaylorGalois.Odlyzko.ExplicitFormula.RegularizedPoitouPoleContour
+ 
+ @[expose] public section
+ 
+--- upstream/FLT/Slop/Odlyzko/ExplicitFormula/RegularizedPoitouUniformQuadraticDecay.lean
++++ TaylorGalois/Odlyzko/ExplicitFormula/RegularizedPoitouUniformQuadraticDecay.lean
+@@ -5,9 +5,9 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.FromPrimeNumberTheoremAnd.RectangleIntegral
+-public import FLT.Slop.Odlyzko.ExplicitFormula.RegularizedPoitouQuadraticDecay
+-public import FLT.Slop.Odlyzko.ExplicitFormula.RegularizedPoitouQuadraticLittleO
++public import TaylorGalois.Odlyzko.FromPrimeNumberTheoremAnd.RectangleIntegral
++public import TaylorGalois.Odlyzko.ExplicitFormula.RegularizedPoitouQuadraticDecay
++public import TaylorGalois.Odlyzko.ExplicitFormula.RegularizedPoitouQuadraticLittleO
+ 
+ @[expose] public section
+ 
+--- upstream/FLT/Slop/Odlyzko/ExplicitFormula/RegularizedPrimePowerIntegral.lean
++++ TaylorGalois/Odlyzko/ExplicitFormula/RegularizedPrimePowerIntegral.lean
+@@ -5,8 +5,8 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.DedekindZeta.PrimePowerExpansion
+-public import FLT.Slop.Odlyzko.ExplicitFormula.RegularizedPoitouExponentialInversion
++public import TaylorGalois.Odlyzko.DedekindZeta.PrimePowerExpansion
++public import TaylorGalois.Odlyzko.ExplicitFormula.RegularizedPoitouExponentialInversion
+ 
+ @[expose] public section
+ 
+--- upstream/FLT/Slop/Odlyzko/ExplicitFormula/RegularizedPrimePowerSeriesIntegral.lean
++++ TaylorGalois/Odlyzko/ExplicitFormula/RegularizedPrimePowerSeriesIntegral.lean
+@@ -5,7 +5,7 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.ExplicitFormula.RegularizedPrimePowerIntegral
++public import TaylorGalois.Odlyzko.ExplicitFormula.RegularizedPrimePowerIntegral
+ public import Mathlib.MeasureTheory.Integral.DominatedConvergence
+ 
+ @[expose] public section
+--- upstream/FLT/Slop/Odlyzko/ExplicitFormula/RegularizedRightVerticalIntegral.lean
++++ TaylorGalois/Odlyzko/ExplicitFormula/RegularizedRightVerticalIntegral.lean
+@@ -5,9 +5,9 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.ExplicitFormula.RegularizedDigammaVerticalIntegral
+-public import FLT.Slop.Odlyzko.ExplicitFormula.RegularizedPrimePowerSeriesIntegral
+-public import FLT.Slop.Odlyzko.ExplicitFormula.RightVerticalExpansion
++public import TaylorGalois.Odlyzko.ExplicitFormula.RegularizedDigammaVerticalIntegral
++public import TaylorGalois.Odlyzko.ExplicitFormula.RegularizedPrimePowerSeriesIntegral
++public import TaylorGalois.Odlyzko.ExplicitFormula.RightVerticalExpansion
+ 
+ @[expose] public section
+ 
+--- upstream/FLT/Slop/Odlyzko/ExplicitFormula/RegularizedTartar.lean
++++ TaylorGalois/Odlyzko/ExplicitFormula/RegularizedTartar.lean
+@@ -5,7 +5,7 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.ExplicitFormula.TartarPoitouTransform
++public import TaylorGalois.Odlyzko.ExplicitFormula.TartarPoitouTransform
+ 
+ @[expose] public section
+ 
+--- upstream/FLT/Slop/Odlyzko/ExplicitFormula/RegularizedTartarDecay.lean
++++ TaylorGalois/Odlyzko/ExplicitFormula/RegularizedTartarDecay.lean
+@@ -5,7 +5,7 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.ExplicitFormula.RegularizedTartarTransform
++public import TaylorGalois.Odlyzko.ExplicitFormula.RegularizedTartarTransform
+ public import Mathlib.Analysis.Fourier.RiemannLebesgueLemma
+ 
+ @[expose] public section
+--- upstream/FLT/Slop/Odlyzko/ExplicitFormula/RegularizedTartarFourier.lean
++++ TaylorGalois/Odlyzko/ExplicitFormula/RegularizedTartarFourier.lean
+@@ -5,7 +5,7 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.ExplicitFormula.RegularizedTartarLimit
++public import TaylorGalois.Odlyzko.ExplicitFormula.RegularizedTartarLimit
+ public import Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform
+ 
+ @[expose] public section
+--- upstream/FLT/Slop/Odlyzko/ExplicitFormula/RegularizedTartarLimit.lean
++++ TaylorGalois/Odlyzko/ExplicitFormula/RegularizedTartarLimit.lean
+@@ -5,7 +5,7 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.ExplicitFormula.RegularizedTartarTransform
++public import TaylorGalois.Odlyzko.ExplicitFormula.RegularizedTartarTransform
+ 
+ @[expose] public section
+ 
+--- upstream/FLT/Slop/Odlyzko/ExplicitFormula/RegularizedTartarSecondDerivative.lean
++++ TaylorGalois/Odlyzko/ExplicitFormula/RegularizedTartarSecondDerivative.lean
+@@ -5,7 +5,7 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.TestFunction.TartarSecondDerivativeBounds
++public import TaylorGalois.Odlyzko.TestFunction.TartarSecondDerivativeBounds
+ public import Mathlib.Analysis.Calculus.FDeriv.Measurable
+ 
+ @[expose] public section
+--- upstream/FLT/Slop/Odlyzko/ExplicitFormula/RegularizedTartarTransform.lean
++++ TaylorGalois/Odlyzko/ExplicitFormula/RegularizedTartarTransform.lean
+@@ -5,7 +5,7 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.ExplicitFormula.RegularizedTartar
++public import TaylorGalois.Odlyzko.ExplicitFormula.RegularizedTartar
+ public import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
+ public import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
+ 
+--- upstream/FLT/Slop/Odlyzko/ExplicitFormula/RightVerticalExpansion.lean
++++ TaylorGalois/Odlyzko/ExplicitFormula/RightVerticalExpansion.lean
+@@ -5,10 +5,10 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.CompletedZeta.FunctionalEquationLogDeriv
+-public import FLT.Slop.Odlyzko.CompletedZeta.RightHalfPlane
+-public import FLT.Slop.Odlyzko.ExplicitFormula.ArchimedeanKernel
+-public import FLT.Slop.Odlyzko.ExplicitFormula.CompletedZetaPoleContour
++public import TaylorGalois.Odlyzko.CompletedZeta.FunctionalEquationLogDeriv
++public import TaylorGalois.Odlyzko.CompletedZeta.RightHalfPlane
++public import TaylorGalois.Odlyzko.ExplicitFormula.ArchimedeanKernel
++public import TaylorGalois.Odlyzko.ExplicitFormula.CompletedZetaPoleContour
+ 
+ @[expose] public section
+ 
+--- upstream/FLT/Slop/Odlyzko/ExplicitFormula/SelectedHeightHorizontalVanishing.lean
++++ TaylorGalois/Odlyzko/ExplicitFormula/SelectedHeightHorizontalVanishing.lean
+@@ -5,11 +5,11 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.ExplicitFormula.RegularizedPoitouContourLimit
+-public import FLT.Slop.Odlyzko.ExplicitFormula.RegularizedPoitouUniformQuadraticDecay
+-public import FLT.Slop.Odlyzko.ExplicitFormula.RegularizedPoitouQuadraticLittleO
+-public import FLT.Slop.Odlyzko.ExplicitFormula.SelectedHeightSequence
+-public import FLT.Slop.Odlyzko.ExplicitFormula.ZeroFreeRectangles
++public import TaylorGalois.Odlyzko.ExplicitFormula.RegularizedPoitouContourLimit
++public import TaylorGalois.Odlyzko.ExplicitFormula.RegularizedPoitouUniformQuadraticDecay
++public import TaylorGalois.Odlyzko.ExplicitFormula.RegularizedPoitouQuadraticLittleO
++public import TaylorGalois.Odlyzko.ExplicitFormula.SelectedHeightSequence
++public import TaylorGalois.Odlyzko.ExplicitFormula.ZeroFreeRectangles
+ 
+ @[expose] public section
+ 
+--- upstream/FLT/Slop/Odlyzko/ExplicitFormula/SelectedHeightLogDerivative.lean
++++ TaylorGalois/Odlyzko/ExplicitFormula/SelectedHeightLogDerivative.lean
+@@ -5,8 +5,8 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.ExplicitFormula.CompletedZetaCenterLogBound
+-public import FLT.Slop.Odlyzko.ExplicitFormula.QuantitativeZeroFreeHeights
++public import TaylorGalois.Odlyzko.ExplicitFormula.CompletedZetaCenterLogBound
++public import TaylorGalois.Odlyzko.ExplicitFormula.QuantitativeZeroFreeHeights
+ 
+ @[expose] public section
+ 
+--- upstream/FLT/Slop/Odlyzko/ExplicitFormula/SelectedHeightQuadraticGrowth.lean
++++ TaylorGalois/Odlyzko/ExplicitFormula/SelectedHeightQuadraticGrowth.lean
+@@ -5,7 +5,7 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.ExplicitFormula.SelectedHeightZeroCount
++public import TaylorGalois.Odlyzko.ExplicitFormula.SelectedHeightZeroCount
+ 
+ @[expose] public section
+ 
+--- upstream/FLT/Slop/Odlyzko/ExplicitFormula/SelectedHeightSequence.lean
++++ TaylorGalois/Odlyzko/ExplicitFormula/SelectedHeightSequence.lean
+@@ -5,7 +5,7 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.ExplicitFormula.SelectedHeightQuadraticGrowth
++public import TaylorGalois.Odlyzko.ExplicitFormula.SelectedHeightQuadraticGrowth
+ 
+ @[expose] public section
+ 
+--- upstream/FLT/Slop/Odlyzko/ExplicitFormula/SelectedHeightZeroCount.lean
++++ TaylorGalois/Odlyzko/ExplicitFormula/SelectedHeightZeroCount.lean
+@@ -5,8 +5,8 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.ExplicitFormula.CompletedZetaMovingCenterLogBound
+-public import FLT.Slop.Odlyzko.ExplicitFormula.SelectedHeightLogDerivative
++public import TaylorGalois.Odlyzko.ExplicitFormula.CompletedZetaMovingCenterLogBound
++public import TaylorGalois.Odlyzko.ExplicitFormula.SelectedHeightLogDerivative
+ 
+ @[expose] public section
+ 
+--- upstream/FLT/Slop/Odlyzko/ExplicitFormula/TartarPoitouPositivity.lean
++++ TaylorGalois/Odlyzko/ExplicitFormula/TartarPoitouPositivity.lean
+@@ -5,7 +5,7 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.ExplicitFormula.TartarPoitouTransform
++public import TaylorGalois.Odlyzko.ExplicitFormula.TartarPoitouTransform
+ public import Mathlib.Analysis.Complex.PhragmenLindelof
+ 
+ @[expose] public section
+--- upstream/FLT/Slop/Odlyzko/ExplicitFormula/TartarPoitouTransform.lean
++++ TaylorGalois/Odlyzko/ExplicitFormula/TartarPoitouTransform.lean
+@@ -5,7 +5,7 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.ExplicitFormula.PoitouTransform
++public import TaylorGalois.Odlyzko.ExplicitFormula.PoitouTransform
+ public import Mathlib.Analysis.Calculus.ParametricIntegral
+ 
+ @[expose] public section
+--- upstream/FLT/Slop/Odlyzko/ExplicitFormula/WeightedDiskArgumentPrinciple.lean
++++ TaylorGalois/Odlyzko/ExplicitFormula/WeightedDiskArgumentPrinciple.lean
+@@ -5,7 +5,7 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.ExplicitFormula.FinitePunctureRemoval
++public import TaylorGalois.Odlyzko.ExplicitFormula.FinitePunctureRemoval
+ public import Mathlib.Analysis.Analytic.IsolatedZeros
+ 
+ @[expose] public section
+--- upstream/FLT/Slop/Odlyzko/ExplicitFormula/WeightedRectangleArgumentPrinciple.lean
++++ TaylorGalois/Odlyzko/ExplicitFormula/WeightedRectangleArgumentPrinciple.lean
+@@ -5,8 +5,8 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.FromPrimeNumberTheoremAnd.RectangleIntegral
+-public import FLT.Slop.Odlyzko.ExplicitFormula.WeightedDiskArgumentPrinciple
++public import TaylorGalois.Odlyzko.FromPrimeNumberTheoremAnd.RectangleIntegral
++public import TaylorGalois.Odlyzko.ExplicitFormula.WeightedDiskArgumentPrinciple
+ 
+ @[expose] public section
+ 
+--- upstream/FLT/Slop/Odlyzko/ExplicitFormula/ZeroFreeCircleSelection.lean
++++ TaylorGalois/Odlyzko/ExplicitFormula/ZeroFreeCircleSelection.lean
+@@ -5,7 +5,7 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.ExplicitFormula.FiniteSetAvoidance
++public import TaylorGalois.Odlyzko.ExplicitFormula.FiniteSetAvoidance
+ public import Mathlib.Analysis.Complex.JensenFormula
+ 
+ @[expose] public section
+--- upstream/FLT/Slop/Odlyzko/ExplicitFormula/ZeroFreeLogDerivativeBound.lean
++++ TaylorGalois/Odlyzko/ExplicitFormula/ZeroFreeLogDerivativeBound.lean
+@@ -5,8 +5,8 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.ExplicitFormula.AnalyticLogOnBall
+-public import FLT.Slop.Odlyzko.ExplicitFormula.BorelCaratheodoryDerivative
++public import TaylorGalois.Odlyzko.ExplicitFormula.AnalyticLogOnBall
++public import TaylorGalois.Odlyzko.ExplicitFormula.BorelCaratheodoryDerivative
+ 
+ @[expose] public section
+ 
+--- upstream/FLT/Slop/Odlyzko/ExplicitFormula/ZeroFreeRectangles.lean
++++ TaylorGalois/Odlyzko/ExplicitFormula/ZeroFreeRectangles.lean
+@@ -5,7 +5,7 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.ExplicitFormula.CompletedZetaRectangle
++public import TaylorGalois.Odlyzko.ExplicitFormula.CompletedZetaRectangle
+ public import Mathlib.Order.Interval.Set.Infinite
+ 
+ @[expose] public section
+--- upstream/FLT/Slop/Odlyzko/Numerics/CompactCertificate.lean
++++ TaylorGalois/Odlyzko/Numerics/CompactCertificate.lean
+@@ -5,9 +5,9 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.Numerics.Integrability
+-public import FLT.Slop.Odlyzko.Numerics.PolynomialCertificate
+-public import FLT.Slop.Odlyzko.Numerics.Tail
++public import TaylorGalois.Odlyzko.Numerics.Integrability
++public import TaylorGalois.Odlyzko.Numerics.PolynomialCertificate
++public import TaylorGalois.Odlyzko.Numerics.Tail
+ 
+ /-! TODO: Add doc-string. -/
+ 
+--- upstream/FLT/Slop/Odlyzko/Numerics/Integrability.lean
++++ TaylorGalois/Odlyzko/Numerics/Integrability.lean
+@@ -5,8 +5,8 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.Numerics.Integral
+-public import FLT.Slop.Odlyzko.TestFunction.Quadratic
++public import TaylorGalois.Odlyzko.Numerics.Integral
++public import TaylorGalois.Odlyzko.TestFunction.Quadratic
+ 
+ /-! TODO: Add doc-string. -/
+ 
+--- upstream/FLT/Slop/Odlyzko/Numerics/Integral.lean
++++ TaylorGalois/Odlyzko/Numerics/Integral.lean
+@@ -5,8 +5,8 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.Numerics.Tail
+-public import FLT.Slop.Odlyzko.TestFunction.Amplitude
++public import TaylorGalois.Odlyzko.Numerics.Tail
++public import TaylorGalois.Odlyzko.TestFunction.Amplitude
+ public import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
+ public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+ 
+--- upstream/FLT/Slop/Odlyzko/Numerics/IntegralTail.lean
++++ TaylorGalois/Odlyzko/Numerics/IntegralTail.lean
+@@ -5,10 +5,10 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.Numerics.Degree
+-public import FLT.Slop.Odlyzko.Numerics.CompactCertificate
+-public import FLT.Slop.Odlyzko.Numerics.Integrability
+-public import FLT.Slop.Odlyzko.TestFunction.Bounds
++public import TaylorGalois.Odlyzko.Numerics.Degree
++public import TaylorGalois.Odlyzko.Numerics.CompactCertificate
++public import TaylorGalois.Odlyzko.Numerics.Integrability
++public import TaylorGalois.Odlyzko.TestFunction.Bounds
+ 
+ /-! TODO: Add doc-string. -/
+ 
+--- upstream/FLT/Slop/Odlyzko/Numerics/PolynomialCertificate.lean
++++ TaylorGalois/Odlyzko/Numerics/PolynomialCertificate.lean
+@@ -5,8 +5,8 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.Numerics.Degree
+-public import FLT.Slop.Odlyzko.TestFunction.TaylorBound
++public import TaylorGalois.Odlyzko.Numerics.Degree
++public import TaylorGalois.Odlyzko.TestFunction.TaylorBound
+ public import Mathlib.Analysis.Calculus.Deriv.Polynomial
+ public import Mathlib.Analysis.Complex.ExponentialBounds
+ public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+--- upstream/FLT/Slop/Odlyzko/TestFunction/Amplitude.lean
++++ TaylorGalois/Odlyzko/TestFunction/Amplitude.lean
+@@ -5,7 +5,7 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.TestFunction.Basic
++public import TaylorGalois.Odlyzko.TestFunction.Basic
+ public import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
+ 
+ /-! TODO: Add doc-string. -/
+--- upstream/FLT/Slop/Odlyzko/TestFunction/Bounds.lean
++++ TaylorGalois/Odlyzko/TestFunction/Bounds.lean
+@@ -5,7 +5,7 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.TestFunction.Fourier
++public import TaylorGalois.Odlyzko.TestFunction.Fourier
+ public import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
+ public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+ 
+--- upstream/FLT/Slop/Odlyzko/TestFunction/ComplexFourier.lean
++++ TaylorGalois/Odlyzko/TestFunction/ComplexFourier.lean
+@@ -5,9 +5,9 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.TestFunction.Bounds
+-public import FLT.Slop.Odlyzko.TestFunction.Continuity
+-public import FLT.Slop.Odlyzko.ExplicitFormula.Admissible
++public import TaylorGalois.Odlyzko.TestFunction.Bounds
++public import TaylorGalois.Odlyzko.TestFunction.Continuity
++public import TaylorGalois.Odlyzko.ExplicitFormula.Admissible
+ public import Mathlib.Analysis.Fourier.Convolution
+ public import Mathlib.Analysis.Fourier.Inversion
+ 
+--- upstream/FLT/Slop/Odlyzko/TestFunction/Continuity.lean
++++ TaylorGalois/Odlyzko/TestFunction/Continuity.lean
+@@ -5,7 +5,7 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.TestFunction.Amplitude
++public import TaylorGalois.Odlyzko.TestFunction.Amplitude
+ public import Mathlib.Analysis.Calculus.LHopital
+ public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Sinc
+ 
+--- upstream/FLT/Slop/Odlyzko/TestFunction/Differentiability.lean
++++ TaylorGalois/Odlyzko/TestFunction/Differentiability.lean
+@@ -5,7 +5,7 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.TestFunction.Fourier
++public import TaylorGalois.Odlyzko.TestFunction.Fourier
+ public import Mathlib.Analysis.Calculus.ParametricIntegral
+ 
+ @[expose] public section
+--- upstream/FLT/Slop/Odlyzko/TestFunction/Fourier.lean
++++ TaylorGalois/Odlyzko/TestFunction/Fourier.lean
+@@ -5,8 +5,8 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.TestFunction.Weight
+-public import FLT.Slop.Odlyzko.TestFunction.Amplitude
++public import TaylorGalois.Odlyzko.TestFunction.Weight
++public import TaylorGalois.Odlyzko.TestFunction.Amplitude
+ 
+ /-! TODO: Add doc-string. -/
+ 
+--- upstream/FLT/Slop/Odlyzko/TestFunction/Quadratic.lean
++++ TaylorGalois/Odlyzko/TestFunction/Quadratic.lean
+@@ -5,7 +5,7 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.TestFunction.Fourier
++public import TaylorGalois.Odlyzko.TestFunction.Fourier
+ public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+ public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+ 
+--- upstream/FLT/Slop/Odlyzko/TestFunction/TartarDerivativeBounds.lean
++++ TaylorGalois/Odlyzko/TestFunction/TartarDerivativeBounds.lean
+@@ -5,8 +5,8 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.TestFunction.Differentiability
+-public import FLT.Slop.Odlyzko.ExplicitFormula.RegularizedTartar
++public import TaylorGalois.Odlyzko.TestFunction.Differentiability
++public import TaylorGalois.Odlyzko.ExplicitFormula.RegularizedTartar
+ public import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
+ 
+ @[expose] public section
+--- upstream/FLT/Slop/Odlyzko/TestFunction/TartarSecondDerivativeBounds.lean
++++ TaylorGalois/Odlyzko/TestFunction/TartarSecondDerivativeBounds.lean
+@@ -5,7 +5,7 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.TestFunction.TartarDerivativeBounds
++public import TaylorGalois.Odlyzko.TestFunction.TartarDerivativeBounds
+ 
+ @[expose] public section
+ 
+--- upstream/FLT/Slop/Odlyzko/TestFunction/TaylorBound.lean
++++ TaylorGalois/Odlyzko/TestFunction/TaylorBound.lean
+@@ -5,8 +5,8 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.Numerics.CosineTaylor
+-public import FLT.Slop.Odlyzko.TestFunction.Quadratic
++public import TaylorGalois.Odlyzko.Numerics.CosineTaylor
++public import TaylorGalois.Odlyzko.TestFunction.Quadratic
+ 
+ /-! TODO: Add doc-string. -/
+ 
+--- upstream/FLT/Slop/Odlyzko/TestFunction/Weight.lean
++++ TaylorGalois/Odlyzko/TestFunction/Weight.lean
+@@ -5,7 +5,7 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.TestFunction.Basic
++public import TaylorGalois.Odlyzko.TestFunction.Basic
+ public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+ 
+ /-! TODO: Add doc-string. -/
+--- upstream/FLT/Slop/Odlyzko/Theta/CoordinateIntegration.lean
++++ TaylorGalois/Odlyzko/Theta/CoordinateIntegration.lean
+@@ -5,7 +5,7 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.Theta.GaussianPeriodization
++public import TaylorGalois.Odlyzko.Theta.GaussianPeriodization
+ 
+ /-! TODO: Add doc-string. -/
+ 
+--- upstream/FLT/Slop/Odlyzko/Theta/CoordinateMeasure.lean
++++ TaylorGalois/Odlyzko/Theta/CoordinateMeasure.lean
+@@ -5,7 +5,7 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.Theta.FourierCoefficientUnfolding
++public import TaylorGalois.Odlyzko.Theta.FourierCoefficientUnfolding
+ public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
+ 
+ /-! TODO: Add doc-string. -/
+--- upstream/FLT/Slop/Odlyzko/Theta/Coordinates.lean
++++ TaylorGalois/Odlyzko/Theta/Coordinates.lean
+@@ -5,7 +5,7 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.Theta.ThetaSeries
++public import TaylorGalois.Odlyzko.Theta.ThetaSeries
+ 
+ /-! TODO: Add doc-string. -/
+ 
+--- upstream/FLT/Slop/Odlyzko/Theta/FourierCharacters.lean
++++ TaylorGalois/Odlyzko/Theta/FourierCharacters.lean
+@@ -5,7 +5,7 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.Theta.TorusPeriodization
++public import TaylorGalois.Odlyzko.Theta.TorusPeriodization
+ 
+ /-! TODO: Add doc-string. -/
+ 
+--- upstream/FLT/Slop/Odlyzko/Theta/FourierCoefficientUnfolding.lean
++++ TaylorGalois/Odlyzko/Theta/FourierCoefficientUnfolding.lean
+@@ -5,8 +5,8 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.Theta.CoordinateIntegration
+-public import FLT.Slop.Odlyzko.Theta.FourierCharacters
++public import TaylorGalois.Odlyzko.Theta.CoordinateIntegration
++public import TaylorGalois.Odlyzko.Theta.FourierCharacters
+ 
+ /-! TODO: Add doc-string. -/
+ 
+--- upstream/FLT/Slop/Odlyzko/Theta/GaussianFourierCoefficient.lean
++++ TaylorGalois/Odlyzko/Theta/GaussianFourierCoefficient.lean
+@@ -5,7 +5,7 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.Theta.CoordinateMeasure
++public import TaylorGalois.Odlyzko.Theta.CoordinateMeasure
+ 
+ /-! TODO: Add doc-string. -/
+ 
+--- upstream/FLT/Slop/Odlyzko/Theta/GaussianPeriodization.lean
++++ TaylorGalois/Odlyzko/Theta/GaussianPeriodization.lean
+@@ -5,8 +5,8 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.Theta.Coordinates
+-public import FLT.Slop.Odlyzko.Theta.TorusPeriodization
++public import TaylorGalois.Odlyzko.Theta.Coordinates
++public import TaylorGalois.Odlyzko.Theta.TorusPeriodization
+ 
+ /-! TODO: Add doc-string. -/
+ 
+--- upstream/FLT/Slop/Odlyzko/Theta/NumberField.lean
++++ TaylorGalois/Odlyzko/Theta/NumberField.lean
+@@ -5,7 +5,7 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.Theta.PoissonSummation
++public import TaylorGalois.Odlyzko.Theta.PoissonSummation
+ public import Mathlib.NumberTheory.NumberField.Discriminant.Basic
+ 
+ /-! TODO: Add doc-string. -/
+--- upstream/FLT/Slop/Odlyzko/Theta/PoissonSummation.lean
++++ TaylorGalois/Odlyzko/Theta/PoissonSummation.lean
+@@ -5,7 +5,7 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.Theta.GaussianFourierCoefficient
++public import TaylorGalois.Odlyzko.Theta.GaussianFourierCoefficient
+ 
+ /-! TODO: Add doc-string. -/
+ 
+--- upstream/FLT/Slop/Odlyzko/Theta/ScaledEmbedding.lean
++++ TaylorGalois/Odlyzko/Theta/ScaledEmbedding.lean
+@@ -5,8 +5,8 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.Theta.NumberField
+-public import FLT.Slop.Odlyzko.Theta.TracePairing
++public import TaylorGalois.Odlyzko.Theta.NumberField
++public import TaylorGalois.Odlyzko.Theta.TracePairing
+ 
+ /-! TODO: Add doc-string. -/
+ 
+--- upstream/FLT/Slop/Odlyzko/Theta/ThetaSeries.lean
++++ TaylorGalois/Odlyzko/Theta/ThetaSeries.lean
+@@ -5,8 +5,8 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.Theta.DualLattice
+-public import FLT.Slop.Odlyzko.Theta.GaussianSummability
++public import TaylorGalois.Odlyzko.Theta.DualLattice
++public import TaylorGalois.Odlyzko.Theta.GaussianSummability
+ 
+ /-! TODO: Add doc-string. -/
+ 
+--- upstream/FLT/Slop/Odlyzko/Theta/TraceCovolume.lean
++++ TaylorGalois/Odlyzko/Theta/TraceCovolume.lean
+@@ -5,8 +5,8 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.Theta.PoissonSummation
+-public import FLT.Slop.Odlyzko.Theta.TraceDualLattice
++public import TaylorGalois.Odlyzko.Theta.PoissonSummation
++public import TaylorGalois.Odlyzko.Theta.TraceDualLattice
+ public import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
+ 
+ /-! TODO: Add doc-string. -/
+--- upstream/FLT/Slop/Odlyzko/Theta/TraceDualLattice.lean
++++ TaylorGalois/Odlyzko/Theta/TraceDualLattice.lean
+@@ -5,7 +5,7 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.Theta.ScaledEmbedding
++public import TaylorGalois.Odlyzko.Theta.ScaledEmbedding
+ 
+ /-! TODO: Add doc-string. -/
+ 
+--- upstream/FLT/Slop/Odlyzko/Theta/TracePairing.lean
++++ TaylorGalois/Odlyzko/Theta/TracePairing.lean
+@@ -5,7 +5,7 @@
+ -/
+ module
+ 
+-public import FLT.Slop.Odlyzko.Theta.TraceDualIdeal
++public import TaylorGalois.Odlyzko.Theta.TraceDualIdeal
+ public import Mathlib.NumberTheory.NumberField.CanonicalEmbedding.Basic
+ public import Mathlib.RingTheory.Trace.Basic
+ 
+@@ -112,7 +112,7 @@
+   have hemb :
+       (∑ σ : K →ₐ[ℚ] ℂ, σ (x * y)) =
+         ∑ φ : K →+* ℂ, φ (x * y) := by
+-    rw [Fintype.sum_equiv RingHom.equivRatAlgHom]
++    rw [Fintype.sum_equiv (RingHom.equivRatAlgHom K ℂ)]
+     simp
+   have htrace :
+       ((Algebra.trace ℚ K (x * y) : ℚ) : ℂ) =

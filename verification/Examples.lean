@@ -270,3 +270,31 @@ example : ¬ Means.symmetric (Tail.positive 4 10 181144) := by
   decide
 
 end WildFiveChecks
+
+namespace SmallMultiplierChecks
+open TaylorGalois
+
+-- The dyadic calculation includes an even index with a nontrivial odd factor.
+example : Means.symmetric (Tail.positive 3 12 1500000) :=
+  Tail.positive_small_multiplier_symmetric_even
+    (by decide) (by decide) (by decide) (by decide) (by decide)
+
+-- These indices test the wild complementary factors at seven, three and seventeen.
+example : Means.symmetric (Tail.positive 6 14 1900000) :=
+  Tail.positive_small_multiplier_symmetric_even
+    (by decide) (by decide) (by decide) (by decide) (by decide)
+
+example : Means.symmetric (Tail.positive 8 6 600000) :=
+  Tail.positive_small_multiplier_symmetric_even
+    (by decide) (by decide) (by decide) (by decide) (by decide)
+
+example : Means.symmetric (Tail.positive 16 34 11000000) :=
+  Tail.positive_small_multiplier_symmetric_even
+    (by decide) (by decide) (by decide) (by decide) (by decide)
+
+example : ¬ Means.symmetric (Tail.positive 6 14 1900001) := by
+  rw [Tail.positive_small_multiplier_symmetric_iff_even
+    (by decide) (by decide) (by decide) (by decide)]
+  decide
+
+end SmallMultiplierChecks

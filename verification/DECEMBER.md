@@ -2,13 +2,19 @@
 
 This report maps the additional results in Khai-Hoan Nguyen-Dang, *Galois groups of Taylor polynomials: prescriptions and arithmetic families*, to their Lean statements. It supplements the [main proof guide](REVIEW.md). The reference revision is the author's manuscript dated 13 December 2026; labels below refer to its LaTeX labels, since proposition numbers can change with the exposition.
 
-**The sharp exceptional bound in Theorem B and arbitrary logarithmic savings are proved. The whole revised manuscript is not yet fully formalized.** The main outstanding inputs are the random-polynomial probability theorem and the specified larger-multiplier group cases. The positive `N=1` and signed rational families now have their complete classifications for `n ≥ k ≥ 1`, including the generic Schinzel argument. The general polynomial-weight appendix cutoff is now proved; effective starting-degree refinements remain partly or wholly unfinished.
+**The sharp exceptional bound in Theorem B and arbitrary logarithmic savings are proved. The whole revised manuscript is not yet fully formalized.** The main outstanding input is the random-polynomial probability theorem. The six-multiplier symmetric-group classification is complete for every positive even index. The positive `N=1` and signed rational families now have their complete classifications for `n ≥ k ≥ 1`, including the generic Schinzel argument. The general polynomial-weight appendix cutoff is now proved; effective starting-degree refinements remain partly or wholly unfinished.
+
+The broader [whole-manuscript scope audit](MANUSCRIPT_SCOPE.md) also records
+the unformalized Mittag–Leffler and reciprocal-factorial-power propositions,
+the exponential applications, and the remaining automatic-sequence and
+numbered-program computability steps. These additional assertions should
+not be inferred from the completed results catalogued below.
 
 ## Verification and scope
 
 Every source module under `TaylorGalois/` is imported by [TaylorGalois.lean](../TaylorGalois.lean). [check_imports.py](check_imports.py) enforces this before the build, preventing unimported draft files from escaping the audit. [Audit.lean](Audit.lean) checks transitive axioms for every project declaration, including private and generated declarations. It allows only `propext`, `Classical.choice`, and `Quot.sound`.
 
-An axiom audit does not remove hypotheses from a theorem's type. [Statements.lean](Statements.lean) therefore prints both the unconditional conclusions and the actual assumptions of conditional results. `UniformPNT` and `PolylogPrimes` now have proofs in [UniformAP](../TaylorGalois/UniformAP.lean). `FourPrimeEstimate` and the larger-multiplier symmetry hypotheses in `TailFrequencies` remain visible. They are not introduced as axioms, and their consequences are not advertised as proofs of those hypotheses.
+An axiom audit does not remove hypotheses from a theorem's type. [Statements.lean](Statements.lean) therefore prints both the unconditional conclusions and the actual assumptions of conditional results. `UniformPNT` and `PolylogPrimes` now have proofs in [UniformAP](../TaylorGalois/UniformAP.lean). `FourPrimeEstimate` remains an explicit mathematical hypothesis of the full bounded-alphabet conclusions. The generic `TailFrequencies` interface also retains an eventual-symmetry argument, now discharged for all six stated multipliers and every positive even index. These interfaces are not introduced as axioms.
 
 The project keeps its pinned Lean 4.33.1 and mathlib revision. The existing five main results and their executable constructions remain available. `Reciprocal.theorem_B` retains its earlier interface; `Reciprocal.theorem_B_sharp` supplies the new sharp count.
 
@@ -249,8 +255,8 @@ The new `Random` modules prove these inputs without `FourPrimeEstimate`:
 - finite Fourier inversion for independent weighted sums, including exact
   joint polynomial-remainder identities over arbitrary positive integer
   moduli and their nontrivial-character discrepancy bounds;
-- a strict scalar Fourier contraction for every positive interval law
-  modulo a fixed positive integer;
+- a strict scalar Fourier contraction for every positive normalized interval
+  law with at least two letters, modulo a fixed positive integer;
 - for every monic modulus polynomial with unit constant coefficient,
   error at most `β^(n/d)` in each prescribed remainder probability,
   with the same `β < 1` for all such polynomials of degree `d`;
@@ -315,6 +321,39 @@ for every alphabet length `L≥26`, and the uniform law works for every `L≥35`
 These results concern actual divisor discrepancies; they do not yet give the
 required Galois-group probability estimate.
 
+[RandomSublinearDiscrepancy](../TaylorGalois/RandomSublinearDiscrepancy.lean)
+proves monotonicity in the denominator cutoff and the eventual comparison
+`ceil(n^θ) ≤ floor(n/2000)` for every real `θ < 1`. Consequently, the same
+rapid decay holds at `floor(n/2)+ceil(n^θ)`. For every `L ≥ 26`, one
+certified positive law works for all such exponents and all decay powers;
+the uniform law works for every `L ≥ 35`. This discharges the cutoff
+comparison needed to apply the discrepancy estimate in the reference's
+sublinear-excess range.
+
+### Finite factor statistics and exact iid interpretation
+
+[RandomSmallPrimeSieve](../TaylorGalois/RandomSmallPrimeSieve.lean) proves
+finite Brun bounds for simultaneous small-prime avoidance. The Euler-product
+and distinct-factor moment bounds are proved for the actual finite-field
+polynomials, with the same integer coefficient vector in every reduction.
+[RandomRoughPolynomial](../TaylorGalois/RandomRoughPolynomial.lean) combines
+this sieve with the checked discrepancy estimates: for a certified positive
+law on any alphabet of at least 26 letters, and for the uniform law from 35,
+the probability that all four reductions avoid every monic irreducible
+polynomial with nonzero constant coefficient and degree at most
+`floor(sqrt(n/96))` is at most `C/n²`, for every `n ≥ 96`.
+
+[RandomMonicRowBridge](../TaylorGalois/RandomMonicRowBridge.lean) identifies
+the finite product law exactly with the iid Taylor-row model, including
+coefficient reversal. Rational reducibility produces a common factor degree
+in the four reductions. The exceptional factors that are powers of `X`
+have exact geometric probabilities and can be removed in an explicit union
+bound. The remaining bound still contains simultaneous factor-degree events;
+their required decay is not claimed here. The inverse-square avoidance
+bound concerns finite-field roughness and does not prove rational
+irreducibility or full symmetric Galois action. See
+[RANDOM_POLYNOMIALS.md](RANDOM_POLYNOMIALS.md) for the formulas and hypotheses.
+
 ### The remaining random-polynomial theorem
 
 For `L ≥ 26` and every number field, `Alphabet.proposition_2_12` proves the full measure/category conclusion **assuming `FourPrimeEstimate L`**. The input is the one-degree probability estimate of Bary-Soroker, Koukoulopoulos and Kozma, [Theorem 8 and (2.9)](https://arxiv.org/pdf/2007.14567). The new `uniform_ae_zero_of_fourPrime` in [AlphabetUniform](../TaylorGalois/AlphabetUniform.lean) proves the uniform-law conclusion for `L ≥ 35` from that same input. `uniformEstimate_of_fourPrime` also supplies the legacy global `UniformEstimate` interface. Thus the uniform Fourier calculation is complete; the random-polynomial probability theorem remains to be formalized.
@@ -329,10 +368,11 @@ The quotient characters are now identified with reciprocal-series fractions,
 and the gcd regrouping with exact monic multiplicities is proved. The actual
 bounded-degree discrepancy is assembled from these identities and the
 four-prime estimates. The asymptotic optimization is checked through
-`floor(n/2)+floor(n/2000)`. Discharging `FourPrimeEstimate` still requires the
-factor-degree sieve, permutation-group argument and probability-space
-integration. Specializing this linear range to the reference's sublinear-excess
-cutoff also requires formal monotonicity and eventual comparison.
+`floor(n/2)+floor(n/2000)`, and monotonicity covers every sublinear excess.
+Discharging `FourPrimeEstimate` still requires the full factor-degree sieve
+and permutation-group argument. The precise scope of the finite sieve and
+probability-space identifications is recorded in
+[RANDOM_POLYNOMIALS.md](RANDOM_POLYNOMIALS.md).
 The new constant-2 endpoint does not
 replace those measure and prescribed-prefix conclusions.
 
@@ -462,6 +502,53 @@ proper-block bound completes every positive even index, including exact
 five-adic valuation one. No unproved local estimate, Odlyzko bound, or
 symmetric-group classification is retained as a hypothesis.
 
+### Complete classification for all six small multipliers
+
+[TailSmallMultipliersComplete](../TaylorGalois/TailSmallMultipliersComplete.lean)
+completes `rem:katz-small-prime-tails` for every
+`N ∈ {2,3,4,6,8,16}` and every positive even `k`. The common sufficient cutoff is
+
+$$
+n>8k+(99999+200k^2)(k-1).
+$$
+
+Above this cutoff, `positive_small_multiplier_symmetric_iff_even` proves
+that the group is `S_n` exactly when `gcd(k,n+1)=1`.
+`positive_small_multiplier_frequency_even` gives the unconditional triple
+`(φ(k)/k,0,1−φ(k)/k)`. The sharper multiplier-two and multiplier-four
+cutoffs above remain available. No optimality is claimed for the common bound.
+
+The [proof note](SMALL_MULTIPLIERS.md) records the complete assembly.
+The local different bound is proved at every rational prime. The actual
+prime-power root field has a long tame factor when the prime divides `k`,
+leaving a bounded complementary degree and a discriminant surplus at most
+`k²`. For multipliers `3` and `6`, the separate coefficient-prime estimate
+is `v₃(Disc K) ≤ [K:ℚ]`. Its derivative proof handles the possible index
+of the power order and does not assume monogenicity.
+
+An invariant reduction fiber supplies the proper-block bound. For `N=3`,
+the dyadic Newton edge is proved for every even index, including its odd
+geometric factor. The root field is totally complex, and the proper normal
+block has odd size. This proves that the actual orbit field is totally
+complex as well. Its discriminant is bounded by `21^(degree+k²)`.
+
+[TailOdlyzko](../TaylorGalois/TailOdlyzko.lean) uses the complete pinned
+Poitou explicit-formula proof to show, for every totally complex number field
+`E` of degree `r` and every natural number `C`,
+
+$$
+(43/2)^r<|\operatorname{Disc}E|\quad(r\ge100000),
+\qquad
+|\operatorname{Disc}E|\le21^{r+C}\Longrightarrow r\le99999+200C.
+$$
+
+The resulting contradiction excludes every proper normal block and gives
+full symmetry. The analytic proof, numerical specialization, local bounds,
+and Galois-group conclusion all have proofs. They are not hypotheses of
+the final classification or frequency theorem. The imported analytic
+sources, original license, exact revision and compatibility patch are
+recorded in [odlyzko/SOURCE.md](odlyzko/SOURCE.md).
+
 ### Complete multiplier-three/index-four and multiplier-eleven results
 
 The whole statement `prop:katz-three-four` is now proved. In
@@ -545,7 +632,39 @@ multiplier-three and multiplier-eleven results above.
 
 [TailMinkowski](../TaylorGalois/TailMinkowski.lean) proves the strict discriminant-exponent inequality `3*(r-1) < 2*e` whenever the absolute field discriminant divides `2^e` and `r>1`. [TailMinkowskiQuadratic](../TaylorGalois/TailMinkowskiQuadratic.lean) finishes the borderline classification: if also `e ≤ r`, then `r=2`, the field discriminant is `-4`, and a square root of `-1` generates the field.
 
-**Remaining:** the cases `N ∈ {3,6,8,16}` of `rem:katz-small-prime-tails` for general even indices, apart from the complete `N=3,k=4` result. The `N=2` and `N=4` cases are now complete for every positive even index, and the whole proposition `prop:katz-three-four` is complete. The general-`N` theorem `positive_frequency` in [TailFrequencies](../TaylorGalois/TailFrequencies.lean) retains its eventual-symmetry hypothesis; the proved specializations discharge it in their stated ranges. The signed frequency theorem is unconditional for every positive index. Irreducibility densities for other multipliers alone do not establish their Galois-group frequencies. The unrestricted multiplier-frequency assertion in `rem:katz-multipliers` is a question in the manuscript, not an established theorem awaiting formalization.
+The six-multiplier proposition `rem:katz-small-prime-tails` and the
+whole proposition `prop:katz-three-four` are complete. The general-`N`
+interface `positive_frequency` in
+[TailFrequencies](../TaylorGalois/TailFrequencies.lean) retains its
+explicit eventual-symmetry hypothesis for reuse; the six-multiplier
+specialization discharges it for every positive even index. The signed
+frequency theorem is unconditional for every positive index.
+Irreducibility densities for unrestricted positive multipliers alone do
+not determine their Galois-group frequencies. The unrestricted assertion
+in `rem:katz-multipliers` is a question in the manuscript, rather than an
+established theorem awaiting formalization.
+
+## 7. Periodic rational families
+
+[FrequencyPeriodThree](../TaylorGalois/FrequencyPeriodThree.lean) proves
+the missing degree-three endpoint in `prop:period2`. Every section of
+degree at least three of `(a+bX)/(1-cX²)`, with nonzero rational parameters
+`a,b,c`, is other. The
+argument uses transitivity of the alternating action on at least three
+roots: a proper nonconstant rational divisor excludes alternating
+containment, while a nonseparable section is already other.
+
+[FrequencyPeriodic](../TaylorGalois/FrequencyPeriodic.lean) treats
+`P/(1-X^d)` for `d ≥ 3` and `deg P = d-1`. It proves the formal generating
+series identity and the complete-block factorization
+
+$$
+f_{d(m+1)-1}(X)=P(X)\sum_{j=0}^{m}X^{dj}.
+$$
+
+Every block with `m ≥ 1` is other. The density of its residue class then
+gives `liminf o_f(N) ≥ 1/d`. These statements allow zero interior
+coefficients of `P` and do not assume that the sections are separable.
 
 ## Reproduction
 
@@ -553,6 +672,7 @@ multiplier-three and multiplier-eleven results above.
 python3 verification/check_imports.py
 python3 verification/check_analytic_sources.py
 python3 verification/check_local_different.py
+python3 verification/check_odlyzko.py
 lake build
 lake env lean verification/Audit.lean
 lake env lean verification/Statements.lean

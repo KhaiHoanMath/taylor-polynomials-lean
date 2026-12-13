@@ -471,3 +471,77 @@ open TaylorGalois
 #print axioms RandomPolynomial.positive_law_fourPrime_linear_discrepancy_rapid
 #print axioms RandomPolynomial.exists_positive_law_linear_discrepancy
 #print axioms RandomPolynomial.uniform_law_linear_discrepancy_bound
+
+-- All six small multipliers, with every arithmetic and analytic input discharged
+#print Tail.smallMultiplierCutoff
+#print Tail.RootFieldDiscrBound
+#print Tail.ComplexDiscriminantDegreeBound
+#check Tail.local_different_bound
+#check Tail.positive_bad_three_root_field_discr_bound
+#check Tail.positive_prime_power_field_discr_surplus
+#check Tail.totallyComplex_discr_margin
+#check Tail.totallyComplex_degree_bound_of_discr_le
+#check Tail.positive_small_multiplier_symmetric_iff_even
+#check Tail.positive_small_multiplier_frequency_even
+#print axioms Tail.local_different_bound
+#print axioms Tail.positive_bad_three_root_field_discr_bound
+#print axioms Tail.totallyComplex_discr_margin
+#print axioms Tail.positive_small_multiplier_symmetric_iff_even
+#print axioms Tail.positive_small_multiplier_frequency_even
+
+-- The actual discrepancy also covers every sublinear excess beyond half degree
+#check RandomPolynomial.jointBoundedDiscrepancy_mono
+#check RandomPolynomial.positive_law_fourPrime_sublinear_discrepancy_rapid
+#check RandomPolynomial.uniform_law_sublinear_discrepancy_rapid
+#check RandomPolynomial.exists_positive_law_sublinear_discrepancy
+#print axioms RandomPolynomial.positive_law_fourPrime_sublinear_discrepancy_rapid
+#print axioms RandomPolynomial.exists_positive_law_sublinear_discrepancy
+
+-- Actual rational factors, coupled reductions, and the exceptional factor X
+#print RandomPolynomial.jointFactorDegreeEvent
+#print RandomPolynomial.jointShiftedUnitFactorDegreeEvent
+#check RandomPolynomial.exists_monic_small_integral_factor
+#check RandomPolynomial.exists_simultaneous_monic_small_factor
+#check RandomPolynomial.reducible_monicPolynomial_mass_le_sum_joint_factors
+#check RandomPolynomial.monicPolynomial_X_pow_mass
+#check RandomPolynomial.exists_uniform_X_adic_rate
+#check RandomPolynomial.reducible_mass_le_X_power_and_shifted_factors
+#print axioms RandomPolynomial.reducible_monicPolynomial_mass_le_sum_joint_factors
+#print axioms RandomPolynomial.exists_uniform_X_adic_rate
+#print axioms RandomPolynomial.reducible_mass_le_X_power_and_shifted_factors
+
+-- Finite polynomial sieves and their exact probability-space interpretation
+#check RandomPolynomial.primePolynomial_euler_le
+#check RandomPolynomial.joint_small_prime_avoidance_explicit
+#check RandomPolynomial.joint_small_prime_avoidance_log
+#check RandomPolynomial.polynomial_factor_count_geometric_tail
+#check RandomPolynomial.joint_small_factor_count_tail
+#check RandomPolynomial.iid_monicRow_event
+#print axioms RandomPolynomial.joint_small_prime_avoidance_explicit
+#print axioms RandomPolynomial.polynomial_factor_count_geometric_tail
+#print axioms RandomPolynomial.iid_monicRow_event
+
+-- A quantitative bound for actual simultaneous finite-field roughness
+#print RandomPolynomial.jointRoughMass
+#check RandomPolynomial.positive_law_joint_roughness_bound
+#check RandomPolynomial.exists_positive_law_roughness
+#check RandomPolynomial.uniform_law_roughness_bound
+#check RandomPolynomial.iid_monicRow_reducible_le_joint_factors
+#check RandomPolynomial.iid_monicRow_reducible_le_X_power_and_shifted_factors
+#print axioms RandomPolynomial.exists_positive_law_roughness
+#print axioms RandomPolynomial.uniform_law_roughness_bound
+#print axioms RandomPolynomial.iid_monicRow_reducible_le_X_power_and_shifted_factors
+
+-- Exact periodic sections and their actual other-frequency lower bound
+#check Frequency.Period.not_alt_of_proper_divisor
+#check Frequency.Period.all_other_of_three_le
+#check Frequency.Period.periodic_generating_series
+#check Frequency.Period.periodic_block_factorization
+#check Frequency.Period.periodic_block_other
+#check Frequency.Period.periodic_other_liminf
+#print axioms Frequency.Period.all_other_of_three_le
+#print axioms Frequency.Period.periodic_other_liminf
+
+-- This finite-state limit criterion explicitly takes the matrix limit as input
+#check Frequency.DigitSystem.matrix_criterion
+#check Frequency.DigitSystem.matrix_limit_criterion

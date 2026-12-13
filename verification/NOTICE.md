@@ -34,7 +34,7 @@ These are imported dependencies, not new proofs authored by this project. The lo
 
 [analytic_sources.json](analytic_sources.json) records the 753 external source files in this proof's import closure. [check_analytic_sources.py](check_analytic_sources.py) verifies their SHA-256 hashes and the four repository revisions; GitHub Actions runs that check before compiling the project. The common mathlib revision remains pinned separately in the Lake manifest.
 
-## Local different bounds at three and five
+## Local different bounds at arbitrary rational primes
 
 [TailThreeLocalDifferent](../TaylorGalois/TailThreeLocalDifferent.lean) exposes a
 proved local different bound from the Apache-2.0 development
@@ -61,6 +61,39 @@ mathematical changes, source patch, hashes and audit are recorded in
 [FIVE_ADAPTATION.md](local_different/FIVE_ADAPTATION.md). The original
 prime-three proof remains unchanged. Both proof slices are included in the
 whole-library transitive-axiom audit and the CI source-hash check.
+
+[TailLocalDifferent](../TaylorGalois/TailLocalDifferent.lean) extends the
+argument to an arbitrary rational prime. The internal parameter record
+contains only the prime and its primality proof; the public endpoint
+constructs that record and has no additional mathematical assumption.
+The proof includes the general prime-binomial Frobenius congruence and
+primitive-element perturbation. The exact changes and source hashes are
+recorded in [PRIME_ADAPTATION.md](local_different/PRIME_ADAPTATION.md).
+The prime-three and prime-five versions are retained with their original
+provenance. This generalization is a project adaptation, not a theorem
+claimed to have appeared verbatim in the upstream source.
+
+## Poitou--Odlyzko discriminant estimate
+
+The complete analytic proof slice under
+[TaylorGalois/Odlyzko](../TaylorGalois/Odlyzko/) is adapted from
+[The FLT Project](https://github.com/ImperialCollegeLondon/FLT), revision
+`01370b013e55c83f1994af814cd31cb8fb2ef653`. The 208 source modules retain
+their upstream authorship and copyright notices and are distributed under
+the original [Apache-2.0 license](odlyzko/LICENSE).
+[The source record](odlyzko/SOURCE.md) gives the complete import closure,
+the pinned toolchains, compatibility changes, and source-to-port mapping.
+The CI hash check covers every source in that directory and the exact
+adaptation patch.
+
+The imported proof establishes the explicit-formula estimate used here.
+The project contribution in
+[TailOdlyzkoIntegral](../TaylorGalois/TailOdlyzkoIntegral.lean),
+[TailOdlyzkoNumerics](../TaylorGalois/TailOdlyzkoNumerics.lean), and
+[TailOdlyzko](../TaylorGalois/TailOdlyzko.lean) supplies a numerical
+specialization and the degree bound needed for the positive Taylor
+families. The estimate is unconditional and concerns the actual number-field
+discriminant. No discriminant table or GRH statement is supplied as an axiom.
 
 ## Mathematical input kept as a hypothesis
 
@@ -93,8 +126,12 @@ the argument and its correspondence with the Lean modules.
 
 The `Random` modules give Lean proofs of finite Fourier inversion,
 power-basis mixing, rational-function separation, polynomial large-sieve
-bounds and four-field averaging steps. Their mathematical reference is
-Sections 5–6 of the Bary-Soroker–Koukoulopoulos–Kozma paper cited above.
-These are ingredients of the input theorem; `FourPrimeEstimate` itself
+bounds and four-field averaging steps, following Sections 5–6 of the
+Bary-Soroker–Koukoulopoulos–Kozma paper cited above. The finite Brun sieve,
+prime-polynomial Euler bounds and distinct-factor moments formalize further
+ingredients corresponding to selected arguments in Sections 8–9. Exact
+finite/iid identities and rational-factor reduction lemmas connect these
+estimates to the actual Taylor sections. These are ingredients of the
+input theorem; `FourPrimeEstimate` itself
 remains an explicit hypothesis of the full measure and category
 conclusions. No theorem from that paper is supplied as a new axiom.
