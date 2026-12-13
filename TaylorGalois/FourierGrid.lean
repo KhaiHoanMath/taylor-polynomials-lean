@@ -106,7 +106,7 @@ private theorem mult_step {u v x y z d a b e f : ℝ}
   rw [abs_le] at hr hd hm ⊢
   constructor <;> linarith only [hr, hd, hm, hb]
 
-private theorem grid_error (i : ℕ) (hi : i < 420) (hpos : 0 < i) :
+theorem grid_error (i : ℕ) (hi : i < 420) (hpos : 0 < i) :
     |val i - 1000000000000 * cos (angle i)| ≤ 60 * (i:ℝ)^2 - 40 := by
   induction i using Nat.strong_induction_on with
   | h i ih =>

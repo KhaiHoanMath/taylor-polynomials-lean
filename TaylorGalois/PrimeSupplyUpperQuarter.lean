@@ -109,7 +109,7 @@ theorem gain_small {b L : ℕ} (hb : 7 ≤ b) (hb' : b ≤ 9) (hL : 1000000 ≤ 
 
 set_option exponentiation.threshold 1024 in
 set_option maxRecDepth 4096 in
-private theorem terminal_size (hb : 7 ≤ b) (hn : bound a b C ≤ n)
+theorem terminal_size (hb : 7 ≤ b) (hn : bound a b C ≤ n)
     {u : ℕ} (hm : m = n / 4 - 2) (hu : u = n - m)
     (ha : a + (b : ℤ) * u = A) (hA : 0 < A) :
     ∃ z w : ℕ, z.Prime ∧ z ∣ b ∧ w * m ! ≤ progression A b m ∧

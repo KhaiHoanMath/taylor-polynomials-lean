@@ -46,7 +46,7 @@ theorem specialNumerator_mod (A : ℤ[X]) (w : Witness a b n p j) :
     rw [← pow_add,Nat.add_sub_of_le hle]]
   ring
 
-private theorem not_dvd_special (w : Witness a b n p j)
+theorem not_dvd_special (w : Witness a b n p j)
     (hk : (specialNumerator A a b).natAbs ≤ n) (hk₀ : specialNumerator A a b ≠ 0) :
     ¬(p:ℤ) ∣ A.eval (j:ℤ) := by
   intro hd
@@ -56,7 +56,7 @@ private theorem not_dvd_special (w : Witness a b n p j)
   exact Nat.not_dvd_of_pos_of_lt (Int.natAbs_pos.mpr hk₀) (hk.trans_lt w.large)
     (Int.natCast_dvd.mp hs)
 
-private theorem top_eval_bound (hh : ∀ i ≤ A.natDegree, (A.coeff i).natAbs ≤ h)
+theorem top_eval_bound (hh : ∀ i ≤ A.natDegree, (A.coeff i).natAbs ≤ h)
     (hm : (A.natDegree+1)*h ≤ n) (hn : 1 ≤ n) :
     (A.eval (n:ℤ)).natAbs ≤ n^(A.natDegree+1) := by
   rw [eval_eq_sum_range]
@@ -77,21 +77,21 @@ def HasTail (a : ℤ) (b : ℕ) (A : ℤ[X]) (D J r : ℕ) (u : ℕ → ℚ) : P
   ∀ i : ℕ, J ≤ i →
     u i = ((A.eval (i:ℤ):ℤ):ℚ) / ((D:ℚ) * ((a:ℚ)/b+i) * (i.factorial:ℚ)^r)
 
-private def weights (a : ℤ) (b : ℕ) (u : ℕ → ℚ) (i : ℕ) : ℚ :=
+def weights (a : ℤ) (b : ℕ) (u : ℕ → ℚ) (i : ℕ) : ℚ :=
   u i * ((a+(b:ℤ)*i:ℤ):ℚ) / (a:ℚ)
 
-private theorem denom_ne (ha : a.natAbs.Coprime b) (hb : 2 ≤ b) (i : ℕ) :
+theorem denom_ne (ha : a.natAbs.Coprime b) (hb : 2 ≤ b) (i : ℕ) :
     a+(b:ℤ)*i ≠ 0 := by
   intro hz
   exact nonintegral ha hb ⟨-(i:ℤ),by linarith⟩
 
-private theorem weights_ne (ha : a.natAbs.Coprime b) (hb : 2 ≤ b)
+theorem weights_ne (ha : a.natAbs.Coprime b) (hb : 2 ≤ b)
     (hu : ∀ i, u i ≠ 0) (i : ℕ) : weights a b u i ≠ 0 := by
   have h₀ : a ≠ 0 := by simpa using denom_ne ha hb 0
   exact div_ne_zero (mul_ne_zero (hu i) (Int.cast_ne_zero.mpr (denom_ne ha hb i)))
     (Int.cast_ne_zero.mpr h₀)
 
-private theorem row_weights (ha : a.natAbs.Coprime b) (hb : 2 ≤ b) (n : ℕ) :
+theorem row_weights (ha : a.natAbs.Coprime b) (hb : 2 ≤ b) (n : ℕ) :
     row a b n (weights a b u) = ∑ i ∈ range (n+1), monomial i (u i) := by
   have h₀ : a ≠ 0 := by simpa using denom_ne ha hb 0
   refine sum_congr rfl fun i _ ↦ ?_
@@ -116,12 +116,12 @@ private theorem tail_weights (ha : a.natAbs.Coprime b) (hb : 2 ≤ b) (hD : 0 < 
   field_simp
 
 
-private theorem tail_ne (hu : ∀ i, u i ≠ 0) (he : HasTail a b A D J r u)
+theorem tail_ne (hu : ∀ i, u i ≠ 0) (he : HasTail a b A D J r u)
     {i : ℕ} (hi : J ≤ i) : A.eval (i:ℤ) ≠ 0 := by
   intro hz
   exact hu i (by rw [he i hi,hz]; simp)
 
-private theorem tail_val (w : Witness a b n p j) (ha : a.natAbs.Coprime b)
+theorem tail_val (w : Witness a b n p j) (ha : a.natAbs.Coprime b)
     (hb : 2 ≤ b) (hD : 0 < D) (hD' : D ≤ n) (hu : ∀ i, u i ≠ 0)
     (he : HasTail a b A D J r u) {i : ℕ} (hi : J ≤ i) (hi' : i ≤ n) :
     padicValRat p (weights a b u i) = (padicValInt p (A.eval (i:ℤ)):ℤ) := by
@@ -173,11 +173,11 @@ usual maximum norm. -/
 noncomputable def height (A : ℤ[X]) : ℕ :=
   (range (A.natDegree+1)).sup (fun i ↦ (A.coeff i).natAbs)
 
-private theorem height_bound (A : ℤ[X]) (i : ℕ) (hi : i ≤ A.natDegree) :
+theorem height_bound (A : ℤ[X]) (i : ℕ) (hi : i ≤ A.natDegree) :
     (A.coeff i).natAbs ≤ height A :=
   le_sup (f := fun i ↦ (A.coeff i).natAbs) (mem_range.mpr (Nat.lt_succ_iff.mpr hi))
 
-private theorem explicit_exclusions
+theorem explicit_exclusions
     (ha : a.natAbs.Coprime b) (hb : 2 ≤ b) (hD : 0 < D)
     (hu : ∀ i, u i ≠ 0) (he : HasTail a b A D J r u)
     (hk₀ : specialNumerator A a b ≠ 0)

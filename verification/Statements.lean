@@ -205,11 +205,18 @@ open TaylorGalois
 #print axioms Extremal.same_field_conclusions
 #print axioms Extremal.comparison_at_most_quadratic
 
--- The logarithmic rate still has the prime-supply input shown here
+-- The exact prime-supply inputs and their unconditional proofs
 #print Extremal.PolylogPrimes
 #print Extremal.UniformPNT
 #check Extremal.UniformPNT.polylog
 #check Extremal.comparison_log
+#check Extremal.uniformPNT
+#check Extremal.polylogPrimes
+#check Extremal.comparison_log_unconditional
+#check Extremal.same_field_log_unconditional
+#check Extremal.comparison_log_at_most_quadratic
+#print axioms Extremal.uniformPNT
+#print axioms Extremal.comparison_log_at_most_quadratic
 
 -- Robust prime supply and polynomial weights
 #check Reciprocal.subexponential
@@ -219,6 +226,13 @@ open TaylorGalois
 #check Reciprocal.PolynomialWeights.main
 #check Reciprocal.PolynomialWeights.at_explicitThreshold
 #check Reciprocal.PolynomialWeights.half_at_appendix_bound
+#check Reciprocal.PolynomialWeights.group_at_explicitThreshold
+#check Reciprocal.PolynomialWeights.group_at_appendix_bound
+#check Reciprocal.PolynomialWeights.group_at_tailThreshold
+#check Reciprocal.half_group_of_reduced_threshold_finite
+#check Binomial.half_classification_of_reduced_threshold_finite
+#print axioms Reciprocal.PolynomialWeights.group_at_appendix_bound
+#print axioms Binomial.half_classification_of_reduced_threshold_finite
 #print axioms Reciprocal.PolynomialWeights.main
 #print axioms Slice.numerical_loss
 
@@ -241,13 +255,18 @@ open TaylorGalois
 #print axioms Polylog.logarithm_discriminant_roots_of_unity
 #print axioms Polylog.Two.odd_square_symmetric
 
--- These two statements retain PolylogPrimes as an explicit hypothesis
+-- The original interfaces and the unconditional assembled bounds
 #check Polylog.residual_log
 #check Polylog.higher_log
+#check Polylog.residual_log_unconditional
+#check Polylog.higher_log_unconditional
+#print axioms Polylog.higher_log_unconditional
 
 -- Fourier certificates and unconditional computable upper endpoint
 #check Fourier26.exists_law
 #check Fourier26.four_prime_iff
+#check Fourier26.Uniform.fourierTest
+#print axioms Fourier26.Uniform.fourierTest
 #check Alphabet.Upper.word_spec
 #check Alphabet.Upper.word_visits
 #print axioms Fourier26.four_prime_iff
@@ -259,8 +278,10 @@ open TaylorGalois
 #check Alphabet.proposition_2_12
 #check Alphabet.proposition_2_13
 #check Alphabet.uniform_ae_zero
+#check Alphabet.uniformEstimate_of_fourPrime
+#check Alphabet.uniform_ae_zero_of_fourPrime
 
--- Rational-family irreducibility: no implicit claim of full symmetric groups
+-- Rational-family irreducibility and the complete positive N=1 classification
 #check Tail.positive_irreducible_iff
 #check Tail.reduced_irreducible_prime_power
 #check Tail.positive_of_edges_iff
@@ -270,10 +291,18 @@ open TaylorGalois
 #check Tail.small_multiplier_irreducible_density
 #check Tail.signed_cubics
 #check Tail.positive_frequency
+#check Tail.positive_symmetric
+#check Tail.positive_symmetric_iff
+#check Tail.positive_frequency_unconditional
+#print axioms Tail.positive_symmetric
+#print axioms Tail.positive_frequency_unconditional
 #check Tail.signed_frequency
+#check Tail.signed_power_two_irreducible
+#check Tail.signed_power_two_symmetric
+#print axioms Tail.signed_power_two_symmetric
 #print axioms Tail.small_multiplier_irreducible_iff
 
--- Arithmetic ingredients for the remaining rational-family group proof
+-- Arithmetic ingredients, including dyadic ramification and discriminant cancellation
 #check Tail.swan
 #check Tail.swan_quotient
 #check Tail.Swan.valuation
@@ -286,3 +315,32 @@ open TaylorGalois
 #print axioms Tail.ThreeTerm.inertia
 #print axioms Tail.symmetric_label_of_orbitField_degree_one
 #print axioms Tail.two_power_quadratic
+
+#check Tail.symmetric_of_trinomial_discr
+#check Tail.symmetric_of_trinomial_discr_le
+#check Tail.symmetric_of_trinomial_discr_le_of_ramified_root
+#check Tail.total_ramification_of_norm_two
+#check Tail.total_ramification_of_powerBasis
+#check Tail.signed_twice_odd_discr
+#print axioms Tail.signed_twice_odd_discr
+
+-- The signed group problem reduces completely to irreducibility.
+#check Tail.signed_discr_bound
+#check Tail.signed_symmetric_of_irreducible
+#check Tail.signed_symmetric_iff_irreducible
+#check Tail.signed_frequency_of_irreducible
+#print axioms Tail.signed_symmetric_iff_irreducible
+#print axioms Tail.signed_frequency_of_irreducible
+
+
+-- Schinzel's argument and the complete signed classification
+#check Schinzel.signedQuotient_irreducible
+#check Tail.signed_irreducible
+#check Tail.signed_irreducible_iff
+#check Tail.signed_symmetric
+#check Tail.signed_symmetric_iff
+#check Tail.signed_frequency_unconditional
+#print axioms Schinzel.signedQuotient_irreducible
+#print axioms Tail.signed_irreducible_iff
+#print axioms Tail.signed_symmetric_iff
+#print axioms Tail.signed_frequency_unconditional

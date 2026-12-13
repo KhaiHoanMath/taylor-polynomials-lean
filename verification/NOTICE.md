@@ -17,8 +17,32 @@ The mathematical reference for the section numbers and finite data is Khai-Hoan 
 The adapted mathlib sources retain their notices and are distributed under the [Apache License 2.0](Apache-2.0.txt).
 
 
-## Mathematical inputs kept as hypotheses
+## Siegel–Walfisz dependency
+
+[UniformAP](../TaylorGalois/UniformAP.lean) uses the proved character-form Siegel–Walfisz theorem in Jonas Whidden's [Bombieri–Vinogradov in Lean](https://github.com/kimihiro64/bombieri-vinogradov). The project is pinned to commit `7a1748306e026825ed6a5555516cc2f28989b2ac`. The imported theorem is `BombieriVinogradov.SiegelWalfisz.siegel_walfisz` in `BombieriVinogradov.Assembly.SiegelWalfisz.Main`.
+
+The dependency chain uses the following exact revisions, all with Apache-2.0 repository licenses:
+
+| Dependency | Revision |
+| --- | --- |
+| [BombieriVinogradov](https://github.com/kimihiro64/bombieri-vinogradov) | `7a1748306e026825ed6a5555516cc2f28989b2ac` |
+| [PrimeNumberTheoremAnd](https://github.com/kimihiro64/PrimeNumberTheoremAnd) | `0f15a38c619298b5cd786d39a84dd4bb8997324c` |
+| [Robin1984](https://github.com/kimihiro64/Robin1984) | `bfa72aec0c25c8ee29cefe4449d778ff30412bee` |
+| [LeanArchitect](https://github.com/hanwenzhu/LeanArchitect) | `d9013cc08bd2b5483e837368dfa4cc7ead92a5c2` |
+
+These are imported dependencies, not new proofs authored by this project. The local contribution is the bridge from their character sum theorem to the exact `UniformPNT` and `PolylogPrimes` statements used here, followed by the unconditional extremal and polylogarithm bounds in [LogSavingComplete](../TaylorGalois/LogSavingComplete.lean). The statement and transitive-axiom audits include this bridge. The asymptotic constants retain the usual ineffectivity of the Siegel step.
+
+[analytic_sources.json](analytic_sources.json) records the 753 external source files in this proof's import closure. [check_analytic_sources.py](check_analytic_sources.py) verifies their SHA-256 hashes and the four repository revisions; GitHub Actions runs that check before compiling the project. The common mathlib revision remains pinned separately in the Lake manifest.
+
+## Mathematical input kept as a hypothesis
 
 [AlphabetMain](../TaylorGalois/AlphabetMain.lean) states the one-degree random-polynomial estimate of L. Bary-Soroker, D. Koukoulopoulos and G. Kozma, *Irreducibility of random polynomials: general measures*, Invent. Math. **233** (2023), 1041–1120, [arXiv:2007.14567](https://arxiv.org/abs/2007.14567), Theorem 8 and (2.9), as the explicit hypothesis `FourPrimeEstimate`. The Fourier verification and the deductions from that input are formalized; the input theorem itself is not yet proved in this project.
 
-[ExtremalLog](../TaylorGalois/ExtremalLog.lean) states uniform prime supply for logarithmically growing moduli as `PolylogPrimes` and deduces it from the explicitly stated hypothesis `UniformPNT`. These are propositions supplied as theorem arguments. Neither is introduced as an axiom. The unconditional qualitative comparisons use only the project's proved prime number theorem in fixed progressions.
+[ExtremalLog](../TaylorGalois/ExtremalLog.lean) retains its earlier conditional interfaces for reuse. Their prime-supply inputs now have proofs in [UniformAP](../TaylorGalois/UniformAP.lean); the new assembled conclusions no longer require them as hypotheses. [AlphabetUniform](../TaylorGalois/AlphabetUniform.lean) proves the uniform-law Fourier condition and reduces the uniform probability conclusion to the same still-unproved `FourPrimeEstimate` input.
+
+
+## Schinzel's signed irreducibility argument
+
+[SchinzelFull](../TaylorGalois/SchinzelFull.lean) and its supporting modules give a new Lean formalization of the coprime signed-quotient argument in A. Schinzel, *Solution d'un problème de K. Zarankiewicz sur les suites de puissances consécutives de nombres irrationnels*, Colloquium Mathematicum **9** (1962), 291–296, [doi:10.4064/cm-9-2-291-296](https://doi.org/10.4064/cm-9-2-291-296), together with the correction, **12** (1964), 289, [doi:10.4064/cm-12-2-289](https://doi.org/10.4064/cm-12-2-289). The original paper and correction were both checked. The coefficient identities in the exceptional six-term analysis are proved directly in Lean, including the sign affected by the correction.
+
+The proof uses Thomas Browning's Mathlib criterion `Polynomial.irreducible_of_mirror` and the mirror/trinomial infrastructure, under Mathlib's Apache-2.0 license. The new contribution is the coefficient-square dichotomy, symbolic support-parity classification, exceptional sign calculation, quotient–mirror coprimality, and assembly for the actual signed Taylor sections. [TailSignedFull](../TaylorGalois/TailSignedFull.lean) combines this with the local Galois argument to prove the exact irreducibility and symmetric-group classifications and unconditional frequency formula.

@@ -2,13 +2,13 @@
 
 This report maps the additional results in Khai-Hoan Nguyen-Dang, *Galois groups of Taylor polynomials: prescriptions and arithmetic families*, to their Lean statements. It supplements the [main proof guide](REVIEW.md). The reference revision is the author's manuscript dated 13 December 2026; labels below refer to its LaTeX labels, since proposition numbers can change with the exposition.
 
-**The sharp exceptional bound in Theorem B is now proved. The whole revised manuscript is not yet fully formalized.** The main outstanding inputs are uniform prime supply for logarithmically growing moduli, the random-polynomial probability theorem used by the bounded-alphabet construction, and the remaining arithmetic assembly for the rational-family Galois groups. Some explicit starting-degree refinements also remain.
+**The sharp exceptional bound in Theorem B and arbitrary logarithmic savings are proved. The whole revised manuscript is not yet fully formalized.** The main outstanding inputs are the random-polynomial probability theorem and the specified larger-multiplier group cases. The positive `N=1` and signed rational families now have their complete classifications for `n ≥ k ≥ 1`, including the generic Schinzel argument. The general polynomial-weight appendix cutoff is now proved; effective starting-degree refinements remain partly or wholly unfinished.
 
 ## Verification and scope
 
 Every source module under `TaylorGalois/` is imported by [TaylorGalois.lean](../TaylorGalois.lean). [check_imports.py](check_imports.py) enforces this before the build, preventing unimported draft files from escaping the audit. [Audit.lean](Audit.lean) checks transitive axioms for every project declaration, including private and generated declarations. It allows only `propext`, `Classical.choice`, and `Quot.sound`.
 
-An axiom audit does not remove hypotheses from a theorem's type. [Statements.lean](Statements.lean) therefore prints both the unconditional conclusions and the actual assumptions of conditional results. In particular, `PolylogPrimes`, `FourPrimeEstimate`, and the symmetry hypotheses in `TailFrequencies` remain visible. They are not introduced as axioms, and their consequences are not advertised as proofs of those hypotheses.
+An axiom audit does not remove hypotheses from a theorem's type. [Statements.lean](Statements.lean) therefore prints both the unconditional conclusions and the actual assumptions of conditional results. `UniformPNT` and `PolylogPrimes` now have proofs in [UniformAP](../TaylorGalois/UniformAP.lean). `FourPrimeEstimate` and the larger-multiplier symmetry hypotheses in `TailFrequencies` remain visible. They are not introduced as axioms, and their consequences are not advertised as proofs of those hypotheses.
 
 The project keeps its pinned Lean 4.33.1 and mathlib revision. The existing five main results and their executable constructions remain available. `Reciprocal.theorem_B` retains its earlier interface; `Reciprocal.theorem_B_sharp` supplies the new sharp count.
 
@@ -97,7 +97,19 @@ The rational and odd-degree cases are also available. The no-quadratic-subfield 
 
 `exists_comparison_extension` constructs a comparison field inside an algebraic closure with degree at most two over the original field. `comparison_at_most_quadratic` proves the uniform qualitative comparison for that field. The extension is on the **binomial side only**.
 
-**Remaining quantitative input.** [ExtremalLog](../TaylorGalois/ExtremalLog.lean) proves the displayed arbitrary logarithmic gain under `PolylogPrimes b C`. This predicate requires a prime in every relevant reduced progression, uniformly when the modulus is at most any fixed power of the logarithm. `UniformPNT.polylog` derives it from the precisely stated `UniformPNT`. Neither input is currently proved. The unconditional qualitative comparison uses the proved prime number theorem for fixed moduli and does not imply the stronger logarithmic rate.
+### Arbitrary logarithmic savings
+
+[UniformAP](../TaylorGalois/UniformAP.lean) proves `uniformPNT : UniformPNT` and `polylogPrimes : PolylogPrimes b C` for every `b ≥ 2` and real `C`. The proof imports the character-form Siegel–Walfisz theorem from the pinned [Bombieri–Vinogradov development](https://github.com/kimihiro64/bombieri-vinogradov/tree/7a1748306e026825ed6a5555516cc2f28989b2ac), applies finite character orthogonality, removes higher prime powers, and controls the principal term using the ordinary prime number theorem. The modulus and reduced residue are quantified after the common threshold.
+
+[LogSavingComplete](../TaylorGalois/LogSavingComplete.lean) proves, for every real `B`, the bound
+
+$$
+\#\operatorname{excess}_{F,E}(X;u)\le C_B\frac{\sqrt X}{(1+\log X)^B}
+$$
+
+eventually, with the constant and threshold chosen before the entire admissible array `u`. `comparison_log_unconditional` retains only the intended algebraic `ComparisonField` condition. `same_field_log_unconditional` discharges that condition in the same-field cases above. `comparison_log_at_most_quadratic` chooses one extension of relative degree at most two before every exponent `B`.
+
+These are unconditional existential asymptotics. The Siegel–Walfisz argument includes the ineffective Siegel step; it does not supply numerical constants or starting degrees.
 
 ## 3. Logarithm and higher polylogarithms
 
@@ -162,7 +174,7 @@ $$
 
 `odd_square_symmetric` specializes this to odd square degrees. The interval hypothesis is part of its type; it does not settle the odd squares inside that dyadic interval.
 
-**Remaining quantitative input.** `residual_log` and `higher_log` in [LogSaving](../TaylorGalois/LogSaving.lean) retain `PolylogPrimes 2 0`. The arbitrary logarithmic saving for odd weights at least three and for the weight-one residual set is therefore still conditional in Lean, even though the corresponding qualitative savings are complete.
+**Quantitative conclusion.** [LogSavingComplete](../TaylorGalois/LogSavingComplete.lean) discharges `PolylogPrimes 2 0`. `residual_log_unconditional` gives arbitrary logarithmic savings for every positive weight after excluding the specified weight-one twisted-square family. `higher_log_unconditional` gives the bound for the full exceptional set for every `k ≥ 2`, including odd weights. Both apply over every fixed number field and to every nonzero rational constant term. Their constants and thresholds are existential, rather than numerical.
 
 ## 4. Polynomial weights and losses of witness primes
 
@@ -172,13 +184,43 @@ $$
 
 [SliceMain](../TaylorGalois/SliceMain.lean) proves the manuscript's numerical allowance `bn/(800*c*phi(Q)*log n)` in a selected reduced progression, together with the required congruence conditions. Its conclusion is eventual. The construction of a valid residue is also formalized.
 
-**Effective scope.** In [PrimeSupplyBudgetPolynomial](../TaylorGalois/PrimeSupplyBudgetPolynomial.lean), `at_explicitThreshold` proves explicit irreducibility for all denominators and explicit alternating containment and odd-degree symmetry for denominator two. `half_at_appendix_bound` still uses the general exponential threshold. The full general-denominator explicit group threshold for polynomial weights, the reduced half-integral bound below the general threshold, and the explicit onset of the numerical-loss result remain unfinished. These limitations do not affect the unconditional eventual conclusions or their sharp counts.
+### Effective scope
+
+[PrimeSupplyBudgetPolynomialTail](../TaylorGalois/PrimeSupplyBudgetPolynomialTail.lean) proves `group_at_appendix_bound` over every number field `F`, for every reduced parameter `a/b` with `a ∈ ℤ`, `b ≥ 2` and `gcd(|a|,b)=1`. Let `A` be an integer polynomial of degree `d`, let `D > 0`, `J` and `r` be natural numbers, and let every rational coefficient `u_i` be nonzero. The `HasTail` hypothesis is the equality
+
+$$
+u_i=\frac{A(i)}{D(a/b+i)(i!)^r}\qquad(i\ge J).
+$$
+
+Assuming `K=b^d A(-a/b)≠0`, the conclusion is irreducibility, alternating containment, and symmetry in odd degree whenever
+
+$$
+n\ge\max\left\{
+\operatorname{threshold}(F,a,b,0),\,
+100J,\,100D,\,100|K|,\,
+100(d+2)^2,\,100(d+1)H(A),\,100H_{\rm prefix}
+\right\}.
+$$
+
+Here `H_prefix` bounds the numerator and denominator of every prefix coefficient. The tail-index argument forces witness indices to occur after the prefix, removing the earlier stronger condition `|a|+bJ ≤ n`. The theorem concerns the original Taylor section and all denominator branches. A second theorem, `group_at_tailThreshold`, gives an elementary alternative threshold based on `2^80` and `b^4`.
+
+[HalfFiniteGroup](../TaylorGalois/HalfFiniteGroup.lean) proves the reduced half-integral cutoff
+
+$$
+n\ge\left\lceil\max\{100|a|,2C,R_F\}\right\rceil
+$$
+
+throughout **`n < 3000`**, for every odd numerator, every nonnegative margin `C`, and every number field, provided the nonzero row multipliers are `p`-adic units at every prime `p > n+C`. [HalfFiniteCertificates](../TaylorGalois/HalfFiniteCertificates.lean) uses 130 prime-pair bands, 12 singleton coprime-index certificates, and 14 two-prime bands. These cover the 45,000 admissible `(a,n)` pairs. [HalfFiniteBinomial](../TaylorGalois/HalfFiniteBinomial.lean) additionally proves both alternating/symmetric classification equivalences for the binomial sections in that range.
+
+**Remaining:** the reduced half-integral cutoff for unit rows and binomial sections in degrees `n ≥ 3000`; replacement of the general base cutoff by the manuscript's `N₂` in the `b=2` polynomial-weight theorem; and the explicit onset of the numerical-loss theorem in `SliceMain`. The prime-unit hypothesis of `HalfFiniteGroup` does not automatically cover the possible losses of witness primes for polynomial tails, even within the finite range. The finite-range theorem also does not assert the missing quantitative prime-distribution estimate. These limitations do not affect the unconditional eventual conclusions or their sharp counts.
 
 ## 5. Bounded positive coefficients
 
 ### Complete Fourier and upper-endpoint results
 
 [FourierKernel](../TaylorGalois/FourierKernel.lean) proves that the least interval length supporting the specified four-prime Fourier test is exactly **26**. This is an optimality statement for that test, not a claim that every possible bounded-alphabet construction needs 26 letters. [FourierLaw](../TaylorGalois/FourierLaw.lean) supplies positive laws, the sum-one identity, and strict margins; the trigonometric and finite certificate calculations are part of the Lean proofs.
+
+[FourierUniform](../TaylorGalois/FourierUniform.lean) proves the exact `FourierTest` for the **uniform law on every interval of length `L ≥ 35`**, with the margin `199/200`. A geometric-sum identity gives certified pointwise bounds on the 210-point grid. Integer witnesses satisfy kernel-checked squared inequalities, and every required divisor/shift sum is verified. Periodicity reduces arbitrary lengths to `35 + (L-35) % 210`, with the zero frequency handled separately. [generate_uniform_witnesses.py](generate_uniform_witnesses.py) reproduces the candidate integers; the Lean proofs independently check them.
 
 [BoundedAlphabetUpper](../TaylorGalois/BoundedAlphabetUpper.lean) gives a new unconditional total coefficient algorithm. For every nonempty alphabet `{1,...,L}` and every finite prefix, `Alphabet.Upper.word` produces a continuation with radius one and upper other-frequency equal to one over **every characteristic-zero field**. The same word works over all these fields. At its specified stage degrees `N_r` it proves
 
@@ -190,7 +232,7 @@ The program searches a decidable inequality involving a totient ratio and append
 
 ### The remaining random-polynomial theorem
 
-For `L ≥ 26` and every number field, `Alphabet.proposition_2_12` proves the full measure/category conclusion **assuming `FourPrimeEstimate L`**. The input is the one-degree probability estimate of Bary-Soroker, Koukoulopoulos and Kozma, [Theorem 8 and (2.9)](https://arxiv.org/pdf/2007.14567). `uniform_ae_zero` instead assumes `UniformEstimate` and requires `L ≥ 35`. The Fourier verification, passage to infinite words, probability argument, Baire-category argument, and base change are formalized; the random-polynomial theorem itself remains to be formalized.
+For `L ≥ 26` and every number field, `Alphabet.proposition_2_12` proves the full measure/category conclusion **assuming `FourPrimeEstimate L`**. The input is the one-degree probability estimate of Bary-Soroker, Koukoulopoulos and Kozma, [Theorem 8 and (2.9)](https://arxiv.org/pdf/2007.14567). The new `uniform_ae_zero_of_fourPrime` in [AlphabetUniform](../TaylorGalois/AlphabetUniform.lean) proves the uniform-law conclusion for `L ≥ 35` from that same input. `uniformEstimate_of_fourPrime` also supplies the legacy global `UniformEstimate` interface. Thus the uniform Fourier calculation is complete; the random-polynomial probability theorem remains to be formalized.
 
 The effective zero-frequency and full-oscillation constructions retain that same probability input. The non-enumerability result in `AlphabetPromise` is proved for two explicit template families of partial-recursive codes. Its transfer to an arbitrary numbering of programs additionally requires a computable compiler and an evaluation-correctness hypothesis. The current project does not silently supply those coding assumptions.
 
@@ -198,14 +240,57 @@ The effective zero-frequency and full-oscillation constructions retain that same
 
 For `positive N k n`, the generating function is `(1+N X^k)/(1-X)`, so the terminal coefficient is `N+1`.
 
-### Complete irreducibility results
+### Irreducibility for general terminal coefficients
 
 - If `N+1` is prime, irreducibility is equivalent to `gcd(n+1,k)=1` for every `n ≥ k > 0`; the case `N=1` gives the positive family in `thm:powers2`.
 - For `n ≥ k > 0`, the explicitly defined noncyclotomic core is irreducible under the prime-power criterion `N+1=p^e`, with `p` prime, `e > 0` and `gcd(n+1-k,e)=1`, including nontrivial `gcd(n+1,k)`.
 - The general valuation criterion is proved with the original length `n+1-k` and the stated additional degree inequality.
 - `h_{11,4}` is irreducible exactly in even degrees from degree 6, including the boundary sextic; `h_{3,4}` has the analogous assertion from degree 4.
 - [TailIrreducibleSmallMultipliers](../TaylorGalois/TailIrreducibleSmallMultipliers.lean) proves the exact irreducibility equivalence for every `N` in `{2,3,4,6,8,16}`, every positive even `k`, and every `n ≥ k`. Its density theorem counts irreducibility and gives `phi(k)/k`.
-- Both signed exceptional pairs `(n+1,k)=(7,2),(7,5)` have complete factorizations into irreducible cubics.
+
+### Complete positive-family classification for `N=1`
+
+[TailPositiveFull](../TaylorGalois/TailPositiveFull.lean) proves the exact classification for **every `n ≥ k ≥ 1`**:
+
+$$
+\operatorname{Gal}(\operatorname{positive}(1,k,n))=S_n
+\quad\Longleftrightarrow\quad
+\gcd(n+1,k)=1.
+$$
+
+The declarations are `positive_symmetric` and `positive_symmetric_iff`. There are no degree exceptions or remaining group hypotheses. The same coprimality condition characterizes irreducibility, so the noncoprime sections are reducible. For every fixed `k ≥ 1`, `positive_frequency_unconditional` proves
+
+$$
+(s(X),a(X),o(X))
+\longrightarrow
+\left(\frac{\varphi(k)}{k},0,1-\frac{\varphi(k)}{k}\right).
+$$
+
+This completes the positive `N=1` family in `thm:powers2`, including `k=1`, odd indices and even section degrees. It does not assert the analogous group classification for arbitrary terminal coefficient `N+1`.
+
+The new arithmetic resolves the quadratic boundary left by the strict discriminant bound. [TailDyadicObstruction](../TaylorGalois/TailDyadicObstruction.lean) excludes a nontrivial orbit field when it has an unramified dyadic prime: the sole possible quadratic field is generated by a square root of `-1`, and its primes over 2 ramify. Simple roots in reduction supply the required unramified prime in the odd-index cases with `k>1`. For `k=1`, [TailTotalRamification](../TaylorGalois/TailTotalRamification.lean) obtains total ramification from an integral element of absolute norm 2 whose power at the field degree belongs to the ideal `(2)`. [TailDyadicObstructionRamified](../TaylorGalois/TailDyadicObstructionRamified.lean) shows that the quadratic boundary would force the relative different to have odd absolute norm and hence absolute ramification index at most 2. [TailFirstIndex](../TaylorGalois/TailFirstIndex.lean) applies this contradiction in higher degrees and handles the low degrees directly.
+
+### Complete signed-family classification
+
+[TailSignedFull](../TaylorGalois/TailSignedFull.lean) proves, for **every `n ≥ k ≥ 1`**, the exact equivalences
+
+$$
+\operatorname{Gal}(\operatorname{signed}(k,n))=S_n
+\quad\Longleftrightarrow\quad
+\operatorname{Irreducible}(\operatorname{signed}(k,n))
+\quad\Longleftrightarrow\quad
+\gcd(k,n+1)=1\ \text{and}\ (n,k)\notin\{(6,2),(6,5)\}.
+$$
+
+The public declarations are `signed_irreducible_iff` and `signed_symmetric_iff`. For every fixed `k ≥ 1`, `signed_frequency_unconditional` proves the frequency triple `(phi(k)/k,0,1-phi(k)/k)` with no remaining irreducibility or Galois-group hypothesis. The linear degree is handled separately, and noncoprime degrees are rejected by the geometric divisor.
+
+[SchinzelFull](../TaylorGalois/SchinzelFull.lean) supplies the missing generic irreducibility proof. Its standalone integer-polynomial theorem concerns the quotient `(X^A-2X^k+1)/(X-1)` for `A ≥ 3`, `0 < k < A`, and `gcd(A,k)=1`, excluding precisely `(A,k)=(7,2),(7,5)`. This is the coprime theorem needed for the signed sections; it does not assert the full arbitrary-gcd quotient theorem with denominator `X^gcd(A,k)-1`.
+
+The proof follows Schinzel's 1962 argument and checks the 1964 correction. [SchinzelMirror](../TaylorGalois/SchinzelMirror.lean) normalizes a reciprocal-product mate so its endpoint coefficients are one and its squared coefficient sum is six. [SchinzelNormSix](../TaylorGalois/SchinzelNormSix.lean) proves that it is either another `1,-2,1` trinomial or has four interior unit coefficients. In the latter case, the parity argument in [SchinzelSupport](../TaylorGalois/SchinzelSupport.lean), [SchinzelListPolynomial](../TaylorGalois/SchinzelListPolynomial.lean), and [SchinzelHexPolynomial](../TaylorGalois/SchinzelHexPolynomial.lean) forces the support to be `{0,j,2j,3j,6j,7j}` or its reflection. [SchinzelSixTerm](../TaylorGalois/SchinzelSixTerm.lean) computes the coefficient signs directly and forces `A=7j`, `k=2j` or `5j`. Coprimality forces `j=1`.
+
+[SchinzelCoprime](../TaylorGalois/SchinzelCoprime.lean) proves that the quotient and its mirror are relatively prime: a common root of the two numerators has both its `A`-th and `k`-th powers equal to one, hence is one, while the quotient takes the nonzero value `A-2k` at one. [SchinzelAssembly](../TaylorGalois/SchinzelAssembly.lean) cancels `X-1` and applies Mathlib's reciprocal-product irreducibility criterion. No bounded-degree search, external solver certificate, or unproved Schinzel assumption enters the theorem.
+
+[TailSignedClassification](../TaylorGalois/TailSignedClassification.lean) supplies the group step: every irreducible signed section has full symmetric action. Its `signed_discr_bound` proves the strict dyadic discriminant bound in every coprime degree, including the cancellation case `n+1 ≡ 2 (mod 4)`. [TailSignedPowerTwo](../TaylorGalois/TailSignedPowerTwo.lean) retains an independent translated-Eisenstein proof when `n+1=2^r`, `r ≥ 2`, and `k ≤ n` is odd. [TailSigned](../TaylorGalois/TailSigned.lean) proves complete factorizations into irreducible cubics for both exceptional pairs.
 
 ### Complete ingredients for the Galois argument
 
@@ -224,12 +309,13 @@ This identity remains valid when `Q(1)=0`. [TailSwanValuation](../TaylorGalois/T
 
 [TailMinkowski](../TaylorGalois/TailMinkowski.lean) proves the strict discriminant-exponent inequality `3*(r-1) < 2*e` whenever the absolute field discriminant divides `2^e` and `r>1`. [TailMinkowskiQuadratic](../TaylorGalois/TailMinkowskiQuadratic.lean) finishes the borderline classification: if also `e ≤ r`, then `r=2`, the field discriminant is `-4`, and a square root of `-1` generates the field.
 
-**Remaining assembly.** The full rational-family symmetric-group assertions still need the local/tower arithmetic applied to these ingredients. Generic signed irreducibility still needs the Schinzel argument. The three-frequency conclusions in [TailFrequencies](../TaylorGalois/TailFrequencies.lean) explicitly assume symmetry in coprime degrees. General eventual irreducibility based on a large-gap theorem is also outside the current coverage. None of these full group statements follows merely from the proved irreducibility densities.
+**Remaining:** the larger-`N` group cases stated in `prop:katz-three-four` and `rem:katz-small-prime-tails`; and general eventual irreducibility based on the large-gap theorem. The general-`N` theorem `positive_frequency` in [TailFrequencies](../TaylorGalois/TailFrequencies.lean) retains its eventual-symmetry hypothesis; `positive_frequency_unconditional` discharges it for `N=1`. The signed frequency theorem is now unconditional for every positive `k`. The irreducibility densities for other values of `N` alone do not establish their Galois-group frequencies. The unrestricted multiplier-frequency assertion in `rem:katz-multipliers` is a question in the manuscript, not an established theorem awaiting formalization.
 
 ## Reproduction
 
 ```bash
 python3 verification/check_imports.py
+python3 verification/check_analytic_sources.py
 lake build
 lake env lean verification/Audit.lean
 lake env lean verification/Statements.lean

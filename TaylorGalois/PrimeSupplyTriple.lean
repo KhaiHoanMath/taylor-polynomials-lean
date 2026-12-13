@@ -70,7 +70,7 @@ private theorem triple_gain (hb : 4 ≤ b) (hb' : b ≤ 6) (hL : 1000000 ≤ L) 
   rw [← pow_add]
   exact Nat.pow_le_pow_right (by decide) (by omega)
 
-private theorem triple_large (hb : 4 ≤ b) (hb' : b ≤ 6)
+theorem triple_large (hb : 4 ≤ b) (hb' : b ≤ 6)
     (hA : 0 < A) (hc : A.Coprime (b * 3)) (hn : 2 ^ 80 ≤ n) (hL : 329 * n ≤ 1000 * L) :
     2 ^ (809 * n / 500) <
       ∏ p ∈ (progression A (b * 3) L).primeFactors, excess (progression A (b * 3) L) L p := by
@@ -86,7 +86,7 @@ private theorem triple_large (hb : 4 ≤ b) (hb' : b ≤ 6)
   rw [← pow_add]
   exact Nat.pow_lt_pow_right (by decide) (by omega)
 
-private theorem triple_start (h : a.natAbs.Coprime b) (hb : 4 ≤ b) :
+theorem triple_start (h : a.natAbs.Coprime b) (hb : 4 ≤ b) :
     ∃ u A : ℕ, 0 < u ∧ u ≤ a.natAbs + 5 ∧ ¬ 3 ∣ u ∧ 0 < A ∧
       A.Coprime (b * 3) ∧ a + (b : ℤ) * u = A := by
   let u := 3 * (a.natAbs / 3) + 4

@@ -131,7 +131,7 @@ private theorem cost_progression {u t : ℕ} (hm : 3 ≤ m) (hu : 0 < u)
   apply le_of_eq
   ring
 
-private theorem concentrated (hn : 2^80 ≤ n) (hm : 3 ≤ m) (hsm : m ≤ n.sqrt)
+theorem concentrated (hn : 2^80 ≤ n) (hm : 3 ≤ m) (hsm : m ≤ n.sqrt)
     {s : Finset ℕ} {x : ℤ} (hs : ∀ p ∈ s, p.Prime ∧ n+1 < p ∧ p ≤ 3*n ∧
       ∃ i : ℕ, (p:ℤ) = x + ((6*m:ℕ):ℤ) * i) :
     (∏ p ∈ s, p)^2 ≤ 2^(168*n/100) := by
@@ -193,7 +193,7 @@ private theorem concentrated (hn : 2^80 ≤ n) (hm : 3 ≤ m) (hsm : m ≤ n.sqr
   unfold t
   omega
 
-private theorem parity_shift (hm : Odd m) (hp : Odd p) {j : ℕ}
+theorem parity_shift (hm : Odd m) (hp : Odd p) {j : ℕ}
     (he : (p:ℤ) = a + 3 * j) (hd : m ∣ j) :
     ∃ i : ℕ, (p:ℤ) = (a + ((3*m:ℕ):ℤ) * (if a%2 = 0 then 1 else 0)) +
       ((6*m:ℕ):ℤ) * i := by
@@ -209,7 +209,7 @@ private theorem parity_shift (hm : Odd m) (hp : Odd p) {j : ℕ}
   push_cast at hw' ⊢
   linear_combination 3*(m:ℤ)*hw'
 
-private theorem discard_cost {s : Finset ℕ} (hn : 2^80 ≤ n)
+theorem discard_cost {s : Finset ℕ} (hn : 2^80 ≤ n)
     (hc : s.card ≤ 3*n.sqrt) (hu : ∀ p ∈ s, p ≤ 3*n) :
     (∏ p ∈ s, p) ≤ 2^(n/1024) := by
   have h₁ := Shift.sqrt_bound hn
@@ -231,7 +231,7 @@ private theorem discard_cost {s : Finset ℕ} (hn : 2^80 ≤ n)
       apply le_of_eq
       ring
 
-private theorem unique_index (ha : a.natAbs.Coprime 3) (hn : bound a 3 C ≤ n)
+theorem unique_index (ha : a.natAbs.Coprime 3) (hn : bound a 3 C ≤ n)
     {j q : ℕ} (hp : Witness a 3 n p j) (hq : Witness a 3 n q j) : p = q := by
   by_contra hne
   have hd {v : ℕ} (w : Witness a 3 n v j) : v ∣ (a + 3*(j:ℤ)).natAbs := by

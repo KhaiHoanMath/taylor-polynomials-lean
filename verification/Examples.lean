@@ -112,3 +112,49 @@ example : Irreducible (Tail.positive 8 4 100) := by
   decide
 
 end DecemberChecks
+
+namespace ContinuationChecks
+open TaylorGalois
+
+example : Means.symmetric (Tail.positive 1 1 100) :=
+  Tail.positive_symmetric (by decide) (by decide) (by decide)
+
+-- These group conclusions use the new orbit-field/discriminant proofs.
+example : Means.symmetric (Tail.positive 1 3 10) := by
+  exact Tail.positive_large_index_symmetric (by decide) (by decide) (by decide)
+
+example : Means.symmetric (Tail.positive 1 6 10) := by
+  exact Tail.positive_large_index_symmetric (by decide) (by decide) (by decide)
+
+-- The exact classification also rejects noncoprime degrees.
+example : ¬ Means.symmetric (Tail.positive 1 6 11) := by
+  rw [Tail.positive_large_index_symmetric_iff (by decide) (by decide)]
+  decide
+
+example : Means.symmetric (Tail.signed 3 7) := by
+  exact Tail.signed_power_two_symmetric (r:=3) (by decide) (by decide)
+    (by decide) (by decide)
+
+-- Generic signed degrees use Schinzel's proof, beyond the power-of-two subfamily.
+example : Means.symmetric (Tail.signed 4 18) := by
+  apply Tail.signed_symmetric (by decide) (by decide) (by decide)
+  decide
+
+example : Irreducible (Tail.signed 1 1) := by
+  rw [Tail.signed_irreducible_iff (by decide) (by decide)]
+  decide
+
+-- Both exceptional coprime pairs are rejected by the exact classification.
+example : ¬ Means.symmetric (Tail.signed 2 6) := by
+  rw [Tail.signed_symmetric_iff (by decide) (by decide)]
+  decide
+
+example : ¬ Irreducible (Tail.signed 5 6) := by
+  rw [Tail.signed_irreducible_iff (by decide) (by decide)]
+  decide
+
+-- The finite certificates extend to arbitrary interval lengths.
+example : Fourier26.FourierTest (fun _ : Fin 1000000 => (1000000:ℝ)⁻¹) := by
+  exact Fourier26.Uniform.fourierTest (by decide)
+
+end ContinuationChecks

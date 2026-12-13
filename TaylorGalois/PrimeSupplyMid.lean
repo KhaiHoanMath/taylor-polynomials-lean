@@ -15,7 +15,7 @@ open Finset Nat Reciprocal
 
 variable {a : ℤ} {b n C m r M : ℕ}
 
-private theorem mid_lower (hb : 4 ≤ b) (hb' : b ≤ 6)
+theorem mid_lower (hb : 4 ≤ b) (hb' : b ≤ 6)
     (hn : 2 ^ 80 ≤ n) (hM : 99 * n ≤ 100 * M) :
     ∃ z : ℕ, z.Prime ∧ z ∣ b ∧
       2 ^ (809 * n / 500 + midRate b * n / 4 + 1) ≤ b ^ M * z ^ (M !).factorization z := by
@@ -43,7 +43,7 @@ private theorem mid_lower (hb : 4 ≤ b) (hb' : b ≤ 6)
     rw [show midRate 6 = 7 by decide, ← pow_add]
     exact Nat.pow_le_pow_right (by decide) (by omega)
 
-private theorem mid_compare {V z : ℕ}
+theorem mid_compare {V z : ℕ}
     (hl : 2 ^ (809 * n / 500 + midRate b * n / 4 + 1) ≤ b ^ M * z ^ (M !).factorization z)
     (hprod : b ^ M * z ^ (M !).factorization z ≤ 2 ^ (809 * n / 500) * V)
     (hu : V ^ 4 ≤ 2 ^ (midRate b * n)) : False := by

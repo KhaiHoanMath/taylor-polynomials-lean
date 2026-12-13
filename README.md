@@ -4,7 +4,7 @@
 
 Lean 4 proofs of **Theorems A–E** of Khai-Hoan Nguyen-Dang, *Galois groups of Taylor polynomials: prescriptions and arithmetic families*, with further results from the **13 December 2026 revision**. Theorem B now has the uniform sharp $O(\sqrt X)$ exceptional bound.
 
-The [December coverage report](verification/DECEMBER.md) distinguishes complete proofs from results with explicit remaining hypotheses. The entire revised manuscript is **not yet fully formalized**: the quantitative logarithmic saving, the random-polynomial input for the full bounded-alphabet theorem, and parts of the rational-family Galois classification remain open in Lean.
+The [December coverage report](verification/DECEMBER.md) distinguishes complete proofs from results with explicit remaining hypotheses. **Arbitrary logarithmic savings are now unconditional in Lean**, both the positive family `(1+X^k)/(1-X)` and signed family `(2X^k-1)/(1-X)` have their complete symmetric-group classifications for `n ≥ k ≥ 1`, and the general-denominator polynomial-weight group theorem has the manuscript's explicit cutoff. The entire revised manuscript is **not yet fully formalized**: the random-polynomial input for the full bounded-alphabet theorem, the remaining larger-multiplier Galois cases and effective starting-degree refinements remain open.
 
 The [proof guide](verification/REVIEW.md) explains how the formal arguments fit together and where they differ from the paper. The [statement audit](verification/Statements.lean) exposes the hypotheses, the definitions of the conclusions and the axiom dependencies.
 
@@ -40,15 +40,22 @@ The groups act on the roots in a splitting field or an algebraic closure. [Lette
 | Weighted quadratic tests with a $19/20$ success proportion | Complete in the finite prime-set formulation | [WeightedClassBound](TaylorGalois/WeightedClassBound.lean) |
 | Extremal leading constant and attainment by binomial sections | Complete in the stated same-field cases; uniform $o(\sqrt X)$ comparison | [ExtremalConclusions](TaylorGalois/ExtremalConclusions.lean) |
 | Comparison after at most a quadratic extension | Complete for the uniform $o(\sqrt X)$ comparison | [ExtremalConclusions](TaylorGalois/ExtremalConclusions.lean) |
+| Arbitrary logarithmic savings for extremal excess and polylogarithm residual counts | Complete; full exceptional counts for weights $k\ge2$, with `UniformPNT` and `PolylogPrimes` proved | [UniformAP](TaylorGalois/UniformAP.lean), [LogSavingComplete](TaylorGalois/LogSavingComplete.lean) |
 | Logarithm and higher polylogarithms | Eventual alternating containment, $O(\sqrt X)$ exceptional bound, even-weight eventual symmetry, and qualitative higher-weight saving complete | [LogMain](TaylorGalois/LogMain.lean), [PolylogSymmetric](TaylorGalois/PolylogSymmetric.lean) |
 | Logarithmic discriminant and root-of-unity product identities | Complete, including singular cases | [PolylogResultant](TaylorGalois/PolylogResultant.lean) |
 | Rational 2-adic obstruction for logarithmic odd-square degrees | Complete outside the specified dyadic interval | [PolylogTwo](TaylorGalois/PolylogTwo.lean) |
 | Polynomial weights and losses of witness primes | Eventual group and sharp-count conclusions complete; exact effective scope in the report | [PrimeSupplyCorollaries](TaylorGalois/PrimeSupplyCorollaries.lean), [PrimeSupplyBudgetMain](TaylorGalois/PrimeSupplyBudgetMain.lean), [SliceMain](TaylorGalois/SliceMain.lean) |
+| Polynomial-weight group theorem at the general appendix cutoff | Complete for every denominator $b\ge2$, with the $100J$ prefix term | [PrimeSupplyBudgetPolynomialTail](TaylorGalois/PrimeSupplyBudgetPolynomialTail.lean) |
+| Reduced half-integral cutoff | Complete for prime-unit rows and binomial sections with $n<3000$; larger degrees and polynomial tails with excluded witness primes remain | [HalfFiniteGroup](TaylorGalois/HalfFiniteGroup.lean), [HalfFiniteBinomial](TaylorGalois/HalfFiniteBinomial.lean) |
 | Four-prime Fourier test | Exact optimal alphabet length $26$, positive laws and strict margins proved | [FourierKernel](TaylorGalois/FourierKernel.lean) |
+| Uniform-law Fourier test for every $L\ge35$ | Complete with margin $199/200$; the probability corollary uses `FourPrimeEstimate L` | [FourierUniform](TaylorGalois/FourierUniform.lean), [AlphabetUniform](TaylorGalois/AlphabetUniform.lean) |
 | Computable upper other-frequency endpoint, preserving any prefix | Complete for every nonempty alphabet and every characteristic-zero field | [BoundedAlphabetUpper](TaylorGalois/BoundedAlphabetUpper.lean) |
-| Rational-family irreducibility and inertia ingredients | Prime and prime-power criteria, specified examples, Swan formula, orbit fields, inertia transpositions, and 2-adic field-discriminant obstruction proved | [TailIrreducible](TaylorGalois/TailIrreducible.lean), [TailTrinomialInertia](TaylorGalois/TailTrinomialInertia.lean), [TailMinkowskiQuadratic](TaylorGalois/TailMinkowskiQuadratic.lean) |
+| Rational-family irreducibility for general $N$ and inertia ingredients | Prime, prime-power and edge criteria, specified examples, Swan formula and local/tower arithmetic proved; the specified larger-$N$ group cases remain | [TailIrreducible](TaylorGalois/TailIrreducible.lean), [TailTrinomialInertia](TaylorGalois/TailTrinomialInertia.lean), [TailDyadicObstruction](TaylorGalois/TailDyadicObstruction.lean) |
+| Positive rational family $N=1$ | Complete for every $n\ge k\ge1$: group $S_n$ exactly when $\gcd(n+1,k)=1$, with unconditional frequency triple $(\varphi(k)/k,0,1-\varphi(k)/k)$ | [TailPositiveFull](TaylorGalois/TailPositiveFull.lean) |
+| Signed rational family | Complete for every $n\ge k\ge1$: irreducibility and group $S_n$ exactly when $\gcd(n+1,k)=1$ and $(n,k)\notin\{(6,2),(6,5)\}$; unconditional totient frequency | [SchinzelFull](TaylorGalois/SchinzelFull.lean), [TailSignedFull](TaylorGalois/TailSignedFull.lean) |
+| Signed rational family with $n+1=2^r$, $r\ge2$, and odd $k\le n$ | Irreducibility and full symmetric group complete | [TailSignedPowerTwo](TaylorGalois/TailSignedPowerTwo.lean), [TailSignedSymmetric](TaylorGalois/TailSignedSymmetric.lean) |
 
-The stronger $O(\sqrt X/(1+\log X)^B)$ comparisons in [ExtremalLog](TaylorGalois/ExtremalLog.lean) and [LogSaving](TaylorGalois/LogSaving.lean) still assume `PolylogPrimes`. The full measure/category bounded-alphabet conclusions in [AlphabetMain](TaylorGalois/AlphabetMain.lean) still assume `FourPrimeEstimate`. These are explicit mathematical hypotheses, not project axioms. See [the coverage report](verification/DECEMBER.md) for their definitions and the remaining rational-family and threshold work.
+The $O(\sqrt X/(1+\log X)^B)$ statements in [LogSavingComplete](TaylorGalois/LogSavingComplete.lean) discharge the earlier `PolylogPrimes` hypothesis using the pinned [Bombieri–Vinogradov development](https://github.com/kimihiro64/bombieri-vinogradov/tree/7a1748306e026825ed6a5555516cc2f28989b2ac). For weight one, the residual count removes the specified principal twisted-square degrees; for every weight $k\ge2$, the saving holds for the full exceptional set. These are existential asymptotic estimates; the Siegel–Walfisz input does not give numerical starting degrees. The full measure/category bounded-alphabet conclusions still assume `FourPrimeEstimate`. The uniform law now satisfies the required Fourier test, so it needs the same probability input instead of a separate `UniformEstimate` assumption. See [the coverage report](verification/DECEMBER.md) for the precise remaining scope.
 
 ## Executable results
 
@@ -61,13 +68,14 @@ The [executable examples](verification/Examples.lean) include a certificate over
 
 ## Reproducing the checks
 
-The project pins Lean 4.33.1 and [mathlib](https://github.com/leanprover-community/mathlib4/tree/0df444a360eaa60ab8c11dca51a86af692955474). With Git, elan and Python 3.10 or later installed, run
+The project pins Lean 4.33.1, [mathlib](https://github.com/leanprover-community/mathlib4/tree/0df444a360eaa60ab8c11dca51a86af692955474), and the Siegel–Walfisz dependency chain recorded in [source acknowledgements](verification/NOTICE.md). With Git, elan and Python 3.10 or later installed, run
 
 ```bash
 git clone https://github.com/KhaiHoanMath/taylor-polynomials-lean.git
 cd taylor-polynomials-lean
 lake exe cache get
 python3 verification/check_imports.py
+python3 verification/check_analytic_sources.py
 lake build
 lake env lean verification/Audit.lean
 lake env lean verification/Statements.lean
@@ -75,7 +83,7 @@ lake env lean verification/Examples.lean
 python3 verification/check_tables.py
 ```
 
-[GitHub Actions](.github/workflows/lean.yml) downloads the cache for the imported mathlib modules. The [source coverage check](verification/check_imports.py) ensures every project module is included in the build and audit. The [audit](verification/Audit.lean) checks the transitive axioms of all declarations originating in the project modules, including private and generated declarations. It permits only `propext`, `Classical.choice` and `Quot.sound`. Hypotheses of conditional results are visible in their types. The [Python checks](verification/check_tables.py) are independent of the Lean proofs and use only the standard library.
+[GitHub Actions](.github/workflows/lean.yml) downloads the cache for the imported mathlib modules. The [source coverage check](verification/check_imports.py) ensures every project module is included in the build and audit. The [audit](verification/Audit.lean) checks the transitive axioms of all declarations originating in the project modules, including private and generated declarations. It permits only `propext`, `Classical.choice` and `Quot.sound`. Hypotheses of conditional results are visible in their types. The [Python checks](verification/check_tables.py) are independent of the Lean proofs and use only the standard library. CI also reproduces the [uniform Fourier witnesses](verification/generate_uniform_witnesses.py) byte for byte; their mathematical validity is separately proved by kernel reduction in Lean.
 
 ## Related developments
 
