@@ -1,0 +1,983 @@
+--- a/TaylorGalois/OdlyzkoPoonen/Analysis/BoundedDegreeMahlerGap.lean
++++ b/TaylorGalois/OdlyzkoPoonen/Analysis/BoundedDegreeMahlerGap.lean
+@@ -1,4 +1,11 @@
+-import OdlyzkoPoonen.Analysis.IntegerMahlerMeasure
++/-
++Copyright (c) 2026 Constantin Kogler. All rights reserved.
++Released under the BSD Zero Clause license (see LICENSE).
++Adapted from ckkogler/odlyzko-poonen-lean, commit
++e79540e23d591907eed55268f1ada10340d1de69, for Lean 4.33.1.
++Original declarations and namespace are preserved.
++-/
++import TaylorGalois.OdlyzkoPoonen.Analysis.IntegerMahlerMeasure
+ 
+ /-!
+ # A positive Mahler gap in each bounded degree
+--- a/TaylorGalois/OdlyzkoPoonen/Analysis/ChebyshevInterval.lean
++++ b/TaylorGalois/OdlyzkoPoonen/Analysis/ChebyshevInterval.lean
+@@ -1,3 +1,10 @@
++/-
++Copyright (c) 2026 Constantin Kogler. All rights reserved.
++Released under the BSD Zero Clause license (see LICENSE).
++Adapted from ckkogler/odlyzko-poonen-lean, commit
++e79540e23d591907eed55268f1ada10340d1de69, for Lean 4.33.1.
++Original declarations and namespace are preserved.
++-/
+ import Mathlib.NumberTheory.Chebyshev
+ import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+ import Mathlib.Tactic
+--- a/TaylorGalois/OdlyzkoPoonen/Analysis/IntegerMahlerMeasure.lean
++++ b/TaylorGalois/OdlyzkoPoonen/Analysis/IntegerMahlerMeasure.lean
+@@ -1,5 +1,12 @@
++/-
++Copyright (c) 2026 Constantin Kogler. All rights reserved.
++Released under the BSD Zero Clause license (see LICENSE).
++Adapted from ckkogler/odlyzko-poonen-lean, commit
++e79540e23d591907eed55268f1ada10340d1de69, for Lean 4.33.1.
++Original declarations and namespace are preserved.
++-/
+ import Mathlib.NumberTheory.MahlerMeasure
+-import OdlyzkoPoonen.Polynomial.CyclotomicDivisors
++import TaylorGalois.OdlyzkoPoonen.Polynomial.CyclotomicDivisors
+ 
+ /-!
+ # Integer Mahler measure and noncyclotomic factors
+--- a/TaylorGalois/OdlyzkoPoonen/Analysis/MahlerParameterBudget.lean
++++ b/TaylorGalois/OdlyzkoPoonen/Analysis/MahlerParameterBudget.lean
+@@ -1,3 +1,10 @@
++/-
++Copyright (c) 2026 Constantin Kogler. All rights reserved.
++Released under the BSD Zero Clause license (see LICENSE).
++Adapted from ckkogler/odlyzko-poonen-lean, commit
++e79540e23d591907eed55268f1ada10340d1de69, for Lean 4.33.1.
++Original declarations and namespace are preserved.
++-/
+ import Mathlib.Analysis.SpecialFunctions.Log.Basic
+ import Mathlib.Tactic
+ 
+--- a/TaylorGalois/OdlyzkoPoonen/Analysis/MahlerParameterEstimates.lean
++++ b/TaylorGalois/OdlyzkoPoonen/Analysis/MahlerParameterEstimates.lean
+@@ -1,3 +1,10 @@
++/-
++Copyright (c) 2026 Constantin Kogler. All rights reserved.
++Released under the BSD Zero Clause license (see LICENSE).
++Adapted from ckkogler/odlyzko-poonen-lean, commit
++e79540e23d591907eed55268f1ada10340d1de69, for Lean 4.33.1.
++Original declarations and namespace are preserved.
++-/
+ import Mathlib.Analysis.SpecialFunctions.Log.Basic
+ import Mathlib.Algebra.Order.Floor.Semiring
+ import Mathlib.Tactic
+--- a/TaylorGalois/OdlyzkoPoonen/Analysis/MahlerRootPowers.lean
++++ b/TaylorGalois/OdlyzkoPoonen/Analysis/MahlerRootPowers.lean
+@@ -1,3 +1,10 @@
++/-
++Copyright (c) 2026 Constantin Kogler. All rights reserved.
++Released under the BSD Zero Clause license (see LICENSE).
++Adapted from ckkogler/odlyzko-poonen-lean, commit
++e79540e23d591907eed55268f1ada10340d1de69, for Lean 4.33.1.
++Original declarations and namespace are preserved.
++-/
+ import Mathlib.Analysis.Polynomial.MahlerMeasure
+ import Mathlib.Algebra.Polynomial.Expand
+ import Mathlib.Tactic
+--- a/TaylorGalois/OdlyzkoPoonen/Analysis/PolynomialRootPowers.lean
++++ b/TaylorGalois/OdlyzkoPoonen/Analysis/PolynomialRootPowers.lean
+@@ -1,3 +1,10 @@
++/-
++Copyright (c) 2026 Constantin Kogler. All rights reserved.
++Released under the BSD Zero Clause license (see LICENSE).
++Adapted from ckkogler/odlyzko-poonen-lean, commit
++e79540e23d591907eed55268f1ada10340d1de69, for Lean 4.33.1.
++Original declarations and namespace are preserved.
++-/
+ import Mathlib.Analysis.Polynomial.MahlerMeasure
+ import Mathlib.RingTheory.Polynomial.Resultant.Basic
+ import Mathlib.Tactic
+--- a/TaylorGalois/OdlyzkoPoonen/Analysis/QuantitativeMahlerLargeDegree.lean
++++ b/TaylorGalois/OdlyzkoPoonen/Analysis/QuantitativeMahlerLargeDegree.lean
+@@ -1,8 +1,15 @@
+-import OdlyzkoPoonen.Analysis.MahlerParameterBudget
+-import OdlyzkoPoonen.Analysis.MahlerParameterEstimates
+-import OdlyzkoPoonen.Analysis.RootPowerMahlerInequality
+-import OdlyzkoPoonen.Arithmetic.GoodRootPowerPrimes
+-import OdlyzkoPoonen.Analysis.IntegerMahlerMeasure
++/-
++Copyright (c) 2026 Constantin Kogler. All rights reserved.
++Released under the BSD Zero Clause license (see LICENSE).
++Adapted from ckkogler/odlyzko-poonen-lean, commit
++e79540e23d591907eed55268f1ada10340d1de69, for Lean 4.33.1.
++Original declarations and namespace are preserved.
++-/
++import TaylorGalois.OdlyzkoPoonen.Analysis.MahlerParameterBudget
++import TaylorGalois.OdlyzkoPoonen.Analysis.MahlerParameterEstimates
++import TaylorGalois.OdlyzkoPoonen.Analysis.RootPowerMahlerInequality
++import TaylorGalois.OdlyzkoPoonen.Arithmetic.GoodRootPowerPrimes
++import TaylorGalois.OdlyzkoPoonen.Analysis.IntegerMahlerMeasure
+ 
+ /-!
+ # An absolute logarithmic Mahler bound in large degree
+--- a/TaylorGalois/OdlyzkoPoonen/Analysis/RepeatedRootMahler.lean
++++ b/TaylorGalois/OdlyzkoPoonen/Analysis/RepeatedRootMahler.lean
+@@ -1,5 +1,12 @@
+-import OdlyzkoPoonen.Analysis.PolynomialRootPowers
+-import OdlyzkoPoonen.Analysis.MahlerRootPowers
++/-
++Copyright (c) 2026 Constantin Kogler. All rights reserved.
++Released under the BSD Zero Clause license (see LICENSE).
++Adapted from ckkogler/odlyzko-poonen-lean, commit
++e79540e23d591907eed55268f1ada10340d1de69, for Lean 4.33.1.
++Original declarations and namespace are preserved.
++-/
++import TaylorGalois.OdlyzkoPoonen.Analysis.PolynomialRootPowers
++import TaylorGalois.OdlyzkoPoonen.Analysis.MahlerRootPowers
+ import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
+ 
+ /-!
+--- a/TaylorGalois/OdlyzkoPoonen/Analysis/RootPowerMahlerInequality.lean
++++ b/TaylorGalois/OdlyzkoPoonen/Analysis/RootPowerMahlerInequality.lean
+@@ -1,5 +1,12 @@
+-import OdlyzkoPoonen.LinearAlgebra.RootPowerDeterminantUpperBound
+-import OdlyzkoPoonen.LinearAlgebra.RootPowerDeterminantLowerBound
++/-
++Copyright (c) 2026 Constantin Kogler. All rights reserved.
++Released under the BSD Zero Clause license (see LICENSE).
++Adapted from ckkogler/odlyzko-poonen-lean, commit
++e79540e23d591907eed55268f1ada10340d1de69, for Lean 4.33.1.
++Original declarations and namespace are preserved.
++-/
++import TaylorGalois.OdlyzkoPoonen.LinearAlgebra.RootPowerDeterminantUpperBound
++import TaylorGalois.OdlyzkoPoonen.LinearAlgebra.RootPowerDeterminantLowerBound
+ 
+ /-!
+ # A quantitative Mahler inequality from finite prime families
+--- a/TaylorGalois/OdlyzkoPoonen/Analysis/UniformQuantitativeMahler.lean
++++ b/TaylorGalois/OdlyzkoPoonen/Analysis/UniformQuantitativeMahler.lean
+@@ -1,5 +1,12 @@
+-import OdlyzkoPoonen.Analysis.QuantitativeMahlerLargeDegree
+-import OdlyzkoPoonen.Analysis.BoundedDegreeMahlerGap
++/-
++Copyright (c) 2026 Constantin Kogler. All rights reserved.
++Released under the BSD Zero Clause license (see LICENSE).
++Adapted from ckkogler/odlyzko-poonen-lean, commit
++e79540e23d591907eed55268f1ada10340d1de69, for Lean 4.33.1.
++Original declarations and namespace are preserved.
++-/
++import TaylorGalois.OdlyzkoPoonen.Analysis.QuantitativeMahlerLargeDegree
++import TaylorGalois.OdlyzkoPoonen.Analysis.BoundedDegreeMahlerGap
+ 
+ /-!
+ # A uniform quantitative noncyclotomic Mahler gap
+--- a/TaylorGalois/OdlyzkoPoonen/Arithmetic/GoodRootPowerPrimes.lean
++++ b/TaylorGalois/OdlyzkoPoonen/Arithmetic/GoodRootPowerPrimes.lean
+@@ -1,5 +1,12 @@
+-import OdlyzkoPoonen.Polynomial.RootPowerBadPrimes
+-import OdlyzkoPoonen.Arithmetic.PrimeFamilyBounds
++/-
++Copyright (c) 2026 Constantin Kogler. All rights reserved.
++Released under the BSD Zero Clause license (see LICENSE).
++Adapted from ckkogler/odlyzko-poonen-lean, commit
++e79540e23d591907eed55268f1ada10340d1de69, for Lean 4.33.1.
++Original declarations and namespace are preserved.
++-/
++import TaylorGalois.OdlyzkoPoonen.Polynomial.RootPowerBadPrimes
++import TaylorGalois.OdlyzkoPoonen.Arithmetic.PrimeFamilyBounds
+ 
+ /-!
+ # Quantitative families of good root-power primes
+--- a/TaylorGalois/OdlyzkoPoonen/Arithmetic/PrimeFamilyBounds.lean
++++ b/TaylorGalois/OdlyzkoPoonen/Arithmetic/PrimeFamilyBounds.lean
+@@ -1,4 +1,11 @@
+-import OdlyzkoPoonen.Arithmetic.PrimeIntervals
++/-
++Copyright (c) 2026 Constantin Kogler. All rights reserved.
++Released under the BSD Zero Clause license (see LICENSE).
++Adapted from ckkogler/odlyzko-poonen-lean, commit
++e79540e23d591907eed55268f1ada10340d1de69, for Lean 4.33.1.
++Original declarations and namespace are preserved.
++-/
++import TaylorGalois.OdlyzkoPoonen.Arithmetic.PrimeIntervals
+ 
+ /-!
+ # Size and logarithmic weight of finite prime families
+--- a/TaylorGalois/OdlyzkoPoonen/Arithmetic/PrimeIntervalGrowth.lean
++++ b/TaylorGalois/OdlyzkoPoonen/Arithmetic/PrimeIntervalGrowth.lean
+@@ -1,5 +1,12 @@
+-import OdlyzkoPoonen.Analysis.ChebyshevInterval
+-import OdlyzkoPoonen.Arithmetic.PrimeIntervals
++/-
++Copyright (c) 2026 Constantin Kogler. All rights reserved.
++Released under the BSD Zero Clause license (see LICENSE).
++Adapted from ckkogler/odlyzko-poonen-lean, commit
++e79540e23d591907eed55268f1ada10340d1de69, for Lean 4.33.1.
++Original declarations and namespace are preserved.
++-/
++import TaylorGalois.OdlyzkoPoonen.Analysis.ChebyshevInterval
++import TaylorGalois.OdlyzkoPoonen.Arithmetic.PrimeIntervals
+ 
+ /-!
+ # Exponential growth of the prime product on a fixed-ratio interval
+--- a/TaylorGalois/OdlyzkoPoonen/Arithmetic/PrimeIntervals.lean
++++ b/TaylorGalois/OdlyzkoPoonen/Arithmetic/PrimeIntervals.lean
+@@ -1,3 +1,10 @@
++/-
++Copyright (c) 2026 Constantin Kogler. All rights reserved.
++Released under the BSD Zero Clause license (see LICENSE).
++Adapted from ckkogler/odlyzko-poonen-lean, commit
++e79540e23d591907eed55268f1ada10340d1de69, for Lean 4.33.1.
++Original declarations and namespace are preserved.
++-/
+ import Mathlib.NumberTheory.Chebyshev
+ import Mathlib.RingTheory.Coprime.Lemmas
+ import Mathlib.Tactic
+--- a/TaylorGalois/OdlyzkoPoonen/Arithmetic/PrimitiveRootProducts.lean
++++ b/TaylorGalois/OdlyzkoPoonen/Arithmetic/PrimitiveRootProducts.lean
+@@ -1,3 +1,10 @@
++/-
++Copyright (c) 2026 Constantin Kogler. All rights reserved.
++Released under the BSD Zero Clause license (see LICENSE).
++Adapted from ckkogler/odlyzko-poonen-lean, commit
++e79540e23d591907eed55268f1ada10340d1de69, for Lean 4.33.1.
++Original declarations and namespace are preserved.
++-/
+ import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
+ import Mathlib.Tactic
+ 
+--- a/TaylorGalois/OdlyzkoPoonen/Arithmetic/TotientOrder.lean
++++ b/TaylorGalois/OdlyzkoPoonen/Arithmetic/TotientOrder.lean
+@@ -1,3 +1,10 @@
++/-
++Copyright (c) 2026 Constantin Kogler. All rights reserved.
++Released under the BSD Zero Clause license (see LICENSE).
++Adapted from ckkogler/odlyzko-poonen-lean, commit
++e79540e23d591907eed55268f1ada10340d1de69, for Lean 4.33.1.
++Original declarations and namespace are preserved.
++-/
+ import Mathlib.Data.Nat.Totient
+ import Mathlib.Data.Nat.Factorization.Induction
+ import Mathlib.Tactic
+--- a/TaylorGalois/OdlyzkoPoonen/LinearAlgebra/ConfluentIntegerLowerBound.lean
++++ b/TaylorGalois/OdlyzkoPoonen/LinearAlgebra/ConfluentIntegerLowerBound.lean
+@@ -1,6 +1,13 @@
+-import OdlyzkoPoonen.LinearAlgebra.ConfluentResultants
+-import OdlyzkoPoonen.LinearAlgebra.SymmetricProductBounds
+-import OdlyzkoPoonen.Polynomial.IntegerRootProducts
++/-
++Copyright (c) 2026 Constantin Kogler. All rights reserved.
++Released under the BSD Zero Clause license (see LICENSE).
++Adapted from ckkogler/odlyzko-poonen-lean, commit
++e79540e23d591907eed55268f1ada10340d1de69, for Lean 4.33.1.
++Original declarations and namespace are preserved.
++-/
++import TaylorGalois.OdlyzkoPoonen.LinearAlgebra.ConfluentResultants
++import TaylorGalois.OdlyzkoPoonen.LinearAlgebra.SymmetricProductBounds
++import TaylorGalois.OdlyzkoPoonen.Polynomial.IntegerRootProducts
+ 
+ /-!
+ # An integer lower bound for a confluent determinant
+@@ -41,14 +48,14 @@
+     apply one_le_pow₀
+     by_cases htu : t = u
+     · subst u
+-      rw [ite_eq_left rfl]
++      rw [if_pos rfl]
+       exact one_le_norm_derivative_resultant_of_integer_root_family (J t) (x t) (hx t) (hf t)
+-    · rw [ite_eq_right htu]
++    · rw [if_neg htu]
+       exact one_le_norm_resultant_int (hcop t u htu)
+   have hsym (t u : Option ι) : A t u = A u t := by
+     by_cases htu : t = u
+     · subst u; rfl
+-    · simp only [A, ite_eq_right htu, ite_eq_right (Ne.symm htu)]
++    · simp only [A, if_neg htu, if_neg (Ne.symm htu)]
+       rw [norm_resultant_comm, Nat.mul_comm]
+   have h := option_symmetric_prod_lower A hA hsym
+     (fun i ↦ ‖resultant (f (some i)) (f none)‖ ^ k)
+--- a/TaylorGalois/OdlyzkoPoonen/LinearAlgebra/ConfluentResultants.lean
++++ b/TaylorGalois/OdlyzkoPoonen/LinearAlgebra/ConfluentResultants.lean
+@@ -1,6 +1,13 @@
+-import OdlyzkoPoonen.LinearAlgebra.ConfluentVandermondeProducts
+-import OdlyzkoPoonen.LinearAlgebra.RepeatedProducts
+-import OdlyzkoPoonen.Polynomial.RootProductResultants
++/-
++Copyright (c) 2026 Constantin Kogler. All rights reserved.
++Released under the BSD Zero Clause license (see LICENSE).
++Adapted from ckkogler/odlyzko-poonen-lean, commit
++e79540e23d591907eed55268f1ada10340d1de69, for Lean 4.33.1.
++Original declarations and namespace are preserved.
++-/
++import TaylorGalois.OdlyzkoPoonen.LinearAlgebra.ConfluentVandermondeProducts
++import TaylorGalois.OdlyzkoPoonen.LinearAlgebra.RepeatedProducts
++import TaylorGalois.OdlyzkoPoonen.Polynomial.RootProductResultants
+ 
+ /-!
+ # Grouping a confluent determinant into resultants
+@@ -38,12 +45,12 @@
+   congr 1
+   by_cases htu : t = u
+   · subst u
+-    rw [ite_eq_left rfl, norm_resultant_derivative_eq_root_product _ (hx t) (hf t)]
+-  · rw [ite_eq_right htu, norm_resultant_eq_root_product _ _ (hf t) (hf u)]
++    rw [if_pos rfl, norm_resultant_derivative_eq_root_product _ (hx t) (hf t)]
++  · rw [if_neg htu, norm_resultant_eq_root_product _ _ (hf t) (hf u)]
+     apply Finset.prod_congr rfl
+     intro a ha
+     apply Finset.prod_congr rfl
+     intro b hb
+-    exact ite_eq_right (hdisj t u htu a b)
++    exact if_neg (hdisj t u htu a b)
+ 
+ end OdlyzkoPoonen
+--- a/TaylorGalois/OdlyzkoPoonen/LinearAlgebra/ConfluentVandermonde.lean
++++ b/TaylorGalois/OdlyzkoPoonen/LinearAlgebra/ConfluentVandermonde.lean
+@@ -1,4 +1,11 @@
+-import OdlyzkoPoonen.Polynomial.TaylorRootProducts
++/-
++Copyright (c) 2026 Constantin Kogler. All rights reserved.
++Released under the BSD Zero Clause license (see LICENSE).
++Adapted from ckkogler/odlyzko-poonen-lean, commit
++e79540e23d591907eed55268f1ada10340d1de69, for Lean 4.33.1.
++Original declarations and namespace are preserved.
++-/
++import TaylorGalois.OdlyzkoPoonen.Polynomial.TaylorRootProducts
+ import Mathlib.LinearAlgebra.Matrix.Block
+ import Mathlib.Order.Interval.Finset.Fin
+ 
+--- a/TaylorGalois/OdlyzkoPoonen/LinearAlgebra/ConfluentVandermondeBound.lean
++++ b/TaylorGalois/OdlyzkoPoonen/LinearAlgebra/ConfluentVandermondeBound.lean
+@@ -1,5 +1,12 @@
+-import OdlyzkoPoonen.LinearAlgebra.ConfluentVandermonde
+-import OdlyzkoPoonen.LinearAlgebra.DeterminantNormBound
++/-
++Copyright (c) 2026 Constantin Kogler. All rights reserved.
++Released under the BSD Zero Clause license (see LICENSE).
++Adapted from ckkogler/odlyzko-poonen-lean, commit
++e79540e23d591907eed55268f1ada10340d1de69, for Lean 4.33.1.
++Original declarations and namespace are preserved.
++-/
++import TaylorGalois.OdlyzkoPoonen.LinearAlgebra.ConfluentVandermonde
++import TaylorGalois.OdlyzkoPoonen.LinearAlgebra.DeterminantNormBound
+ import Mathlib.Data.Nat.Choose.Bounds
+ 
+ /-!
+--- a/TaylorGalois/OdlyzkoPoonen/LinearAlgebra/ConfluentVandermondeProducts.lean
++++ b/TaylorGalois/OdlyzkoPoonen/LinearAlgebra/ConfluentVandermondeProducts.lean
+@@ -1,5 +1,12 @@
+-import OdlyzkoPoonen.LinearAlgebra.ConfluentVandermonde
+-import OdlyzkoPoonen.LinearAlgebra.SymmetricProducts
++/-
++Copyright (c) 2026 Constantin Kogler. All rights reserved.
++Released under the BSD Zero Clause license (see LICENSE).
++Adapted from ckkogler/odlyzko-poonen-lean, commit
++e79540e23d591907eed55268f1ada10340d1de69, for Lean 4.33.1.
++Original declarations and namespace are preserved.
++-/
++import TaylorGalois.OdlyzkoPoonen.LinearAlgebra.ConfluentVandermonde
++import TaylorGalois.OdlyzkoPoonen.LinearAlgebra.SymmetricProducts
+ import Mathlib.Analysis.Complex.Basic
+ 
+ /-!
+@@ -20,8 +27,8 @@
+   rw [prod_symmetric_eq_lower_sq _
+     (fun i j ↦ by
+       by_cases h : x i = x j
+-      · rw [ite_eq_left h, ite_eq_left h.symm]
+-      · rw [ite_eq_right h, ite_eq_right (Ne.symm h), norm_sub_rev])
++      · rw [if_pos h, if_pos h.symm]
++      · rw [if_neg h, if_neg (Ne.symm h), norm_sub_rev])
+     (fun i ↦ by simp), det_confluentVandermonde, norm_prod]
+   congr 1
+   apply Finset.prod_congr rfl
+@@ -30,8 +37,8 @@
+   apply Finset.prod_congr rfl
+   intro j hj
+   by_cases h : x j = x i
+-  · rw [ite_eq_right (not_not_intro h), ite_eq_left h.symm]
+-  · rw [ite_eq_left h, ite_eq_right (Ne.symm h)]
++  · rw [if_neg (not_not_intro h), if_pos h.symm]
++  · rw [if_pos h, if_neg (Ne.symm h)]
+ 
+ lemma norm_det_confluentVandermonde_sq_equiv {ι : Type*} [Fintype ι]
+     {n : ℕ} (e : Fin n ≃ ι) (x : ι → ℂ) :
+--- a/TaylorGalois/OdlyzkoPoonen/LinearAlgebra/DeterminantNormBound.lean
++++ b/TaylorGalois/OdlyzkoPoonen/LinearAlgebra/DeterminantNormBound.lean
+@@ -1,3 +1,10 @@
++/-
++Copyright (c) 2026 Constantin Kogler. All rights reserved.
++Released under the BSD Zero Clause license (see LICENSE).
++Adapted from ckkogler/odlyzko-poonen-lean, commit
++e79540e23d591907eed55268f1ada10340d1de69, for Lean 4.33.1.
++Original declarations and namespace are preserved.
++-/
+ import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+ import Mathlib.Analysis.Complex.Basic
+ import Mathlib.Data.Fintype.Perm
+@@ -29,7 +36,7 @@
+         rcases Int.units_eq_one_or (Equiv.Perm.sign σ) with hs | hs <;> simp [hs]
+       rw [norm_mul, hs, one_mul, norm_prod]
+       calc
+-        _ ≤ ∏ i, b (σ i) := Finset.prod_le_prod₀ (fun i _ ↦ norm_nonneg _) (fun i _ ↦ hA _ _)
++        _ ≤ ∏ i, b (σ i) := Finset.prod_le_prod (fun i _ ↦ norm_nonneg _) (fun i _ ↦ hA _ _)
+         _ = _ := Equiv.prod_comp σ b
+     _ = _ := by simp [Fintype.card_perm]
+ 
+--- a/TaylorGalois/OdlyzkoPoonen/LinearAlgebra/RepeatedProducts.lean
++++ b/TaylorGalois/OdlyzkoPoonen/LinearAlgebra/RepeatedProducts.lean
+@@ -1,3 +1,10 @@
++/-
++Copyright (c) 2026 Constantin Kogler. All rights reserved.
++Released under the BSD Zero Clause license (see LICENSE).
++Adapted from ckkogler/odlyzko-poonen-lean, commit
++e79540e23d591907eed55268f1ada10340d1de69, for Lean 4.33.1.
++Original declarations and namespace are preserved.
++-/
+ import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
+ import Mathlib.Tactic
+ 
+--- a/TaylorGalois/OdlyzkoPoonen/LinearAlgebra/RepeatedRootCounts.lean
++++ b/TaylorGalois/OdlyzkoPoonen/LinearAlgebra/RepeatedRootCounts.lean
+@@ -1,4 +1,11 @@
+-import OdlyzkoPoonen.LinearAlgebra.ConfluentVandermonde
++/-
++Copyright (c) 2026 Constantin Kogler. All rights reserved.
++Released under the BSD Zero Clause license (see LICENSE).
++Adapted from ckkogler/odlyzko-poonen-lean, commit
++e79540e23d591907eed55268f1ada10340d1de69, for Lean 4.33.1.
++Original declarations and namespace are preserved.
++-/
++import TaylorGalois.OdlyzkoPoonen.LinearAlgebra.ConfluentVandermonde
+ import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
+ 
+ /-!
+--- a/TaylorGalois/OdlyzkoPoonen/LinearAlgebra/RootPowerDeterminantLowerBound.lean
++++ b/TaylorGalois/OdlyzkoPoonen/LinearAlgebra/RootPowerDeterminantLowerBound.lean
+@@ -1,5 +1,12 @@
+-import OdlyzkoPoonen.LinearAlgebra.ConfluentIntegerLowerBound
+-import OdlyzkoPoonen.Polynomial.RootPowerFamilies
++/-
++Copyright (c) 2026 Constantin Kogler. All rights reserved.
++Released under the BSD Zero Clause license (see LICENSE).
++Adapted from ckkogler/odlyzko-poonen-lean, commit
++e79540e23d591907eed55268f1ada10340d1de69, for Lean 4.33.1.
++Original declarations and namespace are preserved.
++-/
++import TaylorGalois.OdlyzkoPoonen.LinearAlgebra.ConfluentIntegerLowerBound
++import TaylorGalois.OdlyzkoPoonen.Polynomial.RootPowerFamilies
+ 
+ /-!
+ # Prime lower bound for the root-power confluent determinant
+@@ -72,7 +79,7 @@
+   have hprod : (∏ i, (p i : ℝ) ^ J.natDegree) ≤
+       ∏ i, ‖resultant ((f (some i)).map (Int.castRingHom ℂ))
+         ((f none).map (Int.castRingHom ℂ))‖ :=
+-    Finset.prod_le_prod₀ (fun i _ ↦ by positivity) (fun i _ ↦ hpbound i)
++    Finset.prod_le_prod (fun i _ ↦ by positivity) (fun i _ ↦ hpbound i)
+   have hpow := pow_le_pow_left₀ (Finset.prod_nonneg (fun i _ ↦ by positivity)) hprod (2 * k)
+   rw [Finset.prod_pow, ← pow_mul] at hpow
+   have he : J.natDegree * (2 * k) = 2 * J.natDegree * k := by ring
+--- a/TaylorGalois/OdlyzkoPoonen/LinearAlgebra/RootPowerDeterminantUpperBound.lean
++++ b/TaylorGalois/OdlyzkoPoonen/LinearAlgebra/RootPowerDeterminantUpperBound.lean
+@@ -1,7 +1,14 @@
+-import OdlyzkoPoonen.LinearAlgebra.ConfluentVandermondeBound
+-import OdlyzkoPoonen.LinearAlgebra.RepeatedRootCounts
+-import OdlyzkoPoonen.Analysis.RepeatedRootMahler
+-import OdlyzkoPoonen.Polynomial.RootPowerFamilyInjectivity
++/-
++Copyright (c) 2026 Constantin Kogler. All rights reserved.
++Released under the BSD Zero Clause license (see LICENSE).
++Adapted from ckkogler/odlyzko-poonen-lean, commit
++e79540e23d591907eed55268f1ada10340d1de69, for Lean 4.33.1.
++Original declarations and namespace are preserved.
++-/
++import TaylorGalois.OdlyzkoPoonen.LinearAlgebra.ConfluentVandermondeBound
++import TaylorGalois.OdlyzkoPoonen.LinearAlgebra.RepeatedRootCounts
++import TaylorGalois.OdlyzkoPoonen.Analysis.RepeatedRootMahler
++import TaylorGalois.OdlyzkoPoonen.Polynomial.RootPowerFamilyInjectivity
+ 
+ /-!
+ # Mahler upper bound for the root-power determinant
+--- a/TaylorGalois/OdlyzkoPoonen/LinearAlgebra/SymmetricProductBounds.lean
++++ b/TaylorGalois/OdlyzkoPoonen/LinearAlgebra/SymmetricProductBounds.lean
+@@ -1,3 +1,10 @@
++/-
++Copyright (c) 2026 Constantin Kogler. All rights reserved.
++Released under the BSD Zero Clause license (see LICENSE).
++Adapted from ckkogler/odlyzko-poonen-lean, commit
++e79540e23d591907eed55268f1ada10340d1de69, for Lean 4.33.1.
++Original declarations and namespace are preserved.
++-/
+ import Mathlib.Tactic
+ 
+ /-!
+@@ -34,8 +41,8 @@
+       cases u with
+       | none => exact hc i
+       | some j => exact hA _ _
+-  have h : (∏ t, ∏ u, B t u) ≤ ∏ t, ∏ u, A t u := Finset.prod_le_prod₀ (fun t _ ↦ Finset.prod_nonneg (fun u _ ↦ hB0 t u))
+-    (fun t _ ↦ Finset.prod_le_prod₀ (fun u _ ↦ hB0 t u) (fun u _ ↦ hBA t u))
++  have h : (∏ t, ∏ u, B t u) ≤ ∏ t, ∏ u, A t u := Finset.prod_le_prod (fun t _ ↦ Finset.prod_nonneg (fun u _ ↦ hB0 t u))
++    (fun t _ ↦ Finset.prod_le_prod (fun u _ ↦ hB0 t u) (fun u _ ↦ hBA t u))
+   have he : (∏ t, ∏ u, B t u) = (∏ i, c i) ^ 2 := by
+     simp [Fintype.prod_option, B, pow_two]
+   rwa [he] at h
+--- a/TaylorGalois/OdlyzkoPoonen/LinearAlgebra/SymmetricProducts.lean
++++ b/TaylorGalois/OdlyzkoPoonen/LinearAlgebra/SymmetricProducts.lean
+@@ -1,3 +1,10 @@
++/-
++Copyright (c) 2026 Constantin Kogler. All rights reserved.
++Released under the BSD Zero Clause license (see LICENSE).
++Adapted from ckkogler/odlyzko-poonen-lean, commit
++e79540e23d591907eed55268f1ada10340d1de69, for Lean 4.33.1.
++Original declarations and namespace are preserved.
++-/
+ import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+ import Mathlib.Order.Interval.Finset.Basic
+ import Mathlib.Tactic
+--- a/TaylorGalois/OdlyzkoPoonen/Polynomial/Binary.lean
++++ b/TaylorGalois/OdlyzkoPoonen/Polynomial/Binary.lean
+@@ -1,3 +1,10 @@
++/-
++Copyright (c) 2026 Constantin Kogler. All rights reserved.
++Released under the BSD Zero Clause license (see LICENSE).
++Adapted from ckkogler/odlyzko-poonen-lean, commit
++e79540e23d591907eed55268f1ada10340d1de69, for Lean 4.33.1.
++Original declarations and namespace are preserved.
++-/
+ import Mathlib.Algebra.Polynomial.Reverse
+ import Mathlib.Tactic
+ 
+--- a/TaylorGalois/OdlyzkoPoonen/Polynomial/BoundedMonicFamily.lean
++++ b/TaylorGalois/OdlyzkoPoonen/Polynomial/BoundedMonicFamily.lean
+@@ -1,4 +1,11 @@
+-import OdlyzkoPoonen.Polynomial.DivisorCoefficientBound
++/-
++Copyright (c) 2026 Constantin Kogler. All rights reserved.
++Released under the BSD Zero Clause license (see LICENSE).
++Adapted from ckkogler/odlyzko-poonen-lean, commit
++e79540e23d591907eed55268f1ada10340d1de69, for Lean 4.33.1.
++Original declarations and namespace are preserved.
++-/
++import TaylorGalois.OdlyzkoPoonen.Polynomial.DivisorCoefficientBound
+ import Mathlib.Data.Int.Interval
+ 
+ /-!
+--- a/TaylorGalois/OdlyzkoPoonen/Polynomial/ComplexConjugatePowers.lean
++++ b/TaylorGalois/OdlyzkoPoonen/Polynomial/ComplexConjugatePowers.lean
+@@ -1,4 +1,11 @@
+-import OdlyzkoPoonen.Polynomial.NoncyclotomicRoots
++/-
++Copyright (c) 2026 Constantin Kogler. All rights reserved.
++Released under the BSD Zero Clause license (see LICENSE).
++Adapted from ckkogler/odlyzko-poonen-lean, commit
++e79540e23d591907eed55268f1ada10340d1de69, for Lean 4.33.1.
++Original declarations and namespace are preserved.
++-/
++import TaylorGalois.OdlyzkoPoonen.Polynomial.NoncyclotomicRoots
+ import Mathlib.Analysis.Complex.Polynomial.Basic
+ 
+ /-!
+--- a/TaylorGalois/OdlyzkoPoonen/Polynomial/ComplexRootPowerPrime.lean
++++ b/TaylorGalois/OdlyzkoPoonen/Polynomial/ComplexRootPowerPrime.lean
+@@ -1,4 +1,11 @@
+-import OdlyzkoPoonen.Polynomial.RootPowerPrime
++/-
++Copyright (c) 2026 Constantin Kogler. All rights reserved.
++Released under the BSD Zero Clause license (see LICENSE).
++Adapted from ckkogler/odlyzko-poonen-lean, commit
++e79540e23d591907eed55268f1ada10340d1de69, for Lean 4.33.1.
++Original declarations and namespace are preserved.
++-/
++import TaylorGalois.OdlyzkoPoonen.Polynomial.RootPowerPrime
+ import Mathlib.Analysis.Complex.Polynomial.Basic
+ 
+ /-!
+--- a/TaylorGalois/OdlyzkoPoonen/Polynomial/ConjugatePowers.lean
++++ b/TaylorGalois/OdlyzkoPoonen/Polynomial/ConjugatePowers.lean
+@@ -1,4 +1,11 @@
+-import OdlyzkoPoonen.Polynomial.GaloisRoots
++/-
++Copyright (c) 2026 Constantin Kogler. All rights reserved.
++Released under the BSD Zero Clause license (see LICENSE).
++Adapted from ckkogler/odlyzko-poonen-lean, commit
++e79540e23d591907eed55268f1ada10340d1de69, for Lean 4.33.1.
++Original declarations and namespace are preserved.
++-/
++import TaylorGalois.OdlyzkoPoonen.Polynomial.GaloisRoots
+ import Mathlib.Algebra.Group.Action.End
+ 
+ /-!
+--- a/TaylorGalois/OdlyzkoPoonen/Polynomial/CyclotomicDivisors.lean
++++ b/TaylorGalois/OdlyzkoPoonen/Polynomial/CyclotomicDivisors.lean
+@@ -1,5 +1,12 @@
+-import OdlyzkoPoonen.Polynomial.PositiveRealRoots
+-import OdlyzkoPoonen.Polynomial.RationalReducibility
++/-
++Copyright (c) 2026 Constantin Kogler. All rights reserved.
++Released under the BSD Zero Clause license (see LICENSE).
++Adapted from ckkogler/odlyzko-poonen-lean, commit
++e79540e23d591907eed55268f1ada10340d1de69, for Lean 4.33.1.
++Original declarations and namespace are preserved.
++-/
++import TaylorGalois.OdlyzkoPoonen.Polynomial.PositiveRealRoots
++import TaylorGalois.OdlyzkoPoonen.Polynomial.RationalReducibility
+ import Mathlib.RingTheory.Polynomial.Cyclotomic.Basic
+ 
+ /-!
+--- a/TaylorGalois/OdlyzkoPoonen/Polynomial/DivisorCoefficientBound.lean
++++ b/TaylorGalois/OdlyzkoPoonen/Polynomial/DivisorCoefficientBound.lean
+@@ -1,4 +1,11 @@
+-import OdlyzkoPoonen.Polynomial.RootBound
++/-
++Copyright (c) 2026 Constantin Kogler. All rights reserved.
++Released under the BSD Zero Clause license (see LICENSE).
++Adapted from ckkogler/odlyzko-poonen-lean, commit
++e79540e23d591907eed55268f1ada10340d1de69, for Lean 4.33.1.
++Original declarations and namespace are preserved.
++-/
++import TaylorGalois.OdlyzkoPoonen.Polynomial.RootBound
+ 
+ /-!
+ # Coefficient bounds from bounded roots
+--- a/TaylorGalois/OdlyzkoPoonen/Polynomial/FrobeniusCongruence.lean
++++ b/TaylorGalois/OdlyzkoPoonen/Polynomial/FrobeniusCongruence.lean
+@@ -1,3 +1,10 @@
++/-
++Copyright (c) 2026 Constantin Kogler. All rights reserved.
++Released under the BSD Zero Clause license (see LICENSE).
++Adapted from ckkogler/odlyzko-poonen-lean, commit
++e79540e23d591907eed55268f1ada10340d1de69, for Lean 4.33.1.
++Original declarations and namespace are preserved.
++-/
+ import Mathlib.Algebra.Polynomial.Expand
+ import Mathlib.FieldTheory.Finite.Basic
+ import Mathlib.Tactic
+--- a/TaylorGalois/OdlyzkoPoonen/Polynomial/GaloisRoots.lean
++++ b/TaylorGalois/OdlyzkoPoonen/Polynomial/GaloisRoots.lean
+@@ -1,3 +1,10 @@
++/-
++Copyright (c) 2026 Constantin Kogler. All rights reserved.
++Released under the BSD Zero Clause license (see LICENSE).
++Adapted from ckkogler/odlyzko-poonen-lean, commit
++e79540e23d591907eed55268f1ada10340d1de69, for Lean 4.33.1.
++Original declarations and namespace are preserved.
++-/
+ import Mathlib.FieldTheory.Normal.Basic
+ import Mathlib.RingTheory.Polynomial.Cyclotomic.Roots
+ import Mathlib.Tactic
+--- a/TaylorGalois/OdlyzkoPoonen/Polynomial/IntegerResultantBounds.lean
++++ b/TaylorGalois/OdlyzkoPoonen/Polynomial/IntegerResultantBounds.lean
+@@ -1,4 +1,11 @@
+-import OdlyzkoPoonen.Polynomial.RootPowerResultants
++/-
++Copyright (c) 2026 Constantin Kogler. All rights reserved.
++Released under the BSD Zero Clause license (see LICENSE).
++Adapted from ckkogler/odlyzko-poonen-lean, commit
++e79540e23d591907eed55268f1ada10340d1de69, for Lean 4.33.1.
++Original declarations and namespace are preserved.
++-/
++import TaylorGalois.OdlyzkoPoonen.Polynomial.RootPowerResultants
+ 
+ /-!
+ # Integer lower bounds for root-power resultants
+--- a/TaylorGalois/OdlyzkoPoonen/Polynomial/IntegerRootProducts.lean
++++ b/TaylorGalois/OdlyzkoPoonen/Polynomial/IntegerRootProducts.lean
+@@ -1,4 +1,11 @@
+-import OdlyzkoPoonen.Polynomial.RootProductResultants
++/-
++Copyright (c) 2026 Constantin Kogler. All rights reserved.
++Released under the BSD Zero Clause license (see LICENSE).
++Adapted from ckkogler/odlyzko-poonen-lean, commit
++e79540e23d591907eed55268f1ada10340d1de69, for Lean 4.33.1.
++Original declarations and namespace are preserved.
++-/
++import TaylorGalois.OdlyzkoPoonen.Polynomial.RootProductResultants
+ 
+ /-!
+ # Lower bounds for simple integer root families
+--- a/TaylorGalois/OdlyzkoPoonen/Polynomial/NoncyclotomicRoots.lean
++++ b/TaylorGalois/OdlyzkoPoonen/Polynomial/NoncyclotomicRoots.lean
+@@ -1,5 +1,12 @@
+-import OdlyzkoPoonen.Polynomial.ConjugatePowers
+-import OdlyzkoPoonen.Polynomial.CyclotomicDivisors
++/-
++Copyright (c) 2026 Constantin Kogler. All rights reserved.
++Released under the BSD Zero Clause license (see LICENSE).
++Adapted from ckkogler/odlyzko-poonen-lean, commit
++e79540e23d591907eed55268f1ada10340d1de69, for Lean 4.33.1.
++Original declarations and namespace are preserved.
++-/
++import TaylorGalois.OdlyzkoPoonen.Polynomial.ConjugatePowers
++import TaylorGalois.OdlyzkoPoonen.Polynomial.CyclotomicDivisors
+ 
+ /-!
+ # Roots of irreducible noncyclotomic polynomials have infinite order
+--- a/TaylorGalois/OdlyzkoPoonen/Polynomial/PositiveRealRoots.lean
++++ b/TaylorGalois/OdlyzkoPoonen/Polynomial/PositiveRealRoots.lean
+@@ -1,4 +1,11 @@
+-import OdlyzkoPoonen.Polynomial.Binary
++/-
++Copyright (c) 2026 Constantin Kogler. All rights reserved.
++Released under the BSD Zero Clause license (see LICENSE).
++Adapted from ckkogler/odlyzko-poonen-lean, commit
++e79540e23d591907eed55268f1ada10340d1de69, for Lean 4.33.1.
++Original declarations and namespace are preserved.
++-/
++import TaylorGalois.OdlyzkoPoonen.Polynomial.Binary
+ import Mathlib.Analysis.Polynomial.Basic
+ import Mathlib.Topology.Algebra.Polynomial
+ 
+--- a/TaylorGalois/OdlyzkoPoonen/Polynomial/RationalReducibility.lean
++++ b/TaylorGalois/OdlyzkoPoonen/Polynomial/RationalReducibility.lean
+@@ -1,4 +1,11 @@
+-import OdlyzkoPoonen.Polynomial.Binary
++/-
++Copyright (c) 2026 Constantin Kogler. All rights reserved.
++Released under the BSD Zero Clause license (see LICENSE).
++Adapted from ckkogler/odlyzko-poonen-lean, commit
++e79540e23d591907eed55268f1ada10340d1de69, for Lean 4.33.1.
++Original declarations and namespace are preserved.
++-/
++import TaylorGalois.OdlyzkoPoonen.Polynomial.Binary
+ import Mathlib.RingTheory.Polynomial.GaussLemma
+ 
+ /-!
+--- a/TaylorGalois/OdlyzkoPoonen/Polynomial/RationalSeparable.lean
++++ b/TaylorGalois/OdlyzkoPoonen/Polynomial/RationalSeparable.lean
+@@ -1,3 +1,10 @@
++/-
++Copyright (c) 2026 Constantin Kogler. All rights reserved.
++Released under the BSD Zero Clause license (see LICENSE).
++Adapted from ckkogler/odlyzko-poonen-lean, commit
++e79540e23d591907eed55268f1ada10340d1de69, for Lean 4.33.1.
++Original declarations and namespace are preserved.
++-/
+ import Mathlib.FieldTheory.Separable
+ import Mathlib.Tactic
+ 
+--- a/TaylorGalois/OdlyzkoPoonen/Polynomial/ResultantDivisibility.lean
++++ b/TaylorGalois/OdlyzkoPoonen/Polynomial/ResultantDivisibility.lean
+@@ -1,4 +1,11 @@
+-import OdlyzkoPoonen.Polynomial.FrobeniusCongruence
++/-
++Copyright (c) 2026 Constantin Kogler. All rights reserved.
++Released under the BSD Zero Clause license (see LICENSE).
++Adapted from ckkogler/odlyzko-poonen-lean, commit
++e79540e23d591907eed55268f1ada10340d1de69, for Lean 4.33.1.
++Original declarations and namespace are preserved.
++-/
++import TaylorGalois.OdlyzkoPoonen.Polynomial.FrobeniusCongruence
+ import Mathlib.RingTheory.Polynomial.Resultant.Basic
+ 
+ /-!
+--- a/TaylorGalois/OdlyzkoPoonen/Polynomial/RootBound.lean
++++ b/TaylorGalois/OdlyzkoPoonen/Polynomial/RootBound.lean
+@@ -1,4 +1,11 @@
+-import OdlyzkoPoonen.Polynomial.Binary
++/-
++Copyright (c) 2026 Constantin Kogler. All rights reserved.
++Released under the BSD Zero Clause license (see LICENSE).
++Adapted from ckkogler/odlyzko-poonen-lean, commit
++e79540e23d591907eed55268f1ada10340d1de69, for Lean 4.33.1.
++Original declarations and namespace are preserved.
++-/
++import TaylorGalois.OdlyzkoPoonen.Polynomial.Binary
+ import Mathlib.Analysis.Complex.Polynomial.Basic
+ 
+ /-!
+--- a/TaylorGalois/OdlyzkoPoonen/Polynomial/RootFamilies.lean
++++ b/TaylorGalois/OdlyzkoPoonen/Polynomial/RootFamilies.lean
+@@ -1,3 +1,10 @@
++/-
++Copyright (c) 2026 Constantin Kogler. All rights reserved.
++Released under the BSD Zero Clause license (see LICENSE).
++Adapted from ckkogler/odlyzko-poonen-lean, commit
++e79540e23d591907eed55268f1ada10340d1de69, for Lean 4.33.1.
++Original declarations and namespace are preserved.
++-/
+ import Mathlib.Analysis.Complex.Polynomial.Basic
+ import Mathlib.Tactic
+ 
+--- a/TaylorGalois/OdlyzkoPoonen/Polynomial/RootPowerBadPrimes.lean
++++ b/TaylorGalois/OdlyzkoPoonen/Polynomial/RootPowerBadPrimes.lean
+@@ -1,4 +1,11 @@
+-import OdlyzkoPoonen.Polynomial.ComplexRootPowerPrime
++/-
++Copyright (c) 2026 Constantin Kogler. All rights reserved.
++Released under the BSD Zero Clause license (see LICENSE).
++Adapted from ckkogler/odlyzko-poonen-lean, commit
++e79540e23d591907eed55268f1ada10340d1de69, for Lean 4.33.1.
++Original declarations and namespace are preserved.
++-/
++import TaylorGalois.OdlyzkoPoonen.Polynomial.ComplexRootPowerPrime
+ 
+ /-!
+ # A product bound for all bad root-power primes
+--- a/TaylorGalois/OdlyzkoPoonen/Polynomial/RootPowerFamilies.lean
++++ b/TaylorGalois/OdlyzkoPoonen/Polynomial/RootPowerFamilies.lean
+@@ -1,6 +1,13 @@
+-import OdlyzkoPoonen.Polynomial.RootFamilies
+-import OdlyzkoPoonen.Polynomial.RootPowerResultants
+-import OdlyzkoPoonen.Polynomial.RationalSeparable
++/-
++Copyright (c) 2026 Constantin Kogler. All rights reserved.
++Released under the BSD Zero Clause license (see LICENSE).
++Adapted from ckkogler/odlyzko-poonen-lean, commit
++e79540e23d591907eed55268f1ada10340d1de69, for Lean 4.33.1.
++Original declarations and namespace are preserved.
++-/
++import TaylorGalois.OdlyzkoPoonen.Polynomial.RootFamilies
++import TaylorGalois.OdlyzkoPoonen.Polynomial.RootPowerResultants
++import TaylorGalois.OdlyzkoPoonen.Polynomial.RationalSeparable
+ 
+ /-!
+ # Explicit root families for integer root-power polynomials
+--- a/TaylorGalois/OdlyzkoPoonen/Polynomial/RootPowerFamilyInjectivity.lean
++++ b/TaylorGalois/OdlyzkoPoonen/Polynomial/RootPowerFamilyInjectivity.lean
+@@ -1,4 +1,11 @@
+-import OdlyzkoPoonen.Polynomial.RootPowerFamilies
++/-
++Copyright (c) 2026 Constantin Kogler. All rights reserved.
++Released under the BSD Zero Clause license (see LICENSE).
++Adapted from ckkogler/odlyzko-poonen-lean, commit
++e79540e23d591907eed55268f1ada10340d1de69, for Lean 4.33.1.
++Original declarations and namespace are preserved.
++-/
++import TaylorGalois.OdlyzkoPoonen.Polynomial.RootPowerFamilies
+ 
+ /-!
+ # Joint injectivity of powered root families
+--- a/TaylorGalois/OdlyzkoPoonen/Polynomial/RootPowerPrime.lean
++++ b/TaylorGalois/OdlyzkoPoonen/Polynomial/RootPowerPrime.lean
+@@ -1,5 +1,12 @@
+-import OdlyzkoPoonen.Polynomial.RootRatioOrders
+-import OdlyzkoPoonen.Arithmetic.PrimeIntervalGrowth
++/-
++Copyright (c) 2026 Constantin Kogler. All rights reserved.
++Released under the BSD Zero Clause license (see LICENSE).
++Adapted from ckkogler/odlyzko-poonen-lean, commit
++e79540e23d591907eed55268f1ada10340d1de69, for Lean 4.33.1.
++Original declarations and namespace are preserved.
++-/
++import TaylorGalois.OdlyzkoPoonen.Polynomial.RootRatioOrders
++import TaylorGalois.OdlyzkoPoonen.Arithmetic.PrimeIntervalGrowth
+ 
+ /-!
+ # A prime which separates powers of all polynomial roots
+--- a/TaylorGalois/OdlyzkoPoonen/Polynomial/RootPowerResultants.lean
++++ b/TaylorGalois/OdlyzkoPoonen/Polynomial/RootPowerResultants.lean
+@@ -1,5 +1,12 @@
+-import OdlyzkoPoonen.Polynomial.RootPowerRoots
+-import OdlyzkoPoonen.Polynomial.ResultantDivisibility
++/-
++Copyright (c) 2026 Constantin Kogler. All rights reserved.
++Released under the BSD Zero Clause license (see LICENSE).
++Adapted from ckkogler/odlyzko-poonen-lean, commit
++e79540e23d591907eed55268f1ada10340d1de69, for Lean 4.33.1.
++Original declarations and namespace are preserved.
++-/
++import TaylorGalois.OdlyzkoPoonen.Polynomial.RootPowerRoots
++import TaylorGalois.OdlyzkoPoonen.Polynomial.ResultantDivisibility
+ 
+ /-!
+ # Root-power resultants and their prime divisibility
+--- a/TaylorGalois/OdlyzkoPoonen/Polynomial/RootPowerRoots.lean
++++ b/TaylorGalois/OdlyzkoPoonen/Polynomial/RootPowerRoots.lean
+@@ -1,5 +1,12 @@
+-import OdlyzkoPoonen.Analysis.PolynomialRootPowers
+-import OdlyzkoPoonen.Polynomial.ComplexConjugatePowers
++/-
++Copyright (c) 2026 Constantin Kogler. All rights reserved.
++Released under the BSD Zero Clause license (see LICENSE).
++Adapted from ckkogler/odlyzko-poonen-lean, commit
++e79540e23d591907eed55268f1ada10340d1de69, for Lean 4.33.1.
++Original declarations and namespace are preserved.
++-/
++import TaylorGalois.OdlyzkoPoonen.Analysis.PolynomialRootPowers
++import TaylorGalois.OdlyzkoPoonen.Polynomial.ComplexConjugatePowers
+ 
+ /-!
+ # Roots and coprimality of the root-power polynomials
+--- a/TaylorGalois/OdlyzkoPoonen/Polynomial/RootProductResultants.lean
++++ b/TaylorGalois/OdlyzkoPoonen/Polynomial/RootProductResultants.lean
+@@ -1,5 +1,12 @@
+-import OdlyzkoPoonen.Polynomial.TaylorRootProducts
+-import OdlyzkoPoonen.Polynomial.IntegerResultantBounds
++/-
++Copyright (c) 2026 Constantin Kogler. All rights reserved.
++Released under the BSD Zero Clause license (see LICENSE).
++Adapted from ckkogler/odlyzko-poonen-lean, commit
++e79540e23d591907eed55268f1ada10340d1de69, for Lean 4.33.1.
++Original declarations and namespace are preserved.
++-/
++import TaylorGalois.OdlyzkoPoonen.Polynomial.TaylorRootProducts
++import TaylorGalois.OdlyzkoPoonen.Polynomial.IntegerResultantBounds
+ 
+ /-!
+ # Resultants as finite products of root differences
+@@ -42,8 +49,8 @@
+   apply Finset.prod_congr rfl
+   intro j hj
+   by_cases he : x j = x i
+-  · rw [ite_eq_right (not_not_intro he), ite_eq_left he.symm]
+-  · rw [ite_eq_left he, ite_eq_right (Ne.symm he)]
++  · rw [if_neg (not_not_intro he), if_pos he.symm]
++  · rw [if_pos he, if_neg (Ne.symm he)]
+ 
+ lemma norm_resultant_derivative_eq_root_product {ι : Type*} [Fintype ι]
+     (x : ι → ℂ) (hx : Function.Injective x) {f : ℂ[X]}
+--- a/TaylorGalois/OdlyzkoPoonen/Polynomial/RootRatioOrders.lean
++++ b/TaylorGalois/OdlyzkoPoonen/Polynomial/RootRatioOrders.lean
+@@ -1,4 +1,11 @@
+-import OdlyzkoPoonen.Polynomial.RootRatios
++/-
++Copyright (c) 2026 Constantin Kogler. All rights reserved.
++Released under the BSD Zero Clause license (see LICENSE).
++Adapted from ckkogler/odlyzko-poonen-lean, commit
++e79540e23d591907eed55268f1ada10340d1de69, for Lean 4.33.1.
++Original declarations and namespace are preserved.
++-/
++import TaylorGalois.OdlyzkoPoonen.Polynomial.RootRatios
+ import Mathlib.Data.Nat.GCD.BigOperators
+ 
+ /-!
+--- a/TaylorGalois/OdlyzkoPoonen/Polynomial/RootRatios.lean
++++ b/TaylorGalois/OdlyzkoPoonen/Polynomial/RootRatios.lean
+@@ -1,6 +1,13 @@
+-import OdlyzkoPoonen.Polynomial.GaloisRoots
+-import OdlyzkoPoonen.Arithmetic.PrimitiveRootProducts
+-import OdlyzkoPoonen.Arithmetic.TotientOrder
++/-
++Copyright (c) 2026 Constantin Kogler. All rights reserved.
++Released under the BSD Zero Clause license (see LICENSE).
++Adapted from ckkogler/odlyzko-poonen-lean, commit
++e79540e23d591907eed55268f1ada10340d1de69, for Lean 4.33.1.
++Original declarations and namespace are preserved.
++-/
++import TaylorGalois.OdlyzkoPoonen.Polynomial.GaloisRoots
++import TaylorGalois.OdlyzkoPoonen.Arithmetic.PrimitiveRootProducts
++import TaylorGalois.OdlyzkoPoonen.Arithmetic.TotientOrder
+ 
+ /-!
+ # The finite set of ratios of polynomial roots
+--- a/TaylorGalois/OdlyzkoPoonen/Polynomial/TaylorRootProducts.lean
++++ b/TaylorGalois/OdlyzkoPoonen/Polynomial/TaylorRootProducts.lean
+@@ -1,3 +1,10 @@
++/-
++Copyright (c) 2026 Constantin Kogler. All rights reserved.
++Released under the BSD Zero Clause license (see LICENSE).
++Adapted from ckkogler/odlyzko-poonen-lean, commit
++e79540e23d591907eed55268f1ada10340d1de69, for Lean 4.33.1.
++Original declarations and namespace are preserved.
++-/
+ import Mathlib.Algebra.Polynomial.Taylor
+ import Mathlib.Algebra.Polynomial.BigOperators
+ import Mathlib.Tactic
+@@ -32,7 +39,7 @@
+ lemma hasseDeriv_eval_pow_X_sub_C_mul_of_lt {R : Type*} [CommRing R]
+     (a : R) {r k : ℕ} (hkr : k < r) (Q : R[X]) :
+     (hasseDeriv k ((X - C a) ^ r * Q)).eval a = 0 := by
+-  rw [← taylor_coeff, taylor_coeff_pow_X_sub_C_mul, ite_eq_right (not_le.mpr hkr)]
++  rw [← taylor_coeff, taylor_coeff_pow_X_sub_C_mul, if_neg (not_le.mpr hkr)]
+ 
+ lemma prod_X_sub_C_factor_at {ι R : Type*} [CommRing R]
+     (s : Finset ι) (x : ι → R) (a : R) :

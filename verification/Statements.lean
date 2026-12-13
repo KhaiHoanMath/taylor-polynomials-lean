@@ -4,6 +4,78 @@ import TaylorGalois
 
 open TaylorGalois
 
+-- 14 December continuation: closed endpoints and their remaining hypotheses.
+#check RandomPolynomial.uniform_law_irreducibility_eventually
+#check RandomPolynomial.exists_positive_law_irreducibility
+#check RandomPolynomial.uniform_law_iid_irreducibility_eventually
+#check RandomPolynomial.exists_positive_law_iid_irreducibility
+#print axioms RandomPolynomial.uniform_law_irreducibility_eventually
+#check RandomPolynomial.galois_alternating_of_primitive_prime_reduction
+#check RandomPolynomial.galois_alternating_of_reduction_certificates
+#print axioms RandomPolynomial.galois_alternating_of_reduction_certificates
+#check Reciprocal.half_irreducible_of_reduced_threshold
+#check Reciprocal.half_prime_group_of_reduced_threshold
+#check Reciprocal.PolynomialWeights.irreducible_at_half_appendix_bound
+#check Reciprocal.PolynomialWeights.prime_group_at_half_appendix_bound
+#check Binomial.half_irreducible_of_reduced_threshold
+#check Binomial.half_prime_group_of_reduced_threshold
+#print axioms Reciprocal.half_irreducible_of_reduced_threshold
+#check Factorial.factor_degree
+#check Factorial.irreducible_of_coprime
+#check Factorial.irreducible_of_prime
+#check Factorial.squared_irreducible
+#check Factorial.squared_irreducible_iff
+#check Factorial.alternating_field
+#check Factorial.eventually_irreducible
+#check Factorial.eventually_alternating
+#check Factorial.other_frequency_zero
+#print axioms Factorial.other_frequency_zero
+#check Nat.exists_prime_gt_and_dvd_ascFactorial
+#check Factorial.small_factor_degree_le_mod
+#check Factorial.irreducible_of_exponent_lt_degree
+#check Factorial.alternating_field_all_exponents
+#check Factorial.manuscript_factorial_power
+#print axioms Factorial.manuscript_factorial_power
+#check Mittag.exceptional_count
+#check Mittag.exceptional_count_real
+#check Mittag.exceptional_frequency_zero
+#check Mittag.first_unit_irreducible_all_steps
+#check Mittag.first_unit_alternating_all_steps
+#check Mittag.first_unit_other_frequency_zero
+#print axioms Mittag.first_unit_other_frequency_zero
+#check Automatic.exists_periodic_power_limit
+#check Automatic.exists_rational_periodic_power_limit
+#check Automatic.exists_projection_certificate
+#check Frequency.DigitSystem.automatic_frequency_criterion
+#check Frequency.DigitSystem.frequency_limit_rational
+#check Automatic.frequencyResult_eq_some_iff
+#check Automatic.frequencyResult_eq_none_iff
+#check Automatic.endpointTests_spec
+#check Automatic.endpointTest_spec
+#print axioms Automatic.frequencyResult_eq_some_iff
+#check Frequency.Programs.limitComputable_iff_numbered_density
+#check Frequency.Programs.convergence_no_semidecision
+#check Frequency.Programs.endpoint_no_semidecision
+#check Frequency.Programs.PolynomialCode.irreducibleIntegerTest_primrec
+#check Frequency.Programs.PolynomialCode.irreducibleIntegerTest_iff
+#check Frequency.Programs.CertificateSearch.searchWith_partrec
+#check Frequency.Programs.CertificateSearch.searchTotal_computable
+#print axioms Frequency.Programs.PolynomialCode.irreducibleIntegerTest_iff
+#check Frequency.Programs.CertificateCode.goodTest_sound
+#check Frequency.Programs.CertificateCode.goodTest_exists
+#check Frequency.Programs.CertificateCode.coefficientCode_computable
+#check Frequency.Programs.CertificateCode.galoisRealization
+#check Frequency.Programs.exists_entire_compiler
+#check Frequency.Programs.entire_convergence_no_semidecision
+#check Frequency.Programs.entire_endpoint_no_semidecision
+#check Frequency.Programs.positive_order_zero_convergence_no_semidecision
+#check Frequency.Programs.positive_order_zero_endpoint_no_semidecision
+#check Frequency.Programs.limitComputable_entire_attainable
+#check Frequency.Programs.limitComputable_entire_interval
+#print axioms Frequency.Programs.positive_order_zero_convergence_no_semidecision
+#print axioms Frequency.Programs.positive_order_zero_endpoint_no_semidecision
+#print axioms Frequency.Programs.limitComputable_entire_attainable
+
 -- Prescribed sections and analytic conclusions
 #check Hutchinson.hutchinson
 #check Hutchinson.Morse.morse_lemma

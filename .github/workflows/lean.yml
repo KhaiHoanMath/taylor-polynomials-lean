@@ -45,6 +45,10 @@ jobs:
         run: python3 verification/check_local_different.py
       - name: Verify pinned Poitou--Odlyzko sources
         run: python3 verification/check_odlyzko.py
+      - name: Verify pinned Mahler-measure sources
+        run: python3 verification/check_odlyzko_poonen.py
+      - name: Verify adapted Sylvester--Schur sources
+        run: python3 verification/check_sylvester_schur.py
       - name: Check the general local-different proof
         run: lake build TaylorGalois.LocalDifferent.Generic
       - name: Check the entire library

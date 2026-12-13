@@ -4,11 +4,12 @@ This report maps the additional results in Khai-Hoan Nguyen-Dang, *Galois groups
 
 **The sharp exceptional bound in Theorem B and arbitrary logarithmic savings are proved. The whole revised manuscript is not yet fully formalized.** The main outstanding input is the random-polynomial probability theorem. The six-multiplier symmetric-group classification is complete for every positive even index. The positive `N=1` and signed rational families now have their complete classifications for `n ≥ k ≥ 1`, including the generic Schinzel argument. The general polynomial-weight appendix cutoff is now proved; effective starting-degree refinements remain partly or wholly unfinished.
 
-The broader [whole-manuscript scope audit](MANUSCRIPT_SCOPE.md) also records
-the unformalized Mittag–Leffler and reciprocal-factorial-power propositions,
-the exponential applications, and the remaining automatic-sequence and
-numbered-program computability steps. These additional assertions should
-not be inferred from the completed results catalogued below.
+The 14 December continuation adds unconditional rational irreducibility for
+the certified random-polynomial laws, infinite half-integral irreducibility,
+signed reciprocal-factorial-power results, constructed rational automatic
+limits and exact decisions, and a numbered-program computability development.
+The [whole-manuscript scope audit](MANUSCRIPT_SCOPE.md) records the exact
+remaining arithmetic, Galois-probability and encoding boundaries.
 
 ## Verification and scope
 
@@ -222,7 +223,16 @@ The polynomial-weight theorem `group_at_half_appendix_bound_checked` also replac
 
 The proof combines the earlier initial-range certificates with 73 geometric degree blocks and four prime residue classes modulo 12. The new block data contain 10,540 smooth-difference prime pairs, with disjoint endpoints within each block and residue collection, and 2,708 short-window prime entries. Each block supplies two irreducibility witnesses and all required inertia tests after the permitted exclusions. [generate_half_blocks.py](generate_half_blocks.py) constructs the candidate data. Lean proves the primality and all arithmetic checks by ordinary kernel reduction, including the soundness of the finite trial-divisor basis; no primality oracle or native-code axiom is used.
 
-**Remaining:** the reduced half-integral cutoff beyond degree 1,036,784 for unit rows, binomial sections and polynomial-weight tails; and the explicit onset of the numerical-loss theorem in `SliceMain`. The finite certificates do not assert the missing infinite quantitative prime-distribution estimate. These limitations do not affect the unconditional eventual conclusions or their sharp counts.
+The new [HalfInfinitePrime](../TaylorGalois/HalfInfinitePrime.lean) removes
+the upper degree bound for **irreducibility** in all three families. It also
+proves the full symmetric group in every **prime degree** at the same reduced
+cutoff. The elementary prime-product argument and its overlap with the finite
+certificates are explained in [HALF_INFINITE.md](HALF_INFINITE.md).
+
+**Remaining:** the full group classification for composite degrees beyond
+1,036,784, and the explicit onset of the numerical-loss theorem in `SliceMain`.
+The latter requires prime distribution in specified progressions, which the
+all-prime half-integral supplier does not establish.
 
 ## 5. Bounded positive coefficients
 
@@ -348,11 +358,27 @@ the finite product law exactly with the iid Taylor-row model, including
 coefficient reversal. Rational reducibility produces a common factor degree
 in the four reductions. The exceptional factors that are powers of `X`
 have exact geometric probabilities and can be removed in an explicit union
-bound. The remaining bound still contains simultaneous factor-degree events;
-their required decay is not claimed here. The inverse-square avoidance
-bound concerns finite-field roughness and does not prove rational
-irreducibility or full symmetric Galois action. See
+bound. The subsequent continuation now bounds the simultaneous factor-degree
+events and proves rational irreducibility. The inverse-square avoidance
+bound alone concerns finite-field roughness. See
 [RANDOM_POLYNOMIALS.md](RANDOM_POLYNOMIALS.md) for the formulas and hypotheses.
+
+### Unconditional rational irreducibility and repeated-factor merging
+
+[RandomIrreducibility](../TaylorGalois/RandomIrreducibility.lean) proves
+an eventual reducibility bound `A*n^(-1/1000000)` for the uniform law whenever
+`L ≥ 35`, and constructs a strictly positive law with the same conclusion
+whenever `L ≥ 26`. These are closed finite-law and actual iid endpoints:
+they take no `FourPrimeEstimate`, small-factor or discrepancy hypothesis.
+
+The proof adds small integer-factor control from an attributed quantitative
+Mahler-measure theorem, smooth-part concentration with multiplicities, the
+full finite common-degree sieve and uniform dyadic window budgets.
+[RandomFrobeniusMerging](../TaylorGalois/RandomFrobeniusMerging.lean) separately
+proves the full cycle-partition statement for actual reductions with repeated
+factors and actual Galois permutation images. The constants, theorem names,
+provenance and remaining group-probability work are detailed in
+[RANDOM_CONTINUATION.md](RANDOM_CONTINUATION.md).
 
 ### The remaining random-polynomial theorem
 
@@ -369,10 +395,10 @@ and the gcd regrouping with exact monic multiplicities is proved. The actual
 bounded-degree discrepancy is assembled from these identities and the
 four-prime estimates. The asymptotic optimization is checked through
 `floor(n/2)+floor(n/2000)`, and monotonicity covers every sublinear excess.
-Discharging `FourPrimeEstimate` still requires the full factor-degree sieve
-and permutation-group argument. The precise scope of the finite sieve and
-probability-space identifications is recorded in
-[RANDOM_POLYNOMIALS.md](RANDOM_POLYNOMIALS.md).
+Discharging `FourPrimeEstimate` still requires the relevant additive-statistic
+and partition-anatomy events and the quantitative primitive-group argument.
+The factor-degree sieve for rational irreducibility is now supplied. See
+[RANDOM_CONTINUATION.md](RANDOM_CONTINUATION.md) for this distinction.
 The new constant-2 endpoint does not
 replace those measure and prescribed-prefix conclusions.
 
@@ -666,6 +692,84 @@ Every block with `m ≥ 1` is other. The density of its residue class then
 gives `liminf o_f(N) ≥ 1/d`. These statements allow zero interior
 coefficients of `P` and do not assume that the sections are separable.
 
+## 8. Signed reciprocal-factorial powers
+
+For $k\ge1$ and arbitrary signs $\varepsilon_j\in\{-1,1\}$, put
+
+$$
+P_{k,n}(X)=\sum_{j=0}^n\frac{\varepsilon_jX^j}{(j!)^k}.
+$$
+
+[FactorialMain](../TaylorGalois/FactorialMain.lean) proves irreducibility
+over the rationals whenever $n>k$. This is stronger than the numerical
+irreducibility alternatives in `prop:factorial-powers`. It also assembles
+alternating containment over every number field $F$ for
+$n\ge\max(50,2k,B_F)$, where
+$B_F=\min([F:\mathbb Q]+1,2R_F)$, without a further irreducibility
+hypothesis. [FactorialEventual](../TaylorGalois/FactorialEventual.lean)
+proves that the other frequency tends to zero, including sign arrays
+that can change between rows.
+
+The proof combines the factor-degree divisibility
+$n/\gcd(n,k)\mid\deg g$ with a complete factorial Newton chain.
+[FactorialSmallFactors](../TaylorGalois/FactorialSmallFactors.lean) proves
+that a divisor of degree below a prime $p\nmid k$ has degree at most
+$n\bmod p$. Sylvester–Schur supplies a contradicting prime for a
+smallest proper factor. Its arithmetic proof is included in the
+attributed eleven-module [compatibility port](sylvester_schur/SOURCE.md),
+with exact source and license verification.
+
+[FACTORIAL_FAMILIES.md](FACTORIAL_FAMILIES.md) records the precise
+Mittag–Leffler specializations, Newton-edge results, logarithmic
+exceptional count and remaining bounded-multiplier assertions. The pure
+factorial arguments are separate from the reciprocal polynomial-weight
+theorems.
+
+## 9. Automatic frequency limits and decisions
+
+[AutomaticUniversal](../TaylorGalois/AutomaticUniversal.lean) constructs
+a positive period and a rational limiting projection for each finite
+rational stochastic digit matrix. The final frequency criterion no
+longer accepts an assumed limiting matrix. Every existing frequency is
+rational, and
+[AutomaticUniversalDecision](../TaylorGalois/AutomaticUniversalDecision.lean)
+returns its exact rational value or certifies divergence.
+
+The endpoint procedure uses the equivalence between decay of a
+nonnegative output under matrix powers and a rational solution of the
+coboundary equation $(I-M)h=v$. Exact finite certificates also certify
+inconsistent systems. The totality proofs establish terminating
+enumerations; no efficient complexity bound is asserted.
+
+[AUTOMATIC.md](AUTOMATIC.md) gives the digit-system assumptions and
+executable examples. The constructed period is not identified with the
+manuscript's particular $\operatorname{lcm}(1,\ldots,s)$, and the endpoint
+test is not yet identified with its recurrent-state graph formulation.
+
+## 10. Actual coefficient-program indices
+
+[EffectiveProgramCoefficients](../TaylorGalois/EffectiveProgramCoefficients.lean)
+completes the coefficient-index nonsemidecision statements: neither
+convergence nor nonconvergence of the Galois-frequency triple is
+semidecidable, even on total programs producing positive rational
+coefficients of an entire function of order zero. Under a convergence
+promise, neither endpoint status nor its complement is semidecidable.
+
+The compiler is proved computable from primitive-recursive rational and
+polynomial operations, certificate tests and a terminating
+partial-recursive search. Its output coefficients carry an actual
+`GaloisRealization`; the reductions do not stop at Boolean labels.
+Every limit-computable value $t\in[0,1]$ is attained with limiting triple
+$(t,0,1-t)$, and every interval with limit-computable endpoints has a
+realization with exactly the prescribed cluster interval.
+
+[PROGRAMS.md](PROGRAMS.md) describes the encoded procedures and promises.
+The converse for arbitrary coefficient programs remains: it requires a
+verified general Galois-recognition algorithm. The existing auxiliary
+field certificates do not certify that their primitive element is
+generated by exactly the polynomial's roots, so their field degree
+cannot silently be used as the splitting-field degree.
+
 ## Reproduction
 
 ```bash
@@ -673,6 +777,8 @@ python3 verification/check_imports.py
 python3 verification/check_analytic_sources.py
 python3 verification/check_local_different.py
 python3 verification/check_odlyzko.py
+python3 verification/check_odlyzko_poonen.py
+python3 verification/check_sylvester_schur.py
 lake build
 lake env lean verification/Audit.lean
 lake env lean verification/Statements.lean

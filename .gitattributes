@@ -6,3 +6,5 @@ verification/local_different/NOTICE whitespace=-blank-at-eof
 # Unified patches require a literal space on empty context lines.
 verification/local_different/*.patch -whitespace
 verification/odlyzko/*.patch -whitespace
+verification/odlyzko_poonen/*.patch -whitespace
+verification/sylvester_schur/*.patch -whitespace

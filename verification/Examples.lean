@@ -298,3 +298,18 @@ example : ¬ Means.symmetric (Tail.positive 6 14 1900001) := by
   decide
 
 end SmallMultiplierChecks
+
+namespace NumberedPolynomialChecks
+
+open TaylorGalois.Frequency.Programs.PolynomialCode
+
+-- These run the exact certificate arithmetic on both accepted and rejected inputs.
+-- The separately audited correctness theorem relates the answers to Q-irreducibility.
+#guard irreducibleIntegerTest [((1, 0), 0), ((0, 0), 0), ((1, 0), 0)]
+#guard !irreducibleIntegerTest [((0, 1), 0), ((0, 0), 0), ((1, 0), 0)]
+#guard irreducibleIntegerTest [((1, 0), 0), ((1, 0), 0), ((0, 0), 0)]
+#guard !irreducibleIntegerTest [((1, 0), 0)]
+#guard !irreducibleIntegerTest ([] : TaylorGalois.Frequency.Programs.PolynomialCode)
+#guard !irreducibleIntegerTest [((1, 0), 0), ((2, 0), 0)]
+
+end NumberedPolynomialChecks

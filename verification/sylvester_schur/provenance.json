@@ -1,0 +1,65 @@
+{
+  "repository": "https://github.com/Coder-Osman/mathlib4",
+  "commit": "33991b2bbe6c0bd192b7c789bbd0b1db33d8e456",
+  "upstream_lean": "leanprover/lean4:v4.29.0-rc2",
+  "checked_lean": "leanprover/lean4:v4.33.1",
+  "license": "Apache-2.0",
+  "license_git_blob": "8dada3edaf50dbc082c9a125058f25def75e625a",
+  "source_mapping": {
+    "TaylorGalois/SylvesterSchur/CaseOneThree.lean": "Mathlib/NumberTheory/SylvesterSchur/CaseOneThree.lean",
+    "TaylorGalois/SylvesterSchur/CaseTwoEntropy.lean": "Mathlib/NumberTheory/SylvesterSchur/CaseTwoEntropy.lean",
+    "TaylorGalois/SylvesterSchur/EntropyChoose.lean": "Mathlib/NumberTheory/SylvesterSchur/EntropyChoose.lean",
+    "TaylorGalois/SylvesterSchur/FiniteCheck.lean": "Mathlib/NumberTheory/SylvesterSchur/FiniteCheck.lean",
+    "TaylorGalois/SylvesterSchur/FiniteCheckCore.lean": "Mathlib/NumberTheory/SylvesterSchur/FiniteCheckCore.lean",
+    "TaylorGalois/SylvesterSchur/FiniteCheckData.lean": "Mathlib/NumberTheory/SylvesterSchur/FiniteCheckData.lean",
+    "TaylorGalois/SylvesterSchur/FiniteCheckDataPart2.lean": "Mathlib/NumberTheory/SylvesterSchur/FiniteCheckDataPart2.lean",
+    "TaylorGalois/SylvesterSchur/PrimeCountingBridge.lean": "Mathlib/NumberTheory/SylvesterSchur/PrimeCountingBridge.lean",
+    "TaylorGalois/SylvesterSchur/SylvesterSchur.lean": "Mathlib/NumberTheory/SylvesterSchur/SylvesterSchur.lean",
+    "TaylorGalois/SylvesterSchur/SylvesterSchurBase.lean": "Mathlib/NumberTheory/SylvesterSchur/SylvesterSchurBase.lean",
+    "TaylorGalois/SylvesterSchur/SylvesterSchurCore.lean": "Mathlib/NumberTheory/SylvesterSchur/SylvesterSchurCore.lean"
+  },
+  "upstream_sources": {
+    "Mathlib/NumberTheory/SylvesterSchur/CaseOneThree.lean": "b2908c6b1d5bfd6c5c83ae8d7ad37348fc678116b8a69d2f7bd5d028e5c6c735",
+    "Mathlib/NumberTheory/SylvesterSchur/CaseTwoEntropy.lean": "308dc4db8c3f40af77edb1b36033dd6bd184b440ad196f39b78d7dfa8694e37a",
+    "Mathlib/NumberTheory/SylvesterSchur/EntropyChoose.lean": "9a8051cae6e373a9840c10a757f25c8fcf3fd9d14bdb7ecf74b4bde49b41b598",
+    "Mathlib/NumberTheory/SylvesterSchur/FiniteCheck.lean": "b997e77ccc7d51ca7fa1132a41c9e8aed563952845d43788e46ed53706121329",
+    "Mathlib/NumberTheory/SylvesterSchur/FiniteCheckCore.lean": "885b20d7e21e10b2eb07936dda51cd1d1c8fccb95b5f10351d91484d91b01a92",
+    "Mathlib/NumberTheory/SylvesterSchur/FiniteCheckData.lean": "2537c9449710b2e116a49f5ee4f03272e0bda7b9b09c3988c70e39d53733ae88",
+    "Mathlib/NumberTheory/SylvesterSchur/FiniteCheckDataPart2.lean": "03fc486eaa0a58ea6e2af2581dc938c02e37ccb9542afda31cf831f6fdbe4021",
+    "Mathlib/NumberTheory/SylvesterSchur/PrimeCountingBridge.lean": "a021825c5d5a0d58b87cbe39a00ed20b98c2f5de8d12d1780a2106bd9668c9c4",
+    "Mathlib/NumberTheory/SylvesterSchur/SylvesterSchur.lean": "7523790e8447a111d9b08e0a3fb9d4b9df5cc1581bb8951422c0a1e666e208d6",
+    "Mathlib/NumberTheory/SylvesterSchur/SylvesterSchurBase.lean": "f478abc08df497cfd812f652ecf42d36c87f05b9380087611539e175c2d9868b",
+    "Mathlib/NumberTheory/SylvesterSchur/SylvesterSchurCore.lean": "eb0db8c535ba31a405ad71c26f6b5e028196bc1dfc7fa03e2085c2654cb32be5"
+  },
+  "upstream_git_blobs": {
+    "Mathlib/NumberTheory/SylvesterSchur/CaseOneThree.lean": "2e3cfea75436603cbc03717db371655e5eb25dd2",
+    "Mathlib/NumberTheory/SylvesterSchur/CaseTwoEntropy.lean": "33a15ce0987401c34552f8ad861961098600fbb1",
+    "Mathlib/NumberTheory/SylvesterSchur/EntropyChoose.lean": "530213f24da3de1f5804b94d0894ca5762e5af73",
+    "Mathlib/NumberTheory/SylvesterSchur/FiniteCheck.lean": "f1708ae942e3780589bd20aec8b4d7b1a2fba26b",
+    "Mathlib/NumberTheory/SylvesterSchur/FiniteCheckCore.lean": "e899ad008cc2448907b7a0c71152ef2f4642de5b",
+    "Mathlib/NumberTheory/SylvesterSchur/FiniteCheckData.lean": "dd57fe43cae78401ccbae0ec482e54cc6a6d0330",
+    "Mathlib/NumberTheory/SylvesterSchur/FiniteCheckDataPart2.lean": "b05cd3ac96512933611eb08407767a77fbe84b1c",
+    "Mathlib/NumberTheory/SylvesterSchur/PrimeCountingBridge.lean": "c3e494a0e2c10692097258336104170937ef2311",
+    "Mathlib/NumberTheory/SylvesterSchur/SylvesterSchur.lean": "0f75af9abb2e401b6bde384cad5b30c8b004eae3",
+    "Mathlib/NumberTheory/SylvesterSchur/SylvesterSchurBase.lean": "f2d1481fa4156bac2cf8e8e239c66057518d155e",
+    "Mathlib/NumberTheory/SylvesterSchur/SylvesterSchurCore.lean": "8459131f3163848357723ad8b441befd0112218a"
+  },
+  "adapted_sources": {
+    "TaylorGalois/SylvesterSchur/CaseOneThree.lean": "177f552a59c3e58d0c42cd0c4c84b144407d8ed95b4c8eefbf82e557383b010a",
+    "TaylorGalois/SylvesterSchur/CaseTwoEntropy.lean": "caa5a3e9f18fa3f95f5d4a0f5da326d2b5df49849e10efe7b57e0bb24340fa22",
+    "TaylorGalois/SylvesterSchur/EntropyChoose.lean": "27538c7665a4b9beaf711c6ccb3ebd0e85a5487395587a0bfefa07fd4ec0c215",
+    "TaylorGalois/SylvesterSchur/FiniteCheck.lean": "0338875ef4d5f5ed577d14a1b3397818d6025970a1930bd58cc22d6627a12cc9",
+    "TaylorGalois/SylvesterSchur/FiniteCheckCore.lean": "c7f30e6b1ba49a6aea1ea9ffb4eaff0a32515068583612152938067c0e53ee69",
+    "TaylorGalois/SylvesterSchur/FiniteCheckData.lean": "423eab28cf383afe7d135e41f0465966a2722cc6acba18caa94d2c1cd74aa5bd",
+    "TaylorGalois/SylvesterSchur/FiniteCheckDataPart2.lean": "b7007906f1e6623fcdcfe639ce11d98114f5e9a40d1dff165015306f209eab08",
+    "TaylorGalois/SylvesterSchur/PrimeCountingBridge.lean": "3de635845415a1b3cc9c94651394f221f46f09b1faa3b6643ff697c426a49b9c",
+    "TaylorGalois/SylvesterSchur/SylvesterSchur.lean": "ed34b29f72c806d6693f09a33afb2606e3f859361ae157a4cf94888fb97c6e35",
+    "TaylorGalois/SylvesterSchur/SylvesterSchurBase.lean": "fe3045906d9662751fd6911e46b51089b6be04b8850f9057de08939a37eba1c8",
+    "TaylorGalois/SylvesterSchur/SylvesterSchurCore.lean": "3584d8e496a4d4b69040b05815bb9781ec321cc78309ccd6c2ecc3045e35c47c"
+  },
+  "attribution_files": {
+    "verification/sylvester_schur/LICENSE": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1",
+    "verification/sylvester_schur/SOURCE.md": "22bab5d4035ec955ac2787e3fb8622afbd30e8422ea8c83f79c12f1de679c867",
+    "verification/sylvester_schur/port.patch": "640a7cedeec34bab0efbb0f5a27d434d138aa5c71900d814230a0248efb97f17"
+  }
+}

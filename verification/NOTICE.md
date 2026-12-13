@@ -97,6 +97,13 @@ discriminant. No discriminant table or GRH statement is supplied as an axiom.
 
 ## Mathematical input kept as a hypothesis
 
+The rational irreducibility component now has closed law statements in
+[RandomIrreducibility](../TaylorGalois/RandomIrreducibility.lean): uniform
+laws from 35 letters and constructed positive laws from 26 letters have
+an eventual polynomial saving. These statements do not supply the remaining
+alternating-or-symmetric Galois probability bound. The precise distinction
+is recorded in [RANDOM_CONTINUATION.md](RANDOM_CONTINUATION.md).
+
 [AlphabetMain](../TaylorGalois/AlphabetMain.lean) states the one-degree random-polynomial estimate of L. Bary-Soroker, D. Koukoulopoulos and G. Kozma, *Irreducibility of random polynomials: general measures*, Invent. Math. **233** (2023), 1041–1120, [arXiv:2007.14567](https://arxiv.org/abs/2007.14567), Theorem 8 and (2.9), as the explicit hypothesis `FourPrimeEstimate`. The Fourier verification and the deductions from that input are formalized; the input theorem itself is not yet proved in this project.
 
 [ExtremalLog](../TaylorGalois/ExtremalLog.lean) retains its earlier conditional interfaces for reuse. Their prime-supply inputs now have proofs in [UniformAP](../TaylorGalois/UniformAP.lean); the new assembled conclusions no longer require them as hypotheses. [AlphabetUniform](../TaylorGalois/AlphabetUniform.lean) proves the uniform-law Fourier condition and reduces the uniform probability conclusion to the same still-unproved `FourPrimeEstimate` input.
@@ -135,3 +142,46 @@ estimates to the actual Taylor sections. These are ingredients of the
 input theorem; `FourPrimeEstimate` itself
 remains an explicit hypothesis of the full measure and category
 conclusions. No theorem from that paper is supplied as a new axiom.
+
+## Quantitative Mahler-measure input
+
+The 57 source modules under
+[TaylorGalois/OdlyzkoPoonen](../TaylorGalois/OdlyzkoPoonen/) are adapted
+from [Constantin Kogler's Odlyzko–Poonen formalization](https://github.com/ckkogler/odlyzko-poonen-lean),
+commit `e79540e23d591907eed55268f1ada10340d1de69`, under its retained
+[BSD Zero Clause license](odlyzko_poonen/LICENSE). The exact source mapping,
+compatibility patch and original/adapted hashes are recorded in
+[the provenance note](odlyzko_poonen/SOURCE.md). The checker reconstructs
+each original source and verifies its SHA-256 and Git blob hash.
+
+The imported endpoint is the quantitative logarithmic Mahler gap for
+monic noncyclotomic integer polynomials irreducible over the rationals.
+The interval-law concentration and small-factor estimates are proved
+in the new project modules. The upstream binary-law probability results
+are not substituted for the probability laws of this manuscript.
+
+## New factorial, automatic and program proofs
+
+The eleven modules under
+[TaylorGalois/SylvesterSchur](../TaylorGalois/SylvesterSchur/) are an
+attributed compatibility port of
+[Coder-Osman's Sylvester–Schur development](https://github.com/Coder-Osman/mathlib4/tree/33991b2bbe6c0bd192b7c789bbd0b1db33d8e456/Mathlib/NumberTheory/SylvesterSchur),
+commit `33991b2bbe6c0bd192b7c789bbd0b1db33d8e456`. The retained license is
+[Apache 2.0](sylvester_schur/LICENSE). The original source hashes and
+reversible compatibility patch are checked by
+[`check_sylvester_schur.py`](check_sylvester_schur.py); see
+[the source record](sylvester_schur/SOURCE.md). The proof follows
+P. Erdős, *A theorem of Sylvester and Schur*, J. London Math. Soc.
+**s1-9** (1934), 282–288,
+[doi:10.1112/jlms/s1-9.4.282](https://doi.org/10.1112/jlms/s1-9.4.282).
+The finite certificates are checked by Lean's kernel. No unproved
+Sylvester–Schur theorem is introduced as an axiom.
+
+The factorial-power modules prove the manuscript's Newton-edge and
+factor-degree arguments directly. They reuse the attributed local
+arithmetic, Jordan and prime-supply infrastructure already identified above.
+The automatic-limit construction uses finite support relations and
+contraction on the range of `I-P`; rationality follows from rational
+linear algebra. The numbered-program arithmetic and certificate-search
+modules use Mathlib's `Primrec`, `Partrec` and standard program numbering.
+These additions introduce no new mathematical axioms.
