@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify the pinned sources used by the Siegel–Walfisz proof bridge."""
+"""Verify the pinned sources used by the Siegel–Walfisz and Mertens proof bridges."""
 
 from hashlib import sha256
 import json

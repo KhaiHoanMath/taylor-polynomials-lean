@@ -1,0 +1,163 @@
+{
+  "baseline_commit": "2f5532ac647ae81803badc7128a3deead7aec004",
+  "started_at": "2026-12-14T18:46:47.461964+08:00",
+  "finished_at": "2026-12-14T19:05:57.387483+08:00",
+  "complete": true,
+  "project_source_modules": 1407,
+  "added_project_modules": 100,
+  "build_jobs": 6636,
+  "audited_modules": 1408,
+  "audited_declarations": 165263,
+  "audited_theorem_declarations": 161689,
+  "transitive_axioms": [
+    "Quot.sound",
+    "Classical.choice",
+    "propext"
+  ],
+  "source_digest_sha256": "34758f0701c3773e250119ea145b5525cf7b39c1bb655f3d4ee6d96e72e8f22b",
+  "source_digest_format": "sorted relative path, NUL, SHA256 hex, LF; UTF-8",
+  "source_digest_files": "TaylorGalois/**/*.lean, TaylorGalois.lean, verification/{Audit,Statements,Examples}.lean, lean-toolchain, lakefile.toml, lake-manifest.json",
+  "source_digest_file_count": 1414,
+  "analytic_source_manifest_sha256": "24766dcaff3d1c8de38709983afc4f0d18401412c20db2a6bc3c1087941661ac",
+  "gates": [
+    {
+      "name": "imports",
+      "started_at": "2026-12-14T18:46:47.559914+08:00",
+      "finished_at": "2026-12-14T18:46:47.658067+08:00",
+      "exit_code": 0,
+      "sources_unchanged": true,
+      "log_sha256": "116667f00e8987f529d47a632bd569149a2e41ebe219f33189a2a4cff0d9234d",
+      "command": "python3 verification/check_imports.py"
+    },
+    {
+      "name": "analytic_sources",
+      "started_at": "2026-12-14T18:46:47.834633+08:00",
+      "finished_at": "2026-12-14T18:46:47.904091+08:00",
+      "exit_code": 0,
+      "sources_unchanged": true,
+      "log_sha256": "74c20f683989df223b5520a01d247fcf48be530ba319cfbe6c9d1f91ea63a405",
+      "command": "python3 verification/check_analytic_sources.py"
+    },
+    {
+      "name": "build",
+      "started_at": "2026-12-14T18:46:48.085525+08:00",
+      "finished_at": "2026-12-14T18:49:30.475469+08:00",
+      "exit_code": 0,
+      "sources_unchanged": true,
+      "log_sha256": "9f861e63c5747b51301e7159f6ab97c57fc1ef74bf8120a81ed97abb9d496132",
+      "command": "lake build"
+    },
+    {
+      "name": "axioms",
+      "started_at": "2026-12-14T18:49:31.164855+08:00",
+      "finished_at": "2026-12-14T18:50:51.128905+08:00",
+      "exit_code": 0,
+      "sources_unchanged": true,
+      "log_sha256": "fa982398930e791deb386497be4d7f0fa094e976f819f3655799251320520a3b",
+      "command": "lake env lean verification/Audit.lean"
+    },
+    {
+      "name": "statements",
+      "started_at": "2026-12-14T18:50:51.789758+08:00",
+      "finished_at": "2026-12-14T19:03:04.104978+08:00",
+      "exit_code": 0,
+      "sources_unchanged": true,
+      "log_sha256": "adb544942a3d87726088e6a7791c768cbf9c6b296d036f8e5e417231fab55b2c",
+      "command": "lake env lean verification/Statements.lean"
+    },
+    {
+      "name": "examples",
+      "started_at": "2026-12-14T19:03:04.560270+08:00",
+      "finished_at": "2026-12-14T19:05:56.702675+08:00",
+      "exit_code": 0,
+      "sources_unchanged": true,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "command": "lake env lean verification/Examples.lean"
+    },
+    {
+      "name": "whitespace",
+      "started_at": "2026-12-14T19:05:57.232583+08:00",
+      "finished_at": "2026-12-14T19:05:57.273897+08:00",
+      "exit_code": 0,
+      "sources_unchanged": true,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "command": "git diff --check HEAD"
+    }
+  ],
+  "provenance_checks": {
+    "utc": "2026-12-14T10:00:23.774942+00:00",
+    "checks": [
+      {
+        "script": "check_analytic_sources.py",
+        "exit_code": 0,
+        "output": "Verified 753 analytic source files at 4 pinned repository revisions.\n"
+      },
+      {
+        "script": "check_local_different.py",
+        "exit_code": 0,
+        "output": "Verified 8 adapted local-different source files and their attribution records.\n"
+      },
+      {
+        "script": "check_odlyzko.py",
+        "exit_code": 0,
+        "output": "Verified all 208 adapted Poitou--Odlyzko source files, their reconstructed upstream hashes, patch and license.\n"
+      },
+      {
+        "script": "check_odlyzko_poonen.py",
+        "exit_code": 0,
+        "output": "Verified 57 adapted Mahler source files, exact reconstructed upstream bytes and Git blobs, compatibility patch, and license.\n"
+      },
+      {
+        "script": "check_sylvester_schur.py",
+        "exit_code": 0,
+        "output": "Verified 11 adapted Sylvester-Schur sources, exact reconstructed upstream bytes and Git blobs, compatibility patch, and Apache-2.0 license.\n"
+      },
+      {
+        "script": "check_schur_exponential.py",
+        "exit_code": 0,
+        "output": "Verified 10 adapted Schur exponential modules, exact reconstructed upstream source and Git blob, compatibility patch, and Apache-2.0 license.\n"
+      },
+      {
+        "script": "check_tables.py",
+        "exit_code": 0,
+        "output": "28 central full-cycle witnesses checked by polynomial gcd.\n2,000 mod-3 and 600 mod-5 quotient tests and the two tail bounds passed.\n60 Catalan squarefree reduction checks passed.\n25 Catalan packets cover degrees 33 through 17325.\nFour exact discriminants and all listed inertia primes passed.\nBoth degree-six factorizations have type (1, 2, 3).\nThe degree-ten reciprocal has type (1, 2, 7) modulo 29.\n"
+      }
+    ]
+  },
+  "generated_source_checks": {
+    "utc": "2026-12-14T10:01:25.648838+00:00",
+    "checks": [
+      {
+        "command": [
+          "python3",
+          "verification/generate_uniform_witnesses.py"
+        ],
+        "exit_code": 0,
+        "output": "Wrote 210 packed radius rows; the generated bounds are independently certified by Lean.\n"
+      },
+      {
+        "command": [
+          "python3",
+          "verification/generate_half_blocks.py"
+        ],
+        "exit_code": 0,
+        "output": "Generated 73 blocks, 10540 smooth prime pairs, 14 chunks.\n"
+      },
+      {
+        "command": [
+          "python3",
+          "verification/generate_half_twins.py",
+          "--check"
+        ],
+        "exit_code": 0,
+        "output": "Verified 92 certificate modules and cover, 368 blocks.\n"
+      },
+      {
+        "command": "generated-source diff",
+        "exit_code": 0,
+        "output": ""
+      }
+    ]
+  },
+  "analytic_source_note": "Preliminary check: 753 modules. Final check: 754 after adding the already pinned Mertens module."
+}

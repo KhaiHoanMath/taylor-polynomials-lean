@@ -715,3 +715,60 @@ open TaylorGalois
 -- This finite-state limit criterion explicitly takes the matrix limit as input
 #check Frequency.DigitSystem.matrix_criterion
 #check Frequency.DigitSystem.matrix_limit_criterion
+
+-- Closed bounded-alphabet probability, category and effective endpoints.
+#check alternating_of_primitive_small_support
+#check primitive_support_square_bound
+#check PermutationMerging.primitive_of_merging_three_ranges
+#check PermutationMerging.alternating_of_partition_anatomy
+#check RandomPolynomial.positive_law_fourPrime_partition_additive_bound
+#check RandomPolynomial.positive_law_fourPrime_nondivisibility_bound
+#check RandomPolynomial.positive_law_witness_failure_eventually
+#check RandomPolynomial.galoisAnatomyExponent_eq
+#check RandomPolynomial.fourPrimeEstimate
+#check Alphabet.proposition_2_12_unconditional
+#check Alphabet.uniform_ae_zero_unconditional
+#check Alphabet.proposition_2_13_unconditional
+#check Alphabet.oscillatingWordClosed_spec
+#check Alphabet.corollary_2_14_unconditional
+#check Alphabet.no_semidecision_unconditional
+#print axioms alternating_of_primitive_small_support
+#print axioms RandomPolynomial.positive_law_witness_failure_eventually
+#print axioms RandomPolynomial.fourPrimeEstimate
+#print axioms Alphabet.proposition_2_12_unconditional
+#print axioms Alphabet.proposition_2_13_unconditional
+#print axioms Alphabet.oscillatingWordClosed_spec
+#print axioms Alphabet.corollary_2_14_unconditional
+
+-- The exact all-degree polynomial-weight half-integral appendix cutoff.
+#check Reciprocal.PolynomialWeights.group_at_half_appendix_bound
+#print axioms Reciprocal.PolynomialWeights.group_at_half_appendix_bound
+
+-- Bounded factorial rows and fixed positive shifts.
+#check Mittag.factor_tail_prime_power_dvd
+#check Mittag.first_irreducible_of_leading_le_step
+#check Mittag.first_irreducible_of_factorial_cutoff
+#check Mittag.first_bounded_other_frequency_zero
+#check Mittag.second_bounded_other_frequency_zero
+#check Mittag.second_bounded_eventually_alternating
+#check Mittag.general_irreducible_frequency_one
+#check Mittag.shifted_irreducible_frequency_one
+#print axioms Mittag.first_bounded_other_frequency_zero
+#print axioms Mittag.second_bounded_other_frequency_zero
+#print axioms Mittag.general_irreducible_frequency_one
+#print axioms Mittag.shifted_irreducible_frequency_one
+
+-- Fixed positive factorial shifts: actual cycles and unconditional densities.
+#check TaylorGalois.Mittag.shiftedExpIntegral_map_rat
+#check TaylorGalois.Mittag.shifted_prime_cycle
+#check TaylorGalois.Mittag.shifted_long_cycle
+#check TaylorGalois.Mittag.shifted_group_of_prime_windows
+#check TaylorGalois.Mittag.shifted_alternating_containment_frequency_one
+#check TaylorGalois.Mittag.shifted_other_frequency_zero
+#check TaylorGalois.Mittag.shifted_symmetric_frequency_one_of_odd
+#check TaylorGalois.Mittag.shifted_symmetric_frequencies_of_odd
+#print axioms TaylorGalois.Mittag.shifted_prime_cycle
+#print axioms TaylorGalois.Mittag.shifted_long_cycle
+#print axioms TaylorGalois.Mittag.shifted_alternating_containment_frequency_one
+#print axioms TaylorGalois.Mittag.shifted_other_frequency_zero
+#print axioms TaylorGalois.Mittag.shifted_symmetric_frequencies_of_odd

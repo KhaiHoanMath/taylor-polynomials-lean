@@ -32,7 +32,7 @@ The dependency chain uses the following exact revisions, all with Apache-2.0 rep
 
 These are imported dependencies, not new proofs authored by this project. The local contribution is the bridge from their character sum theorem to the exact `UniformPNT` and `PolylogPrimes` statements used here, followed by the unconditional extremal and polylogarithm bounds in [LogSavingComplete](../TaylorGalois/LogSavingComplete.lean). The statement and transitive-axiom audits include this bridge. The asymptotic constants retain the usual ineffectivity of the Siegel step.
 
-[analytic_sources.json](analytic_sources.json) records the 753 external source files in this proof's import closure. [check_analytic_sources.py](check_analytic_sources.py) verifies their SHA-256 hashes and the four repository revisions; GitHub Actions runs that check before compiling the project. The common mathlib revision remains pinned separately in the Lake manifest.
+[analytic_sources.json](analytic_sources.json) records the external source files in the analytic proof import closures. [check_analytic_sources.py](check_analytic_sources.py) verifies their SHA-256 hashes and the four repository revisions; GitHub Actions runs that check before compiling the project. The common mathlib revision remains pinned separately in the Lake manifest.
 
 ## Local different bounds at arbitrary rational primes
 
@@ -100,13 +100,14 @@ discriminant. No discriminant table or GRH statement is supplied as an axiom.
 The rational irreducibility component now has closed law statements in
 [RandomIrreducibility](../TaylorGalois/RandomIrreducibility.lean): uniform
 laws from 35 letters and constructed positive laws from 26 letters have
-an eventual polynomial saving. These statements do not supply the remaining
-alternating-or-symmetric Galois probability bound. The precise distinction
-is recorded in [RANDOM_CONTINUATION.md](RANDOM_CONTINUATION.md).
+an eventual polynomial saving. The alternating-or-symmetric Galois probability
+bound is now proved in [RandomGaloisProbability](../TaylorGalois/RandomGaloisProbability.lean).
+[BOUNDED_ALPHABET_COMPLETE](BOUNDED_ALPHABET_COMPLETE.md) records the complete
+partition-anatomy and primitive-group proof.
 
-[AlphabetMain](../TaylorGalois/AlphabetMain.lean) states the one-degree random-polynomial estimate of L. Bary-Soroker, D. Koukoulopoulos and G. Kozma, *Irreducibility of random polynomials: general measures*, Invent. Math. **233** (2023), 1041–1120, [arXiv:2007.14567](https://arxiv.org/abs/2007.14567), Theorem 8 and (2.9), as the explicit hypothesis `FourPrimeEstimate`. The Fourier verification and the deductions from that input are formalized; the input theorem itself is not yet proved in this project.
+[AlphabetMain](../TaylorGalois/AlphabetMain.lean) gives the reusable `FourPrimeEstimate` interface for the one-degree estimate of L. Bary-Soroker, D. Koukoulopoulos and G. Kozma, *Irreducibility of random polynomials: general measures*, Invent. Math. **233** (2023), 1041–1120, [arXiv:2007.14567](https://arxiv.org/abs/2007.14567), Theorem 8 and (2.9). The interface now has a project proof in `RandomGaloisProbability.fourPrimeEstimate`; [AlphabetComplete](../TaylorGalois/AlphabetComplete.lean) assembles its unconditional consequences.
 
-[ExtremalLog](../TaylorGalois/ExtremalLog.lean) retains its earlier conditional interfaces for reuse. Their prime-supply inputs now have proofs in [UniformAP](../TaylorGalois/UniformAP.lean); the new assembled conclusions no longer require them as hypotheses. [AlphabetUniform](../TaylorGalois/AlphabetUniform.lean) proves the uniform-law Fourier condition and reduces the uniform probability conclusion to the same still-unproved `FourPrimeEstimate` input.
+[ExtremalLog](../TaylorGalois/ExtremalLog.lean) retains its earlier conditional interfaces for reuse. Their prime-supply inputs have proofs in [UniformAP](../TaylorGalois/UniformAP.lean). [AlphabetUniform](../TaylorGalois/AlphabetUniform.lean) proves the uniform-law Fourier condition, and [AlphabetComplete](../TaylorGalois/AlphabetComplete.lean) supplies the probability conclusion from the proved four-prime estimate.
 
 
 ## Schinzel's signed irreducibility argument
@@ -138,10 +139,12 @@ Bary-Soroker–Koukoulopoulos–Kozma paper cited above. The finite Brun sieve,
 prime-polynomial Euler bounds and distinct-factor moments formalize further
 ingredients corresponding to selected arguments in Sections 8–9. Exact
 finite/iid identities and rational-factor reduction lemmas connect these
-estimates to the actual Taylor sections. These are ingredients of the
-input theorem; `FourPrimeEstimate` itself
-remains an explicit hypothesis of the full measure and category
-conclusions. No theorem from that paper is supplied as a new axiom.
+estimates to the actual Taylor sections. Selected additive statistics,
+partition anatomy and the quantitative primitive-group theorem complete
+the proof of `FourPrimeEstimate`. No theorem from that paper is supplied
+as a new axiom. The group argument follows Babai's orbital-graph method;
+its source and the strengthened block-count argument are described in
+[BOUNDED_ALPHABET_COMPLETE](BOUNDED_ALPHABET_COMPLETE.md).
 
 ## Quantitative Mahler-measure input
 
@@ -199,3 +202,14 @@ license, source hashes and reversible adaptation are recorded in
 exact discriminant identities, equality of the actual rational root-action
 image, and the complete number-field frequency formula; see
 [EXPONENTIAL_FIELD.md](EXPONENTIAL_FIELD.md).
+
+## Mertens input to the random-partition proof
+
+[RandomNaturalSmoothMean](../TaylorGalois/RandomNaturalSmoothMean.lean) uses
+`Mertens.E₃.bound'` and the finite Euler-product identity in
+`PrimeNumberTheoremAnd.IEANTN.Mertens`. This is the existing dependency at
+`0f15a38c619298b5cd786d39a84dd4bb8997324c`, listed above. Its proofs remain
+upstream imports, with their original source and license. The selected
+harmonic mass, factor-count probability bounds, orbital-graph argument,
+and final Galois/frequency assembly are project proofs. The endpoint
+axiom audit includes the Mertens dependency transitively.

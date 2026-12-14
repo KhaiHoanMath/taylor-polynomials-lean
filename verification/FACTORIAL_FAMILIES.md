@@ -1,5 +1,8 @@
 # Factorial powers and Mittag–Leffler sections — 14 December 2026
 
+**Continuation.** Both bounded Mittag–Leffler other-frequency conclusions are now proved, as are density-one irreducibility for every fixed factorial shift and a larger explicit every-degree cutoff for the first family. Every positive shift has alternating containment in density one, and every odd shift has full symmetric frequency one. See [FACTORIAL_FAMILIES_COMPLETION](FACTORIAL_FAMILIES_COMPLETION.md) and [FACTORIAL_SHIFT_GALOIS](FACTORIAL_SHIFT_GALOIS.md) for the current statements and precise remaining numerical/group boundaries. The gap descriptions below record the earlier stage.
+
+
 This document records the statements and proof dependencies of the new
 `Factorial*.lean` modules. The final factorial-power theorem has a stronger
 irreducibility range than the manuscript's numerical alternatives. The

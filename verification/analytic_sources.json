@@ -4547,6 +4547,12 @@
       "package": "BombieriVinogradov",
       "path": "BombieriVinogradov/Assembly/SiegelWalfisz/Main.lean",
       "sha256": "1ef2f5ce19f180f95a642d5143250db6ffe91d3d140c3f40c472a5d86e68c8b6"
+    },
+    {
+      "module": "PrimeNumberTheoremAnd.IEANTN.Mertens",
+      "package": "PrimeNumberTheoremAnd",
+      "path": "PrimeNumberTheoremAnd/IEANTN/Mertens.lean",
+      "sha256": "7114a80ffe9d42791f374fc9bd23ff69fd1d92d1c9f2a7eda07563537f6f2bf0"
     }
   ]
 }

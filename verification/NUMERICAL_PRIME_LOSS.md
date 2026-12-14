@@ -1,0 +1,125 @@
+# Numerical prime-loss onset: remaining work
+
+**Status.** The manuscript's numerical allowance, eventual group conclusions,
+square-root exceptional count, and limiting frequencies are formalized. The
+assertion that the group conclusions hold from the manuscript's specified
+starting degree remains unfinished. This note records that boundary; it does
+not claim a new prime estimate or a completed explicit-onset proof.
+
+## Exact target
+
+Write the nonintegral rational parameter as `a/b` in lowest terms, with
+`b ≥ 2`, and let `C ≥ 0`. For a fixed number field `F`, set
+
+\[
+M=b\operatorname{rad}(b),\qquad Q=\operatorname{lcm}(M,6),\qquad
+H=\max\{3,|a|,b,C+1,R_F\},
+\]
+
+\[
+N(a,b,C,F)=\left\lceil
+\max\left\{e^{\max(60,Q/5)},100H\right\}\right\rceil.
+\]
+
+The function `PrimeSupply.threshold` in
+[PrimeSupplyThreshold](../TaylorGalois/PrimeSupplyThreshold.lean) defines this
+exact threshold. Its `R_F` is the least positive bound above which every
+rational prime is unramified in `F`.
+
+Let `c = 2` when `a` and `b` are both odd, and `c = 1` otherwise. Put
+
+\[
+\kappa=\frac b{8c},\qquad U=6\kappa n,\qquad V=7\kappa n,
+\qquad W=V-U=\kappa n.
+\]
+
+The prime-loss corollary permits the required coefficient valuations at
+`j = (cp-a)/b` to fail for at most
+
+\[
+\frac{\kappa n}{100\varphi(Q)\log n}
+=\frac{bn}{800c\varphi(Q)\log n}
+\]
+
+primes satisfying `U < p ≤ V` and `cp ≡ a+b (mod M)`. Together with the
+other row hypotheses, including nonzero rational weights for every `i ≤ n`,
+the target gives irreducibility, alternating containment, and symmetry in odd
+degree for **every** `n ≥ N(a,b,C,F)`.
+
+## What is already checked
+
+`Slice.numerical_loss` in [SliceMain](../TaylorGalois/SliceMain.lean) proves
+`LargeWithCount` for the actual Taylor-section Galois image. Its `Loss`
+hypothesis, defined in [SliceSize](../TaylorGalois/SliceSize.lean), uses the
+displayed allowance in a selected reduced residue class modulo `Q` and is
+imposed eventually. [SliceProfile](../TaylorGalois/SliceProfile.lean) constructs
+the needed residue and verifies the index congruences. A bound on failures in
+the manuscript's class modulo `M` also bounds failures in this selected class.
+
+The group argument in [SliceGroup](../TaylorGalois/SliceGroup.lean) and the
+fixed-divisor estimates in [SliceAvoid](../TaylorGalois/SliceAvoid.lean) use
+asymptotic progression limits. [ProgressionLimit](../TaylorGalois/ProgressionLimit.lean)
+proves the fixed-modulus prime number theorem. The stronger
+[UniformAP](../TaylorGalois/UniformAP.lean) uses the pinned Siegel–Walfisz
+development, but its constants and starting degrees are existential. These
+results do not identify their onset with the displayed `N`.
+
+The separate `group_of_card_at_threshold` theorem in
+[PrimeSupplyBudgetGroup](../TaylorGalois/PrimeSupplyBudgetGroup.lean) does have
+an explicit onset. It allows only `E.card + 2 ≤ floor(sqrt n)` and requires
+good weights at every remaining witness prime. The present corollary permits
+order `n/log n` failures and constrains only its specified interval and
+congruence classes. That elementary theorem therefore does not close this
+remaining statement.
+
+## Two missing explicit estimates
+
+The manuscript's appendix uses the following inputs, for a reduced residue
+`ρ` modulo `Q`.
+
+1. **An explicit progression prime estimate:**
+   \[
+   \left|\theta(x;Q,\rho)-\frac{x}{\varphi(Q)}\right|
+   <\frac{x}{160\log x}\qquad(x\ge x_0(Q)),
+   \]
+   where `x₀(Q) = 8·10⁹` for `Q ≤ 10⁵` and
+   `x₀(Q) = exp(0.03 sqrt(Q) (log Q)³)` otherwise. The primary source is
+   [Bennett–Martin–O'Bryant–Rechnitzer, Theorem 1.2 and (1.10)–(1.12)](https://personal.math.ubc.ca/~andrewr/pubs/EBPAP.pdf).
+
+2. **The interval Brun–Titchmarsh bound with coefficient two.** For
+   `n = mr`, `2 ≤ m ≤ r`, and a prime `ℓ ≥ 5` dividing `m`, after the
+   coprimality reductions the unwanted primes occupy one reduced class
+   modulo `Qℓ`. The required bound is
+   \[
+   E(m)\le E(\ell)
+   <\frac{2W}{\varphi(Q)(\ell-1)\log(W/(Q\ell))}.
+   \]
+   The manuscript cites Montgomery–Vaughan, Theorem 2, equation (1.10).
+
+No sufficient versions of these two estimates were located in the checked
+dependency closure. The pinned PNTAnd module
+[`BrunTitchmarsh.lean`](https://github.com/kimihiro64/PrimeNumberTheoremAnd/blob/0f15a38c619298b5cd786d39a84dd4bb8997324c/PrimeNumberTheoremAnd/BrunTitchmarsh.lean)
+proves `primesBetween_le`, an explicit bound
+`2y/log z + 6z(1+log z)³` for all primes in an interval. It does not supply
+the progression estimate above. Its Selberg infrastructure may support
+further work, but the required theorem is not already established by that
+endpoint.
+
+## Why the existing packet needs a different explicit argument
+
+[Slice](../TaylorGalois/Slice.lean) uses
+`0.81bn/c < p ≤ 0.82bn/c`. For this interval, the ratio of the sum of
+endpoints to the width is `163`; in the manuscript's interval it is `13`.
+Subtraction of two BMOR bounds incurs this ratio. Under only
+`φ(Q) ≤ Q/3 ≤ 5 log(n)/3`, the narrow interval's resulting error bound can
+exceed its main term. Substituting BMOR into `Slice.Profile.total` therefore does not
+recover the claimed onset.
+
+A future explicit proof should use the wider manuscript interval. Its
+appendix establishes total supply `> 4T/5`, smaller-factor loss `< 2T/3`,
+and larger-factor loss `< T/100`, where `T = W/(φ(Q) log n)`. This leaves
+`> T/10` block witnesses; a separate shorter interval leaves the same
+surplus for the short cycle. Coefficient failures cost only `T/100`.
+Once these estimates are formalized, the existing inertia and Galois bridges
+can consume the surviving witnesses. The current eventual `Slice` proof
+can continue to supply the exceptional-count and frequency conclusions.

@@ -1,5 +1,13 @@
 # Further random-polynomial estimates and exact remaining scope
 
+**Completion update, 14 December 2026.** The former remaining probability
+input is now proved in `RandomGaloisProbability.fourPrimeEstimate`.
+[BOUNDED_ALPHABET_COMPLETE](BOUNDED_ALPHABET_COMPLETE.md) gives the final
+statements, proof chain and scope. This note preserves the preceding
+stage of the development; descriptions below of an outstanding Galois
+estimate record that earlier stage.
+
+
 This note continues [RANDOM_POLYNOMIALS.md](RANDOM_POLYNOMIALS.md).
 The model is the actual monic integer polynomial
 

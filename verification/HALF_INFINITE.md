@@ -1,5 +1,8 @@
 # Reduced half-integral cutoff: proved infinite scope
 
+**Continuation.** The reduced polynomial-weight cutoff is now proved in every degree under the exact appendix hypotheses; see [HALF_POLYNOMIAL_REDUCED](HALF_POLYNOMIAL_REDUCED.md). This note records the earlier irreducibility and prime-degree endpoints. The separate arbitrary positive-margin boundary is described in [HALF_REMAINING](HALF_REMAINING.md).
+
+
 For a number field `F`, an odd integer numerator `a`, and `C ≥ 0`, write
 
 $$

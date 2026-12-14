@@ -313,3 +313,19 @@ open TaylorGalois.Frequency.Programs.PolynomialCode
 #guard !irreducibleIntegerTest [((1, 0), 0), ((2, 0), 0)]
 
 end NumberedPolynomialChecks
+
+namespace ClosedAlphabetChecks
+open TaylorGalois Filter Topology
+
+-- These concrete alphabet sizes have no probability hypothesis.
+example : Alphabet.FourPrimeEstimate 26 := RandomPolynomial.fourPrimeEstimate 26
+
+example (b : Alphabet.Block 26) :
+    Alphabet.oscillates ℚ (Alphabet.oscillatingWordClosed (by decide : 26 ≤ 26) b) :=
+  (Alphabet.oscillatingWordClosed_spec (by decide) b ℚ).2
+
+example (b : Alphabet.Block 26) :
+    Tendsto (Alphabet.rate ℚ (Alphabet.zeroWord b)) atTop (𝓝 0) :=
+  (Alphabet.proposition_2_13_unconditional (by decide) b ℚ).2
+
+end ClosedAlphabetChecks

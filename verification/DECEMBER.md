@@ -2,7 +2,7 @@
 
 This report maps the additional results in Khai-Hoan Nguyen-Dang, *Galois groups of Taylor polynomials: prescriptions and arithmetic families*, to their Lean statements. It supplements the [main proof guide](REVIEW.md). The reference revision is the author's manuscript dated 13 December 2026; labels below refer to its LaTeX labels, since proposition numbers can change with the exposition.
 
-**The sharp exceptional bound in Theorem B and arbitrary logarithmic savings are proved. The whole revised manuscript is not yet fully formalized.** The main outstanding input is the random-polynomial probability theorem. The six-multiplier symmetric-group classification is complete for every positive even index. The positive `N=1` and signed rational families now have their complete classifications for `n ≥ k ≥ 1`, including the generic Schinzel argument. The general polynomial-weight appendix cutoff is now proved; effective starting-degree refinements remain partly or wholly unfinished.
+**The sharp exceptional bound in Theorem B, arbitrary logarithmic savings, and the full bounded-alphabet probability theorem are proved. The whole revised manuscript is not yet fully formalized.** The six-multiplier symmetric-group classification is complete for every positive even index. The positive `N=1` and signed rational families have their complete classifications for `n ≥ k ≥ 1`, including the generic Schinzel argument. Both the general and reduced half-integral polynomial-weight appendix cutoffs are proved in every degree. The exact remaining assertions are listed in [MANUSCRIPT_SCOPE](MANUSCRIPT_SCOPE.md).
 
 The 14 December continuation adds unconditional rational irreducibility for
 the certified random-polynomial laws, infinite half-integral irreducibility,
@@ -15,7 +15,7 @@ remaining arithmetic, Galois-probability and encoding boundaries.
 
 Every source module under `TaylorGalois/` is imported by [TaylorGalois.lean](../TaylorGalois.lean). [check_imports.py](check_imports.py) enforces this before the build, preventing unimported draft files from escaping the audit. [Audit.lean](Audit.lean) checks transitive axioms for every project declaration, including private and generated declarations. It allows only `propext`, `Classical.choice`, and `Quot.sound`.
 
-An axiom audit does not remove hypotheses from a theorem's type. [Statements.lean](Statements.lean) therefore prints both the unconditional conclusions and the actual assumptions of conditional results. `UniformPNT` and `PolylogPrimes` now have proofs in [UniformAP](../TaylorGalois/UniformAP.lean). `FourPrimeEstimate` remains an explicit mathematical hypothesis of the full bounded-alphabet conclusions. The generic `TailFrequencies` interface also retains an eventual-symmetry argument, now discharged for all six stated multipliers and every positive even index. These interfaces are not introduced as axioms.
+An axiom audit does not remove hypotheses from a theorem's type. [Statements.lean](Statements.lean) therefore prints both the unconditional conclusions and reusable conditional interfaces. `UniformPNT` and `PolylogPrimes` have proofs in [UniformAP](../TaylorGalois/UniformAP.lean), and `FourPrimeEstimate` now has a proof in [RandomGaloisProbability](../TaylorGalois/RandomGaloisProbability.lean). The generic `TailFrequencies` interface retains an eventual-symmetry argument, discharged for all six stated multipliers and every positive even index. These interfaces are not introduced as axioms.
 
 The project keeps its pinned Lean 4.33.1 and mathlib revision. The existing five main results and their executable constructions remain available. `Reciprocal.theorem_B` retains its earlier interface; `Reciprocal.theorem_B_sharp` supplies the new sharp count.
 
@@ -248,9 +248,10 @@ unbounded class where every prime divisor of the degree below 65,536 divides
 the numerator. For polynomial weights, the existing elementary tail theorem
 also gives every degree `n≥2^80` under the reduced appendix hypotheses;
 [HalfPolynomialAnalytic](../TaylorGalois/HalfPolynomialAnalytic.lean) exposes
-that direct corollary. Its remaining uniform gap is therefore the finite
-window `1,036,785≤n<2^80`, with prime and supported-composite degrees already
-covered there. For arbitrary positive-margin rows, the remaining uniform
+that direct corollary. [HalfPolynomialReduced](../TaylorGalois/HalfPolynomialReduced.lean)
+now closes the former intermediate gap under exactly the appendix hypotheses:
+the sharper elementary estimates start at `10^6` and overlap the finite
+proof through 1,036,784. For arbitrary positive-margin rows, the remaining uniform
 sharp-margin region instead has `n≥2^80` and `n<100*ceil(C)`, subject to the
 original reduced cutoff. The explicit onset of the numerical prime-loss
 theorem in `SliceMain` also remains unfinished.
@@ -349,8 +350,8 @@ cutoff. The proof includes the exact rational inequality
 [RandomCertifiedDiscrepancy](../TaylorGalois/RandomCertifiedDiscrepancy.lean)
 discharge the Fourier hypothesis: a suitable positive normalized law exists
 for every alphabet length `L≥26`, and the uniform law works for every `L≥35`.
-These results concern actual divisor discrepancies; they do not yet give the
-required Galois-group probability estimate.
+These results concern actual divisor discrepancies. They now feed the
+completed Galois-group probability estimate described below.
 
 [RandomSublinearDiscrepancy](../TaylorGalois/RandomSublinearDiscrepancy.lean)
 proves monotonicity in the denominator cutoff and the eventual comparison
@@ -398,14 +399,30 @@ full finite common-degree sieve and uniform dyadic window budgets.
 [RandomFrobeniusMerging](../TaylorGalois/RandomFrobeniusMerging.lean) separately
 proves the full cycle-partition statement for actual reductions with repeated
 factors and actual Galois permutation images. The constants, theorem names,
-provenance and remaining group-probability work are detailed in
+provenance and the preceding group-probability stage are detailed in
 [RANDOM_CONTINUATION.md](RANDOM_CONTINUATION.md).
 
-### The remaining random-polynomial theorem
+### The completed random-polynomial theorem
 
-For `L ≥ 26` and every number field, `Alphabet.proposition_2_12` proves the full measure/category conclusion **assuming `FourPrimeEstimate L`**. The input is the one-degree probability estimate of Bary-Soroker, Koukoulopoulos and Kozma, [Theorem 8 and (2.9)](https://arxiv.org/pdf/2007.14567). The new `uniform_ae_zero_of_fourPrime` in [AlphabetUniform](../TaylorGalois/AlphabetUniform.lean) proves the uniform-law conclusion for `L ≥ 35` from that same input. `uniformEstimate_of_fourPrime` also supplies the legacy global `UniformEstimate` interface. Thus the uniform Fourier calculation is complete; the random-polynomial probability theorem remains to be formalized.
+`RandomPolynomial.fourPrimeEstimate` now proves the one-degree probability
+estimate for every positive normalized law satisfying the Fourier test.
+The proof follows Bary-Soroker, Koukoulopoulos and Kozma,
+[Theorem 8 and (2.9)](https://arxiv.org/pdf/2007.14567), with a fully proved
+partition-anatomy argument and an elementary quantitative primitive-group
+theorem. Its actual Galois-failure bound is `A*n^(-1/2048000000)`, eventually
+in the degree. No extra probability or primitive-group hypothesis remains.
 
-The effective zero-frequency and full-oscillation constructions retain that same probability input. The non-enumerability result in `AlphabetPromise` is proved for two explicit template families of partial-recursive codes. Its transfer to an arbitrary numbering of programs additionally requires a computable compiler and an evaluation-correctness hypothesis. The current project does not silently supply those coding assumptions.
+[AlphabetComplete](../TaylorGalois/AlphabetComplete.lean) proves the full
+measure/category conclusion for `L≥26` over every fixed number field,
+and the uniform-law almost-sure conclusion for `L≥35`.
+[BOUNDED_ALPHABET_COMPLETE](BOUNDED_ALPHABET_COMPLETE.md) records the six
+failure events, multiplicity-aware block argument and exact theorem names.
+
+The effective zero-frequency and full-oscillation constructions now have
+unconditional correctness. Both nonsemidecidability conclusions are proved
+for the displayed total program families. Transfer to an arbitrary numbering
+of programs still requires its computable compiler and evaluation-correctness
+specification; these coding assumptions are explicit in the transfer theorem.
 
 The exact joint-divisor formulas are proved in
 [RandomJointDivisors](../TaylorGalois/RandomJointDivisors.lean) and
@@ -416,12 +433,12 @@ and the gcd regrouping with exact monic multiplicities is proved. The actual
 bounded-degree discrepancy is assembled from these identities and the
 four-prime estimates. The asymptotic optimization is checked through
 `floor(n/2)+floor(n/2000)`, and monotonicity covers every sublinear excess.
-Discharging `FourPrimeEstimate` still requires the relevant additive-statistic
-and partition-anatomy events and the quantitative primitive-group argument.
-The factor-degree sieve for rational irreducibility is now supplied. See
-[RANDOM_CONTINUATION.md](RANDOM_CONTINUATION.md) for this distinction.
-The new constant-2 endpoint does not
-replace those measure and prescribed-prefix conclusions.
+The additive-statistic and partition-anatomy estimates, the factor-degree
+sieve, and the quantitative primitive-group argument are now supplied.
+Their assembly discharges `FourPrimeEstimate`, as described in
+[BOUNDED_ALPHABET_COMPLETE.md](BOUNDED_ALPHABET_COMPLETE.md). The
+constant-2 deterministic endpoint remains a separate result from the
+measure and prescribed-prefix conclusions.
 
 ## 6. Rational families and the inertia argument
 
@@ -742,9 +759,25 @@ with exact source and license verification.
 
 [FACTORIAL_FAMILIES.md](FACTORIAL_FAMILIES.md) records the precise
 Mittag–Leffler specializations, Newton-edge results, logarithmic
-exceptional count and remaining bounded-multiplier assertions. The pure
+exceptional count and original bounded-multiplier interfaces. The pure
 factorial arguments are separate from the reciprocal polynomial-weight
 theorems.
+
+### Bounded Mittag–Leffler families
+
+Both bounded-family other-frequency-zero conclusions are now proved over
+every fixed number field, with independent integer coefficient rows allowed
+in each degree. The first family has eventual irreducibility and alternating
+containment in every degree for every fixed multiplier bound. The second
+has the same every-degree eventual conclusion for step at least three,
+and its full frequency conclusion also covers step two.
+
+The first family has an explicit elementary bound
+`mn >= B*(B-2)!+B-1` in addition to the earlier group conditions; the
+manuscript's original cutoff is proved when `B<=5` or `B<=m`.
+The universal sharp first- and second-family starting degrees remain.
+[FACTORIAL_FAMILIES_COMPLETION](FACTORIAL_FAMILIES_COMPLETION.md) records
+the exact quantifiers and the proved local prime-power obstruction.
 
 ## 9. Automatic frequency limits and decisions
 
@@ -811,7 +844,7 @@ over the rational base field exactly with those of computable Boolean
 sets, without a convergence assumption. See
 [PROGRAMS_CONTINUATION.md](PROGRAMS_CONTINUATION.md) for the exact interfaces.
 
-## 11. Unshifted exponential sections
+## 11. Exponential sections and fixed factorial shifts
 
 [ExponentialRational](../TaylorGalois/ExponentialRational.lean) proves
 Schur's exact rational classification as equality of the actual root-action
@@ -828,7 +861,23 @@ proves irreducibility and exact labels for `n ≥ max(50,2R_F)`.
 is a square in the field and `(3/4,1/4,0)` otherwise.
 [EXPONENTIAL_FIELD.md](EXPONENTIAL_FIELD.md) explains the unramified valuation
 argument. Weinbaum's fixed positive factorial shifts
-`sum_{j=0}^n X^j/(r+j)!`, with fixed integer `r>0`, remain a separate family.
+`sum_{j=0}^n X^j/(r+j)!`, with fixed integer `r>0`, have their own proofs:
+[FactorialShiftIrreducible](../TaylorGalois/FactorialShiftIrreducible.lean)
+proves density-one rational irreducibility for every fixed nonnegative shift.
+[FactorialShiftGaloisGroup](../TaylorGalois/FactorialShiftGaloisGroup.lean)
+constructs the actual short prime and long inertia cycles, proves
+primitivity, and gives alternating containment for every sufficiently
+large irreducible section of a fixed positive shift.
+[FactorialShiftGaloisFrequency](../TaylorGalois/FactorialShiftGaloisFrequency.lean)
+therefore proves alternating containment in density one and other
+frequency zero over the rationals for every fixed positive shift.
+
+For odd shifts, the long cycle has even length and hence odd sign.
+The full rational symmetric-group frequency is one, and the complete
+frequency triple is `(1,0,0)`. For even positive shifts, the additional
+discriminant nonsquareness argument remains. The precise statements,
+local inertia construction and prime windows are recorded in
+[FACTORIAL_SHIFT_GALOIS](FACTORIAL_SHIFT_GALOIS.md).
 
 ## Reproduction
 
