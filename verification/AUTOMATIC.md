@@ -1,7 +1,7 @@
 # Automatic frequencies: proved scope and algorithm
 
 The automatic-sequence development now supplies the limiting matrix that
-`FrequencyTransfer.DigitSystem.matrix_limit_criterion` previously took as
+`Frequency.DigitSystem.matrix_limit_criterion` previously took as
 an input. The results apply to every finite reachable digit system in base
 `q > 1`, with the initial zero-loop encoded by the existing `read`/`append`
 interface. The existing digit-system interface bounds outputs in `[0, 1]`.
@@ -86,19 +86,38 @@ certificate enumeration, without a complexity guarantee. Both endpoint
 answers can be false when the mean converges to an interior value; use
 `frequencyResult` for the general convergence decision.
 
-## Difference from the paper's chosen period
+## The manuscript's canonical period and graph criterion
 
-The paper chooses the period `lcm(1, ..., s)` for `s` states. The current
-proof constructs and searches for a positive period, which need not be
-that specified integer. It proves the unrestricted automatic convergence
-decision and rationality conclusions, together with a rational limiting
-matrix on the resulting power subsequence. Identification of the paper's
-particular least-common-multiple period is not asserted.
+The period is now exactly `canonicalPeriod σ = lcm(1, ..., s)`, where
+`s = Fintype.card σ`. `AutomaticCanonicalPeriod` constructs the rational
+limit of `P^(canonicalPeriod σ * n)` and proves the manuscript's frequency
+criterion with that matrix. The period is positive even for an empty state
+type; a reachable digit system itself has an initial state.
 
-Likewise, the current endpoint decisions are expressed through rational
-coboundary solvability. The paper's graph description in terms of recurrent
-states is not needed for the total procedure and is not identified with
-the algebraic test here.
+`AutomaticShortPaths` proves that every recurrent state has a positive
+return path of length at most `s`. Its length divides the canonical period,
+so `P^canonicalPeriod σ` has a positive diagonal on every recurrent state.
+`AutomaticAperiodicLimit` combines this with the decay of the transient
+part and a finite-dimensional contraction argument to prove convergence.
+No strong-connectivity or single-recurrent-class assumption is added.
+
+`Frequency.DigitSystem.manuscript_automatic` packages this limit and the
+exact endpoint criteria: the mean tends to zero exactly when every
+recurrent state's output is zero, and it tends to one exactly when every
+recurrent state's output is one. Recurrence is defined directly through
+the finite digit-transition graph and proved equivalent to the positive
+matrix-power reachability relation.
+
+The executable search may find a smaller or otherwise convenient positive
+period. `Automatic.ProjectionCertificate.canonical` proves that its matrix
+is nevertheless exactly the canonical-period limit. The proof compares the
+two convergent subsequences on their common-multiple subsequence;
+`ProjectionCertificate.matrix_unique` also proves that two accepted
+certificates cannot disagree. Thus the existing executable procedure and
+the manuscript's specified matrix are now formally identified.
+
+See [AUTOMATIC_COMPLETION.md](AUTOMATIC_COMPLETION.md) for the module-level
+proof map.
 
 ## Examples
 

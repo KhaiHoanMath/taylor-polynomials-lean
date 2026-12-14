@@ -1,140 +1,105 @@
 # Whole-manuscript scope — 14 December 2026
 
-The checked headline results are Theorems A–E, with the exact statements
-listed in [README](../README.md). The [December coverage report](DECEMBER.md)
-describes the additional arithmetic, counting and bounded-alphabet results.
-Neither a successful build nor an axiom audit establishes that every result
-in the revised manuscript has been formalized.
+The headline Theorems A–E have complete Lean proofs, with their exact
+statements listed in [README](../README.md). This continuation also closes
+several further manuscript assertions. The entire revised manuscript is
+**not yet fully formalized**: the remaining mathematical inputs are listed
+below, and no successful build or axiom audit is treated as discharging
+a hypothesis still present in a theorem type.
 
-This note records the broader statement-level audit of the supplied
-13 December manuscript. Its remaining scope is wider than the earlier
-five-item work list. Each row distinguishes the formalized conclusions from
-the remaining assertions; a partial result is not counted as its stronger
-manuscript statement.
+The reference is the supplied 13 December manuscript. LaTeX labels are
+used where available because proposition numbering can change.
 
-## Completed conclusions relevant to the earlier work list
+## Completed conclusions
 
-- Arbitrary logarithmic savings have unconditional endpoints in
-  [LogSavingComplete](../TaylorGalois/LogSavingComplete.lean);
-  `UniformPNT` and `PolylogPrimes` are proved.
-- The positive `N=1` and signed rational families have complete
-  classifications for `n ≥ k ≥ 1`. The signed theorem includes exactly
-  the two exceptional pairs `(6,2)` and `(6,5)`.
-- The small-multiplier proposition is complete for every
-  `N ∈ {2,3,4,6,8,16}` and every positive even `k`, including its
-  unconditional totient frequencies. See
-  [SMALL_MULTIPLIERS.md](SMALL_MULTIPLIERS.md).
-- The general-denominator polynomial-weight theorem has its stated
-  appendix cutoff, including the `100J` prefix term.
-- Actual four-prime divisor discrepancies, finite polynomial-sieve
-  estimates and exact probability-space identifications are checked.
-  Their scope is stated in [RANDOM_POLYNOMIALS.md](RANDOM_POLYNOMIALS.md).
-- Rational irreducibility of the actual random polynomials is now
-  unconditional for the uniform laws with at least 35 letters and for a
-  constructed positive law with at least 26 letters. The finite and iid
-  statements have an eventual bound `A*n^(-1/1000000)` and no probability
-  theorem supplied as a premise. The complete common-degree sieve and
-  repeated-factor Frobenius merging are included; see
-  [RANDOM_CONTINUATION.md](RANDOM_CONTINUATION.md).
-- The reduced half-integral cutoff now gives irreducibility in every
-  degree, with no upper degree bound, and full symmetric groups in every
-  prime degree. The full finite classification through 1,036,784 remains
-  available. See [HALF_INFINITE.md](HALF_INFINITE.md).
-- Signed reciprocal-factorial powers have unconditional irreducibility for
-  every degree `n>k≥1`, for every choice of signs. Together with the exact
-  `max(50,2k,B_F)` alternating-containment threshold, this completes the
-  manuscript's factorial-power proposition and gives a stronger
-  irreducibility range. Other frequency zero is also proved. See
-  [FACTORIAL_FAMILIES.md](FACTORIAL_FAMILIES.md).
-- The first Mittag–Leffler family with unit multipliers has irreducibility
-  in every positive degree for every positive step, alternating containment
-  at the explicit `max(50,4m,B_F)` threshold, and other frequency zero.
-  The shifted family's exact logarithmic exceptional count and the
-  even-step unit exceptional cutoff are also checked.
-- Automatic frequencies have constructed rational power-subsequence limits
-  and a total exact convergence decision. No limiting matrix or convergence
-  hypothesis is supplied to the final algorithm. See [AUTOMATIC.md](AUTOMATIC.md).
-- The numbered-program undecidability theorem now applies to actual total
-  rational coefficient programs, including the positive-coefficient,
-  entire, order-zero promise. Neither convergence nor nonconvergence is
-  semidecidable; under a convergence promise, neither endpoint status nor
-  its complement is semidecidable. Every limit-computable value in the unit
-  interval, and every interval with limit-computable endpoints, has a
-  coefficient-program realization. See [PROGRAMS.md](PROGRAMS.md).
-- The period-two proposition for `(a+bX)/(1-cX²)`, with nonzero rational
-  parameters `a,b,c`, holds from degree three, including its
-  previously omitted cubic endpoint. For `P/(1-X^d)` with `d ≥ 3` and
-  `deg P = d-1`, the complete-block factorization and lower other-frequency
-  bound `liminf o_f(N) ≥ 1/d` are proved in
-  [FrequencyPeriodic](../TaylorGalois/FrequencyPeriodic.lean).
+| Manuscript result or family | Checked scope | Entry point |
+| --- | --- | --- |
+| Theorems A–E | Complete, including the uniform sharp exceptional bound in B | [Main theorem table](../README.md#main-results) |
+| Arbitrary logarithmic savings | `UniformPNT` and `PolylogPrimes` are proved; the final conclusions are unconditional | [LogSavingComplete](../TaylorGalois/LogSavingComplete.lean) |
+| Positive `N=1` and signed rational families | Complete for every `n ≥ k ≥ 1`, including exactly the signed exceptional pairs `(6,2)` and `(6,5)` | [DECEMBER](DECEMBER.md) |
+| Six small multipliers | Complete eventual classifications and totient frequencies for every `N ∈ {2,3,4,6,8,16}` and every positive even `k` | [SMALL_MULTIPLIERS](SMALL_MULTIPLIERS.md) |
+| General polynomial-weight appendix cutoff | Complete for all denominators at the general cutoff, including the `100J` prefix term | [PrimeSupplyBudgetPolynomialTail](../TaylorGalois/PrimeSupplyBudgetPolynomialTail.lean) |
+| Reduced half-integral binomial cutoff | Complete alternating/symmetric classification in every degree `n ≥ ceil(max(100|a|,R_F))`, including all composite degrees | [HALF_TWIN_COVER](HALF_TWIN_COVER.md) |
+| Reduced half-integral reciprocal rows, margin zero | Irreducibility, alternating containment and odd-degree symmetry in every degree at the same reduced cutoff; every weight through the degree is nonzero and a unit at all primes above the degree | [HalfReducedBinomial](../TaylorGalois/HalfReducedBinomial.lean) |
+| Positive-margin half-integral rows | The exact reduced cutoff works for every degree below `2^80`; all degrees are covered with the additional bound `100*ceil(C) ≤ n` | [HalfReducedBinomial](../TaylorGalois/HalfReducedBinomial.lean) |
+| Polynomial weights at the reduced half-integral cutoff, large degrees | All degrees `n ≥ 2^80` under the reduced appendix hypotheses, with no prime-factor support condition | [HalfPolynomialAnalytic](../TaylorGalois/HalfPolynomialAnalytic.lean) |
+| `prop:factorial-powers` | Complete, with the stronger signed irreducibility range `n>k≥1`, the exact `max(50,2k,B_F)` alternating threshold and other frequency zero | [FACTORIAL_FAMILIES](FACTORIAL_FAMILIES.md) |
+| First Mittag–Leffler family with unit multipliers | Complete for every positive step, with irreducibility in every positive degree, explicit alternating threshold and other frequency zero | [FactorialMittagUnit](../TaylorGalois/FactorialMittagUnit.lean) |
+| `thm:automatic` | Complete with exactly `lcm(1,...,s)`, a constructed rational limit, recurrent-state graph endpoint tests, and identification of the executable certificate matrix with that canonical limit | [AUTOMATIC](AUTOMATIC.md) |
+| `thm:undecidable` | Convergence and nonconvergence are nonsemidecidable for actual `Nat.Partrec.Code` coefficient programs. Under a full-triple convergence promise, so are membership and nonmembership of the other-frequency limit in `{0,1}`. The positive, entire, order-zero promises are retained | [PROGRAMS](PROGRAMS.md) |
+| `thm:attainable` | Complete over the rational base field used in the manuscript: attainable symmetric frequencies are exactly the limit-computable values in `[0,1]`, with positive entire order-zero realizations | [EffectiveProgramConverse](../TaylorGalois/EffectiveProgramConverse.lean) |
+| Effective arbitrary positive coefficient bounds | One actual coefficient program realizes each limit-computable value in `[0,1]` simultaneously over every fixed number field, below any positive computable real bound stream for degrees at least two | [EffectiveProgramBounds](../TaylorGalois/EffectiveProgramBounds.lean) |
+| Attainable cluster sets and lower/upper pairs | Exact equality for scalar symmetric frequencies over the rationals with the corresponding classes for computable Boolean sets, including nonconvergent cases | [EffectiveProgramSpectrum](../TaylorGalois/EffectiveProgramSpectrum.lean) |
+| Schur's unshifted exponential sections | Exact rational root-action groups and both discriminant formulas, in all stated degrees | [ExponentialRational](../TaylorGalois/ExponentialRational.lean), [ExponentialDiscriminant](../TaylorGalois/ExponentialDiscriminant.lean) |
+| `eq:exponential-base` | Complete over every number field: `(1/2,1/2,0)` if minus one is a square and `(3/4,1/4,0)` otherwise | [EXPONENTIAL_FIELD](EXPONENTIAL_FIELD.md) |
+| Periodic rational functions | The period-two family is other from degree three; complete-block factorization and `liminf o_f(N) ≥ 1/d` for `P/(1-X^d)`, `d≥3`, `deg P=d-1` | [FrequencyPeriodic](../TaylorGalois/FrequencyPeriodic.lean) |
 
-## Further manuscript statements and remaining work
+The certified random-polynomial laws also have **unconditional rational
+irreducibility estimates**: an eventual bound `A*n^(-1/1000000)` for the
+uniform law with at least 35 letters and a constructed positive law with
+at least 26 letters, including the actual iid statements. Finite-field
+discrepancy, the full finite common-degree sieve and repeated-factor
+Frobenius merging are proved. These are substantial inputs to the remaining
+Galois probability theorem, whose full conclusion is not inferred from
+irreducibility alone. See [RANDOM_CONTINUATION](RANDOM_CONTINUATION.md).
 
-| Manuscript statement | Checked scope and remaining work |
+## Remaining assertions
+
+| Manuscript statement | Exact remaining work |
 | --- | --- |
-| Full bounded-alphabet measure/category and effective oscillation results | Their deductions retain `FourPrimeEstimate`. Small integer factors and the full finite common-degree sieve now give unconditional rational irreducibility. The alternating/symmetric-group failure estimate still needs the additive-statistic, partition-anatomy and quantitative primitive-group arguments. |
-| Reduced half-integral cutoff | Irreducibility is complete in every degree, and the full symmetric group is proved in every prime degree. The group classification for composite degrees beyond 1,036,784 remains unfinished. |
-| Numerical prime-loss corollary | `Slice.numerical_loss` in `SliceMain.lean` proves the eventual conclusions with the stated loss allowance; the manuscript's explicit starting degree remains unfinished. |
-| `prop:mittag` / `cor:bounded` | The first family is complete for `B=1` and every positive step. General Newton-edge and Galois-order ingredients, the exact logarithmic exceptional count and the even-step unit exceptional cutoff are proved. The general Allen–Filaseta irreducibility inputs and remaining shifted-family narrow-prime thresholds are not yet assembled into the full propositions. |
-| `prop:factorial-powers` | Complete. The closed Sylvester–Schur argument proves signed irreducibility for every `n>k≥1`, covering all stated numerical alternatives. Alternating containment has the exact `max(50,2k,B_F)` cutoff without an irreducibility hypothesis; other frequency zero is unconditional. |
-| `thm:automatic` | Existence and rationality of a limiting power subsequence, rationality of every existing frequency, and total exact convergence and endpoint decisions are proved. The paper's particular period `lcm(1,...,s)` and the identification of the endpoint test with its recurrent-state graph formulation remain separate identifications. |
-| `thm:undecidable`, at the level of numbered coefficient programs | Complete for the stated convergence and endpoint nonsemidecidability claims, using actual `Nat.Partrec.Code` coefficient programs. The stronger promise of positive coefficients and an entire function of order zero is explicit. Endpoint tests retain the convergence promise. |
-| `thm:attainable` | The limit-computable Boolean-density equivalence is complete, as are positive, entire, order-zero coefficient-program realizations for every limit-computable value and interval. The converse for arbitrary total coefficient programs still requires a verified general algorithm recognizing the relevant Galois labels; see [PROGRAMS.md](PROGRAMS.md). |
-
-The classical exponential assertions—Schur's exact rational groups and
-discriminant formulas, the displayed number-field frequency formula
-`eq:exponential-base`, and Weinbaum's shifted exponential frequencies—are
-background results and applications discussed in the manuscript. No
-corresponding complete project endpoint was identified in this audit;
-they should not be counted as formalized merely because they are cited.
-
-The reciprocal polynomial-weight results do not automatically cover the
-pure factorial families. Their coefficient form contains the factor
-`a/b+j` in the denominator and requires the numerator polynomial to be
-nonzero at `−a/b`. Cancelling that denominator factor to obtain a pure
-factorial power violates this condition. Likewise, the completed
-polylogarithm results concern `1/j^k`, not `1/(j!)^k`.
-
-## Exact boundaries of the existing interfaces
-
-The older interface `Frequency.DigitSystem.matrix_limit_criterion` in
-[FrequencyTransfer](../TaylorGalois/FrequencyTransfer.lean) still accepts a
-limiting matrix. It is now applied to the constructed rational limit in
-[AutomaticUniversal](../TaylorGalois/AutomaticUniversal.lean).
-[AutomaticUniversalDecision](../TaylorGalois/AutomaticUniversalDecision.lean)
-searches finite exact projection certificates and proves that the search
-terminates. This closes the former limit-existence and rationality gaps,
-with the differences in period and graph formulation recorded above.
-
-In [EffectiveFrequency](../TaylorGalois/EffectiveFrequency.lean),
-`convergence_switch` and `other_switch` take arbitrary Boolean tests and
-prove the required semantic equivalences. The new
-[numbered coefficient-program layer](../TaylorGalois/EffectiveProgramCoefficients.lean)
-proves primitive-recursive arithmetic, partial-recursive certificate
-search, termination and a computable compiler to the rational coefficients.
-Its nonsemidecidability endpoints no longer assume such a compiler.
-The indexed construction uses constant-one upper bounds. It is not
-identified with the older `coefficientsQ` procedure for arbitrary
-effectively supplied positive real bound streams; that more general
-indexed interface is outside the new theorem's scope.
-[AlphabetPromise](../TaylorGalois/AlphabetPromise.lean)
-contains genuine `Partrec` non-RE statements for a different explicit
-bounded-alphabet template family; its full applications retain their
-probability input.
-
-Generic base change is already covered: `alternating_base_change_iff` in
-[CentralTransfer](../TaylorGalois/CentralTransfer.lean) and
-`Prescription.GaloisRealization.base_change` in
-[PrescribeBaseChange](../TaylorGalois/PrescribeBaseChange.lean) have their
-stated hypotheses and actual action conclusions. Their existence does
-not by itself supply the missing exponential specialization.
+| Full bounded-alphabet measure/category and effective oscillation conclusions | Their deductions still retain `FourPrimeEstimate`. The alternating/symmetric-group failure estimate requires the remaining additive-statistic, partition-anatomy and quantitative primitive-group arguments. |
+| Uniform exact `2C` cutoff for arbitrary positive-margin half-integral rows | The remaining region has `n ≥ 2^80` and `n < 100*ceil(C)`, together with the original cutoff assumptions. Prime degrees and the supported composite class are already covered. The unrestricted short-cycle test is proved; the required quantitative small-block residue estimate remains. |
+| Uniform reduced half-integral group cutoff for polynomial weights | The remaining degree window is `1,036,785 ≤ n < 2^80`, outside the already covered prime degrees and supported composite class. The earlier finite theorem covers smaller degrees, and the elementary tail theorem covers every `n ≥ 2^80`. Irreducibility is complete in every degree. |
+| Numerical prime-loss corollary | `Slice.numerical_loss` proves the eventual conclusions with the specified allowance. The manuscript's explicit starting degree remains unfinished. |
+| General `prop:mittag` / `cor:bounded` | The unit first family is complete. General Newton-edge and Galois-order ingredients, the shifted family's exact logarithmic exceptional count and the even-step unit exceptional cutoff are proved; the general Allen–Filaseta irreducibility inputs and remaining narrow-prime thresholds are not fully assembled. |
+| Weinbaum's fixed positive factorial shifts of the exponential family | The sections `sum_{j=0}^n X^j/(r+j)!`, with fixed integer `r>0`, require separate irreducibility and density arguments. The completed unshifted Schur theorem and number-field frequency formula do not establish them. |
 
 The unrestricted positive-multiplier Galois-frequency assertion in
-`rem:katz-multipliers` is a question in the manuscript. It is distinct
-from the now-complete six-multiplier theorem and should not be listed as
-an established theorem whose proof merely awaits transcription.
+`rem:katz-multipliers` is a **question** in the manuscript. It is distinct
+from the complete six-multiplier theorem and is not an established theorem
+whose proof merely awaits formalization.
 
-The repository's [statement audit](Statements.lean) exposes actual theorem
-types, and the [validation record](VALIDATION.md) reports the checks on the
-code. This scope note records which manuscript assertions those checks
-do and do not cover.
+## Precise interfaces and interpretation
+
+The attainable converse uses a total computable full-symmetry test for
+arbitrary rational polynomials, with sound and complete algebraic
+certificates. An auxiliary field containing all roots supplies only an
+upper bound on the splitting-field degree. Equality is used in the
+completeness proof with the actual splitting field. The resulting converse
+is over the rational base field, as in `thm:attainable`; the forward
+prescription works over every fixed number field. No generic decision of
+relative Galois groups over an arbitrarily encoded number field is claimed.
+
+The automatic interface retains the manuscript's reachable finite digit
+system, initial zero-loop and bounded rational output assumptions. Its
+canonical-period theorem and graph tests apply under those exact
+hypotheses. Neither irreducibility of the transition matrix nor a single
+recurrent class is assumed.
+
+The new half-integral certificate covers exactly the degrees from
+1,036,785 through `2^80−1`. It meets the earlier finite range and the
+existing analytic range without a gap. It uses finitely many certified
+twin primes and assumes no theorem about infinitude of twin primes.
+The positive-margin finite theorem uses the manuscript's exact `2C`
+cutoff, while the all-degree positive-margin theorem additionally requires
+`100*ceil(C) ≤ n`. The polynomial-weight group gap is instead confined
+to the finite intermediate window: the existing elementary tail threshold
+already supplies every degree at least `2^80`. See
+[HALF_COMPOSITE](HALF_COMPOSITE.md) for their explicit supported class.
+The unrestricted high-window short-cycle test is proved at the exact
+`2C` margin in [HalfHighShort](../TaylorGalois/HalfHighShort.lean). The
+remaining analytic input for the full group conclusion is the quantitative
+avoidance of small block-divisor residue classes in that high window;
+[HALF_REMAINING](HALF_REMAINING.md) states the precise missing estimate.
+
+Pure factorial families are not obtained by cancelling the denominator
+in the reciprocal polynomial-weight theorem: that cancellation violates
+its nonvanishing condition at `−a/b`. They have their own proofs.
+The Schur exponential source has its original attribution, license,
+pinned revision and exact adaptation record in
+[schur_exponential/SOURCE.md](schur_exponential/SOURCE.md).
+
+[Statements.lean](Statements.lean) exposes actual theorem types and
+[VALIDATION](VALIDATION.md) records the compiler, provenance and transitive
+axiom checks. Declaration counts include finite certificates and generated
+infrastructure; they are not counts of distinct mathematical results.

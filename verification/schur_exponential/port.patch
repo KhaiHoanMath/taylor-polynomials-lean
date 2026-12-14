@@ -1,0 +1,465 @@
+--- a/Schur.lean
++++ b/Schur.lean
+@@ -1,3 +1,4 @@
++/- BEGIN TaylorGalois/SchurExponential/Discriminant.lean -/
+ /-
+ Copyright 2025 The Formal Conjectures Authors.
+ 
+@@ -13,28 +14,24 @@
+ See the License for the specific language governing permissions and
+ limitations under the License.
+ -/
+-module
+-
+-public import FormalConjecturesUtil
+-
+-/-!
+-# Schur's theorem on Galois groups of truncated exponential polynomials
+-
+-*Reference:* (https://math.stackexchange.com/questions/2814220)
+-
+-*Reference* (https://mathoverflow.net/questions/477077)
++
++/-
++Adapted from the Formal Conjectures proof in anatoliiohorodnyk/lean-fc-proofs,
++commit 83f95df1123bfdc7937bb7358bb65f658c30d554.
++Changed for this project: split into dependency modules; replace the
++FormalConjecturesUtil import and remove catalogue-only attributes.
++See verification/schur_exponential/SOURCE.md for the exact adaptation.
+ -/
+-
+-@[expose] public section
+-
+-/-
+-Note: This was asked by Nick Katz. Quasi-autoformalized using Claude 4.0 Sonnet.
+--/
+-
++import Mathlib.NumberTheory.Bertrand
++import Mathlib.NumberTheory.Padics.PadicVal.Basic
++import Mathlib.LinearAlgebra.Vandermonde
++import Mathlib.FieldTheory.PolynomialGaloisGroup
++import Mathlib.GroupTheory.Perm.Sign
++import Mathlib.Tactic
++
++noncomputable section
+ namespace SchurTruncatedExponential
+-
+ open Polynomial
+-
+ open scoped Nat
+ 
+ /--
+@@ -246,6 +243,41 @@
+   rw [h1, ← Matrix.det_permute]
+   congr 1
+ 
++
++
++end SchurTruncatedExponential
++/- END TaylorGalois/SchurExponential/Discriminant.lean -/
++/- BEGIN TaylorGalois/SchurExponential/NewtonDigits.lean -/
++/-
++Copyright 2025 The Formal Conjectures Authors.
++
++Licensed under the Apache License, Version 2.0 (the "License");
++you may not use this file except in compliance with the License.
++You may obtain a copy of the License at
++
++    https://www.apache.org/licenses/LICENSE-2.0
++
++Unless required by applicable law or agreed to in writing, software
++distributed under the License is distributed on an "AS IS" BASIS,
++WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++See the License for the specific language governing permissions and
++limitations under the License.
++-/
++
++/-
++Adapted from the Formal Conjectures proof in anatoliiohorodnyk/lean-fc-proofs,
++commit 83f95df1123bfdc7937bb7358bb65f658c30d554.
++Changed for this project: split into dependency modules; replace the
++FormalConjecturesUtil import and remove catalogue-only attributes.
++See verification/schur_exponential/SOURCE.md for the exact adaptation.
++-/
++import TaylorGalois.SchurExponential.Discriminant
++import Mathlib.Analysis.Normed.Group.Ultra
++
++noncomputable section
++namespace SchurTruncatedExponential
++open Polynomial
++open scoped Nat
+ 
+ open Polynomial Finset in
+ /-- M1a: in an ultrametric normed field, if a finite sum vanishes and some term is nonzero, the
+@@ -565,6 +597,42 @@
+     · exact h
+   · omega
+ 
++
++end SchurTruncatedExponential
++/- END TaylorGalois/SchurExponential/NewtonDigits.lean -/
++/- BEGIN TaylorGalois/SchurExponential/Padic.lean -/
++/-
++Copyright 2025 The Formal Conjectures Authors.
++
++Licensed under the Apache License, Version 2.0 (the "License");
++you may not use this file except in compliance with the License.
++You may obtain a copy of the License at
++
++    https://www.apache.org/licenses/LICENSE-2.0
++
++Unless required by applicable law or agreed to in writing, software
++distributed under the License is distributed on an "AS IS" BASIS,
++WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++See the License for the specific language governing permissions and
++limitations under the License.
++-/
++
++/-
++Adapted from the Formal Conjectures proof in anatoliiohorodnyk/lean-fc-proofs,
++commit 83f95df1123bfdc7937bb7358bb65f658c30d554.
++Changed for this project: split into dependency modules; replace the
++FormalConjecturesUtil import and remove catalogue-only attributes.
++See verification/schur_exponential/SOURCE.md for the exact adaptation.
++-/
++import TaylorGalois.SchurExponential.NewtonDigits
++import Mathlib.NumberTheory.Padics.Complex
++import Mathlib.Analysis.SpecialFunctions.Log.Base
++
++noncomputable section
++namespace SchurTruncatedExponential
++open Polynomial
++open scoped Nat
++
+ open Polynomial Finset in
+ lemma sch_norm_natCast (p : ℕ) [hp : Fact p.Prime] (c : ℕ) (hc : c ≠ 0) :
+     ‖(c : PadicAlgCl p)‖ = (p : ℝ) ^ (-(padicValNat p c : ℝ)) := by
+@@ -763,6 +831,40 @@
+       rw [hh', map_mul, hγ, mul_zero]))
+     rw [hdeg]; exact dvd_add hq1 hq2
+ 
++
++end SchurTruncatedExponential
++/- END TaylorGalois/SchurExponential/Padic.lean -/
++/- BEGIN TaylorGalois/SchurExponential/Irreducible.lean -/
++/-
++Copyright 2025 The Formal Conjectures Authors.
++
++Licensed under the Apache License, Version 2.0 (the "License");
++you may not use this file except in compliance with the License.
++You may obtain a copy of the License at
++
++    https://www.apache.org/licenses/LICENSE-2.0
++
++Unless required by applicable law or agreed to in writing, software
++distributed under the License is distributed on an "AS IS" BASIS,
++WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++See the License for the specific language governing permissions and
++limitations under the License.
++-/
++
++/-
++Adapted from the Formal Conjectures proof in anatoliiohorodnyk/lean-fc-proofs,
++commit 83f95df1123bfdc7937bb7358bb65f658c30d554.
++Changed for this project: split into dependency modules; replace the
++FormalConjecturesUtil import and remove catalogue-only attributes.
++See verification/schur_exponential/SOURCE.md for the exact adaptation.
++-/
++import TaylorGalois.SchurExponential.Padic
++
++noncomputable section
++namespace SchurTruncatedExponential
++open Polynomial
++open scoped Nat
++
+ open Polynomial Finset in
+ open Polynomial in
+ lemma sch_G_eq (n : ℕ) : schG ℚ n = X ^ n + ∑ j ∈ Finset.range n,
+@@ -838,6 +940,40 @@
+   have hdn : d = n := le_antisymm hdle (Nat.le_of_dvd (Nat.pos_of_ne_zero hd0) hnd)
+   have hgh : schG ℚ n = h₁ := eq_of_monic_of_dvd_of_natDegree_le h₁mon hmon h₁dvd (by omega)
+   rw [hgh]; exact h₁irr
++
++
++end SchurTruncatedExponential
++/- END TaylorGalois/SchurExponential/Irreducible.lean -/
++/- BEGIN TaylorGalois/SchurExponential/PrimeOrder.lean -/
++/-
++Copyright 2025 The Formal Conjectures Authors.
++
++Licensed under the Apache License, Version 2.0 (the "License");
++you may not use this file except in compliance with the License.
++You may obtain a copy of the License at
++
++    https://www.apache.org/licenses/LICENSE-2.0
++
++Unless required by applicable law or agreed to in writing, software
++distributed under the License is distributed on an "AS IS" BASIS,
++WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++See the License for the specific language governing permissions and
++limitations under the License.
++-/
++
++/-
++Adapted from the Formal Conjectures proof in anatoliiohorodnyk/lean-fc-proofs,
++commit 83f95df1123bfdc7937bb7358bb65f658c30d554.
++Changed for this project: split into dependency modules; replace the
++FormalConjecturesUtil import and remove catalogue-only attributes.
++See verification/schur_exponential/SOURCE.md for the exact adaptation.
++-/
++import TaylorGalois.SchurExponential.Irreducible
++
++noncomputable section
++namespace SchurTruncatedExponential
++open Polynomial
++open scoped Nat
+ 
+ open Polynomial Finset in
+ open Polynomial in
+@@ -963,6 +1099,44 @@
+     exact Subgroup.card_subgroup_dvd_card _
+   exact hdvd1.trans hcard
+ 
++
++
++end SchurTruncatedExponential
++/- END TaylorGalois/SchurExponential/PrimeOrder.lean -/
++/- BEGIN TaylorGalois/SchurExponential/Jordan.lean -/
++/-
++Copyright 2025 The Formal Conjectures Authors.
++
++Licensed under the Apache License, Version 2.0 (the "License");
++you may not use this file except in compliance with the License.
++You may obtain a copy of the License at
++
++    https://www.apache.org/licenses/LICENSE-2.0
++
++Unless required by applicable law or agreed to in writing, software
++distributed under the License is distributed on an "AS IS" BASIS,
++WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++See the License for the specific language governing permissions and
++limitations under the License.
++-/
++
++/-
++Adapted from the Formal Conjectures proof in anatoliiohorodnyk/lean-fc-proofs,
++commit 83f95df1123bfdc7937bb7358bb65f658c30d554.
++Changed for this project: split into dependency modules; replace the
++FormalConjecturesUtil import and remove catalogue-only attributes.
++See verification/schur_exponential/SOURCE.md for the exact adaptation.
++-/
++import TaylorGalois.SchurExponential.PrimeOrder
++import Mathlib.GroupTheory.GroupAction.Jordan
++import Mathlib.GroupTheory.GroupAction.MultiplePrimitivity
++import Mathlib.GroupTheory.Perm.Cycle.Type
++import Mathlib.GroupTheory.Sylow
++
++noncomputable section
++namespace SchurTruncatedExponential
++open Polynomial
++open scoped Nat
+ 
+ open Polynomial Finset in
+ open MulAction Equiv Pointwise in
+@@ -1315,6 +1489,40 @@
+   small cases use a chain of primes in the style of `Nat.exists_prime_lt_and_le_two_mul`.
+ -/
+ 
++
++end SchurTruncatedExponential
++/- END TaylorGalois/SchurExponential/Jordan.lean -/
++/- BEGIN TaylorGalois/SchurExponential/PrimeWindow.lean -/
++/-
++Copyright 2025 The Formal Conjectures Authors.
++
++Licensed under the Apache License, Version 2.0 (the "License");
++you may not use this file except in compliance with the License.
++You may obtain a copy of the License at
++
++    https://www.apache.org/licenses/LICENSE-2.0
++
++Unless required by applicable law or agreed to in writing, software
++distributed under the License is distributed on an "AS IS" BASIS,
++WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++See the License for the specific language governing permissions and
++limitations under the License.
++-/
++
++/-
++Adapted from the Formal Conjectures proof in anatoliiohorodnyk/lean-fc-proofs,
++commit 83f95df1123bfdc7937bb7358bb65f658c30d554.
++Changed for this project: split into dependency modules; replace the
++FormalConjecturesUtil import and remove catalogue-only attributes.
++See verification/schur_exponential/SOURCE.md for the exact adaptation.
++-/
++import TaylorGalois.SchurExponential.Jordan
++
++noncomputable section
++namespace SchurTruncatedExponential
++open Polynomial
++open scoped Nat
++
+ open Polynomial Finset in
+ open MulAction Equiv Pointwise in
+ open Real in
+@@ -1536,6 +1744,40 @@
+     by_cases h11 : n ≤ 3517
+     · exact ⟨1759, by norm_num, by omega, by omega⟩
+     · exact ⟨3511, by norm_num, by omega, by omega⟩
++
++
++end SchurTruncatedExponential
++/- END TaylorGalois/SchurExponential/PrimeWindow.lean -/
++/- BEGIN TaylorGalois/SchurExponential/Galois.lean -/
++/-
++Copyright 2025 The Formal Conjectures Authors.
++
++Licensed under the Apache License, Version 2.0 (the "License");
++you may not use this file except in compliance with the License.
++You may obtain a copy of the License at
++
++    https://www.apache.org/licenses/LICENSE-2.0
++
++Unless required by applicable law or agreed to in writing, software
++distributed under the License is distributed on an "AS IS" BASIS,
++WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++See the License for the specific language governing permissions and
++limitations under the License.
++-/
++
++/-
++Adapted from the Formal Conjectures proof in anatoliiohorodnyk/lean-fc-proofs,
++commit 83f95df1123bfdc7937bb7358bb65f658c30d554.
++Changed for this project: split into dependency modules; replace the
++FormalConjecturesUtil import and remove catalogue-only attributes.
++See verification/schur_exponential/SOURCE.md for the exact adaptation.
++-/
++import TaylorGalois.SchurExponential.PrimeWindow
++
++noncomputable section
++namespace SchurTruncatedExponential
++open Polynomial
++open scoped Nat
+ 
+ open Polynomial Finset in
+ open MulAction Equiv Pointwise in
+@@ -1804,6 +2046,46 @@
+     exact (card_rootSet_eq_natDegree hsep (SplittingField.splits f)).trans hdeg
+   let e : Fin n ≃ f.rootSet f.SplittingField := (Fintype.equivFinOfCardEq hcard).symm
+   exact sch_galois_iso n (by omega) f hf hsep e (sch_alt_le_large n hn f hf e)
++
++
++end SchurTruncatedExponential
++/- END TaylorGalois/SchurExponential/Galois.lean -/
++/- BEGIN TaylorGalois/SchurExponential/Frobenius.lean -/
++/-
++Copyright 2025 The Formal Conjectures Authors.
++
++Licensed under the Apache License, Version 2.0 (the "License");
++you may not use this file except in compliance with the License.
++You may obtain a copy of the License at
++
++    https://www.apache.org/licenses/LICENSE-2.0
++
++Unless required by applicable law or agreed to in writing, software
++distributed under the License is distributed on an "AS IS" BASIS,
++WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++See the License for the specific language governing permissions and
++limitations under the License.
++-/
++
++/-
++Adapted from the Formal Conjectures proof in anatoliiohorodnyk/lean-fc-proofs,
++commit 83f95df1123bfdc7937bb7358bb65f658c30d554.
++Changed for this project: split into dependency modules; replace the
++FormalConjecturesUtil import and remove catalogue-only attributes.
++See verification/schur_exponential/SOURCE.md for the exact adaptation.
++-/
++import TaylorGalois.SchurExponential.Galois
++import Mathlib.RingTheory.Frobenius
++import Mathlib.RingTheory.Invariant.Galois
++import Mathlib.FieldTheory.Galois.IsGaloisGroup
++import Mathlib.RingTheory.Ideal.Int
++import Mathlib.NumberTheory.NumberField.Basic
++import Mathlib.NumberTheory.NumberField.Ideal.Basic
++
++noncomputable section
++namespace SchurTruncatedExponential
++open Polynomial
++open scoped Nat
+ 
+ open Polynomial Finset in
+ open MulAction Equiv Pointwise in
+@@ -2018,6 +2300,8 @@
+   haveI := hQ.2
+   haveI hQmax : Q.IsMaximal := Ideal.IsMaximal.of_liesOver_isMaximal Q P
+   letI : Field (𝓞 L ⧸ Q) := Ideal.Quotient.field Q
++  have : IsGaloisGroup Gal(L/ℚ) ℤ (𝓞 L) :=
++    IsGaloisGroup.of_isFractionRing _ _ _ ℚ L
+   obtain ⟨σ, hσ⟩ := IsArithFrobAt.exists_of_isInvariant ℤ Gal(L/ℚ) Q
+   have hN : Nat.card (ℤ ⧸ Ideal.under ℤ Q) = p := by
+     rw [← Ideal.over_def Q P, Nat.card_congr (Int.quotientSpanNatEquivZMod p).toEquiv,
+@@ -2092,6 +2376,40 @@
+   haveI := sch_rho_pretransitive n f hirr e
+   exact ⟨⟨σ, hσH, hcyc, hsupp⟩, sch_isPreprimitive_of_long_cycle (schRho f n e).range hcyc hσH
+     (hsupp ▸ hp.out) (by rw [Fintype.card_fin, hsupp]; exact hnp)⟩
++
++
++end SchurTruncatedExponential
++/- END TaylorGalois/SchurExponential/Frobenius.lean -/
++/- BEGIN TaylorGalois/SchurExponential/Main.lean -/
++/-
++Copyright 2025 The Formal Conjectures Authors.
++
++Licensed under the Apache License, Version 2.0 (the "License");
++you may not use this file except in compliance with the License.
++You may obtain a copy of the License at
++
++    https://www.apache.org/licenses/LICENSE-2.0
++
++Unless required by applicable law or agreed to in writing, software
++distributed under the License is distributed on an "AS IS" BASIS,
++WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++See the License for the specific language governing permissions and
++limitations under the License.
++-/
++
++/-
++Adapted from the Formal Conjectures proof in anatoliiohorodnyk/lean-fc-proofs,
++commit 83f95df1123bfdc7937bb7358bb65f658c30d554.
++Changed for this project: split into dependency modules; replace the
++FormalConjecturesUtil import and remove catalogue-only attributes.
++See verification/schur_exponential/SOURCE.md for the exact adaptation.
++-/
++import TaylorGalois.SchurExponential.Frobenius
++
++noncomputable section
++namespace SchurTruncatedExponential
++open Polynomial
++open scoped Nat
+ 
+ open Polynomial Finset in
+ open MulAction Equiv Pointwise in
+@@ -2193,14 +2511,13 @@
+   exact sch_galois_iso n hn f hf hsep e (sch_alt_le_small n hn (by omega) f hf e)
+ 
+ /--
+-**Schur's Theorem (1924):**
++**Schur's theorem:**
+ Let `f_n(x) = ∑_{j=0}^n x^j/j!` be the `n`-th truncated
+ exponential polynomial over `ℚ`. Then for `n ≥ 2`:
+ 
+ - If `n ≡ 0 (mod 4)`, the Galois group of `f_n` is isomorphic to the alternating group `A_n`
+ - If `n ≢ 0 (mod 4)`, the Galois group of `f_n` is isomorphic to the symmetric group `S_n`
+ -/
+-@[category research solved, AMS 12]
+ theorem schur_truncatedExp_galoisGroup_equiv (n : ℕ) (hn : n ≥ 2) :
+   letI f := truncatedExp n
+   if n % 4 = 0 then
+@@ -2211,4 +2528,6 @@
+     Nonempty (f.Gal ≃* Equiv.Perm (Fin n)) := by
+   exact sch_schur n hn
+ 
++
+ end SchurTruncatedExponential
++/- END TaylorGalois/SchurExponential/Main.lean -/

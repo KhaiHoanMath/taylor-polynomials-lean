@@ -8,3 +8,4 @@ verification/local_different/*.patch -whitespace
 verification/odlyzko/*.patch -whitespace
 verification/odlyzko_poonen/*.patch -whitespace
 verification/sylvester_schur/*.patch -whitespace
+verification/schur_exponential/*.patch -whitespace

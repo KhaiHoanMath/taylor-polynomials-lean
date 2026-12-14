@@ -3,7 +3,7 @@ The order criterion is adapted from Mathlib.NumberTheory.LucasPrimality.
 Copyright (c) 2020 Bolton Bailey. All rights reserved.
 Released under the Apache 2.0 license.
 -/
-import TaylorGalois.SekiBounds
+import Mathlib.Tactic.NormNum.Prime
 import Mathlib.Algebra.Field.ZMod
 import Mathlib.RingTheory.IntegralDomain
 import Mathlib.Data.Nat.Totient

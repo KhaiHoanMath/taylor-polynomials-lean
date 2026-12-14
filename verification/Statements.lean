@@ -4,6 +4,104 @@ import TaylorGalois
 
 open TaylorGalois
 
+-- Canonical automatic frequencies: the exact lcm period and digit-graph endpoints.
+#check Automatic.canonicalPeriod
+#check Automatic.canonicalPeriod_pos
+#check Automatic.exists_canonical_power_limit
+#check Automatic.exists_rational_canonical_power_limit
+#check Automatic.PowerLimit.period_unique
+#check Automatic.ProjectionCertificate.canonical
+#check Automatic.ProjectionCertificate.matrix_unique
+#check Frequency.DigitSystem.reaches_iff_digit_path
+#check Frequency.DigitSystem.recurrent_iff_graphRecurrent
+#check Frequency.DigitSystem.mean_zero_iff_graph_recurrent
+#check Frequency.DigitSystem.mean_one_iff_graph_recurrent
+#check Frequency.DigitSystem.exists_canonical_rational_limit
+#check Frequency.DigitSystem.automatic_frequency_criterion_canonical
+#check Frequency.DigitSystem.manuscript_automatic
+#print axioms Automatic.exists_canonical_power_limit
+#print axioms Automatic.ProjectionCertificate.canonical
+#print axioms Frequency.DigitSystem.manuscript_automatic
+
+-- Exponential sections: rational Schur classification and exact discriminants.
+#check Exponential.sectionQ_eq_factorial
+#check Exponential.sectionQ_irreducible
+#check Exponential.sectionQ_separable
+#check Exponential.sectionQ_discr
+#check Exponential.sectionPoly_discr
+#check Exponential.sectionQ_discr_div
+#check Exponential.monic_section_discr
+#check Exponential.rational_group
+#check Exponential.manuscript_schur
+#print axioms Exponential.sectionQ_discr
+#print axioms Exponential.manuscript_schur
+
+-- Exponential sections over each number field: all hypotheses discharged at N_F.
+#check Exponential.squareClass_isSquare_iff
+#check Exponential.fieldBound
+#check Exponential.alternating_containment
+#check Exponential.discriminant_square_iff
+#check Exponential.labels_iff
+#check Exponential.manuscript_exponential_field
+#check Exponential.alternatingDegrees_density
+#check Exponential.frequencies
+#check Exponential.frequencies_of_square_neg_one
+#check Exponential.frequencies_of_nonsquare_neg_one
+#check Exponential.other_frequency_zero
+#check Exponential.frequencies_rational
+#check Exponential.manuscript_exponential
+#print axioms Exponential.squareClass_isSquare_iff
+#print axioms Exponential.manuscript_exponential_field
+#print axioms Exponential.manuscript_exponential
+#print axioms Exponential.frequencies_rational
+
+-- Actual coefficient programs: exact rational decisions, bounds and attainable spectra.
+#check Frequency.Programs.GaloisModel.model_degree_bound
+#check Frequency.Programs.GaloisModel.distinctActions_card
+#check Frequency.Programs.GaloisCode.symmetricTest_computable
+#check Frequency.Programs.GaloisCode.symmetricTest_iff
+#check Frequency.Programs.GaloisOrderCode.summary_computable
+#check Frequency.Programs.GaloisOrderCode.summary_separable
+#check Frequency.Programs.GaloisOrderCode.summary_order
+#check Frequency.Programs.GaloisOrderCode.labels_computable
+#check Frequency.Programs.GaloisOrderCode.alternatingTest_iff
+#check Frequency.Programs.GaloisOrderCode.otherTest_iff
+#check Frequency.Programs.RationalGalois.exists_galois_label_compiler
+#check Frequency.Programs.RationalGalois.coefficient_program_all_labels
+#check Frequency.Programs.RationalGalois.coefficient_program_frequency_limits_computable
+#check Frequency.Programs.RationalGalois.limitComputable_iff_entire_attainable
+#check Frequency.Programs.RationalGalois.computable_cluster_iff_entire_symmetric_cluster
+#check Frequency.Programs.RationalGalois.computable_density_extrema_iff_entire_symmetric_extrema
+#check Frequency.Programs.EffectiveBounds.coefficientCode_computable
+#check Frequency.Programs.EffectiveBounds.exists_coefficient_program
+#check Frequency.Programs.EffectiveBounds.exists_uniform_compiler
+#check Frequency.Programs.EffectiveBounds.limitComputable_entire_interval_with_bounds
+#check Frequency.Programs.EffectiveBounds.limitComputable_iff_entire_attainable_with_bounds
+#print axioms Frequency.Programs.GaloisOrderCode.summary_order
+#print axioms Frequency.Programs.RationalGalois.exists_galois_label_compiler
+#print axioms Frequency.Programs.RationalGalois.limitComputable_iff_entire_attainable
+#print axioms Frequency.Programs.RationalGalois.computable_density_extrema_iff_entire_symmetric_extrema
+#print axioms Frequency.Programs.EffectiveBounds.limitComputable_iff_entire_attainable_with_bounds
+
+-- Reduced half-integral cutoffs: full zero margin and precise positive margins.
+#check Reciprocal.half_group_of_reduced_threshold_below_two_pow_eighty
+#check Reciprocal.half_group_at_linear_margin
+#check Reciprocal.half_group_of_reduced_threshold_zero_margin
+#check Reciprocal.half_dichotomy_of_reduced_threshold_zero_margin
+#check Binomial.half_group_of_reduced_threshold
+#check Binomial.half_classification_of_reduced_threshold
+#check Binomial.half_rational_classification
+#check Binomial.half_one_triangular_alternating
+#check Primes.HalfHighShort.short_witness
+#check Primes.HalfHighShort.short_witness_at_margin
+#check Reciprocal.PolynomialWeights.group_at_half_appendix_bound_large
+#print axioms Reciprocal.half_group_of_reduced_threshold_below_two_pow_eighty
+#print axioms Reciprocal.half_group_at_linear_margin
+#print axioms Reciprocal.half_dichotomy_of_reduced_threshold_zero_margin
+#print axioms Binomial.half_classification_of_reduced_threshold
+#print axioms Primes.HalfHighShort.short_witness_at_margin
+#print axioms Reciprocal.PolynomialWeights.group_at_half_appendix_bound_large
+
 -- 14 December continuation: closed endpoints and their remaining hypotheses.
 #check RandomPolynomial.uniform_law_irreducibility_eventually
 #check RandomPolynomial.exists_positive_law_irreducibility
@@ -469,7 +567,7 @@ open TaylorGalois
 #print axioms RandomPolynomial.jointRemainderProbability_intervalFourier
 #print axioms RandomPolynomial.jointRemainderProbability_interval_discrepancy
 
--- The reduced half-integral appendix cutoff through degree 1,036,784
+-- The earlier finite-range reduced half-integral cutoff through degree 1,036,784
 #check Reciprocal.half_group_of_reduced_threshold_checked
 #check Reciprocal.PolynomialWeights.group_at_half_appendix_bound_checked
 #check Binomial.half_classification_of_reduced_threshold_checked

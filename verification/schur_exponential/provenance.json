@@ -1,0 +1,37 @@
+{
+  "repository": "https://github.com/anatoliiohorodnyk/lean-fc-proofs",
+  "revision": "83f95df1123bfdc7937bb7358bb65f658c30d554",
+  "upstream_source": "Proofs/T_SchurTruncatedExponential_schur_truncatedExp_galoisGroup_equiv.lean",
+  "upstream_sha256": "d508af475e53683de3354eda96dd2d8f513af4b343463835247ee4f4f68067fc",
+  "upstream_git_blob": "8b59f64df220b64a272de492ad463719f04c6144",
+  "license_git_blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+  "module_order": [
+    "TaylorGalois/SchurExponential/Discriminant.lean",
+    "TaylorGalois/SchurExponential/NewtonDigits.lean",
+    "TaylorGalois/SchurExponential/Padic.lean",
+    "TaylorGalois/SchurExponential/Irreducible.lean",
+    "TaylorGalois/SchurExponential/PrimeOrder.lean",
+    "TaylorGalois/SchurExponential/Jordan.lean",
+    "TaylorGalois/SchurExponential/PrimeWindow.lean",
+    "TaylorGalois/SchurExponential/Galois.lean",
+    "TaylorGalois/SchurExponential/Frobenius.lean",
+    "TaylorGalois/SchurExponential/Main.lean"
+  ],
+  "adapted_sources": {
+    "TaylorGalois/SchurExponential/Discriminant.lean": "af3eea114a527328e844b2ee0992c288e6eee3dc2102e8e9796df4d2c2acfa43",
+    "TaylorGalois/SchurExponential/NewtonDigits.lean": "3728cda1d57987df759024d3506d39814cf95dd1c6ba3351dd94a04e8b4eaf9f",
+    "TaylorGalois/SchurExponential/Padic.lean": "b365d5cbfb196a12fea332f6feb131a34245710e62db83ba0e60f02b8d861979",
+    "TaylorGalois/SchurExponential/Irreducible.lean": "64ae213c01a8a470a040227a75d569e51338fa77b22cf77774f2a237bc04889d",
+    "TaylorGalois/SchurExponential/PrimeOrder.lean": "c1e792a70e79b5f95e3cae49f290845f4c07c45963b07bd69ee032803e0065ce",
+    "TaylorGalois/SchurExponential/Jordan.lean": "ed248990491cfcd9338d4913d7f105589234224d191bbef697ff7842f61d48ff",
+    "TaylorGalois/SchurExponential/PrimeWindow.lean": "76131bf9043268450ad6748f7c4f9faade2677cefe74ae474dc2853b123a3f62",
+    "TaylorGalois/SchurExponential/Galois.lean": "9224fb6c3b04c96374c137eb3857177a729e6a430aea5caacc1d1c46db719763",
+    "TaylorGalois/SchurExponential/Frobenius.lean": "0172626d80544cad22e4e2b6aa276f1a5e4ff8efa8ab00e5b0cee2dbb37159cf",
+    "TaylorGalois/SchurExponential/Main.lean": "aa4bb9d35ffcd2a9a636b27b51d3f5563fc26433841160061340cfe1d06d7d6d"
+  },
+  "attribution_files": {
+    "verification/schur_exponential/SOURCE.md": "4b6edefedf2d4c0f24d67817516ad6965cbecb3d0622084573a82f5e7162e6e8",
+    "verification/schur_exponential/LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "verification/schur_exponential/port.patch": "b8c6e386f47b60a26058d522d6c6ce10d4a680edd9b3883076bb4fd63028203d"
+  }
+}

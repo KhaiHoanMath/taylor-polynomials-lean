@@ -1,6 +1,7 @@
 import TaylorGalois.HalfBlockSelection
 import TaylorGalois.HalfFiniteGroup
-import TaylorGalois.PrimeSupplyBudgetPolynomialTail
+import TaylorGalois.InertiaDouble
+import TaylorGalois.ReciprocalWeights
 
 /-!
 # Galois groups from a certified middle half-integral block

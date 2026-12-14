@@ -1,4 +1,4 @@
-import TaylorGalois.PrimeSupplyBudgetMain
+import TaylorGalois.PrimeSupplyWeighted
 import TaylorGalois.InertiaSupply
 
 /-!

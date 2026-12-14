@@ -185,3 +185,17 @@ contraction on the range of `I-P`; rationality follows from rational
 linear algebra. The numbered-program arithmetic and certificate-search
 modules use Mathlib's `Primrec`, `Partrec` and standard program numbering.
 These additions introduce no new mathematical axioms.
+
+## Schur exponential polynomials
+
+The complete rational irreducibility and group classification is adapted
+from the Formal Conjectures Authors' proof in
+[anatoliiohorodnyk/lean-fc-proofs](https://github.com/anatoliiohorodnyk/lean-fc-proofs/blob/83f95df1123bfdc7937bb7358bb65f658c30d554/Proofs/T_SchurTruncatedExponential_schur_truncatedExp_galoisGroup_equiv.lean),
+pinned at `83f95df1123bfdc7937bb7358bb65f658c30d554`, under Apache2.0.
+The ten modules preserve the original copyright headers. The original
+license, source hashes and reversible adaptation are recorded in
+[schur_exponential/SOURCE.md](schur_exponential/SOURCE.md) and verified by
+[check_schur_exponential.py](check_schur_exponential.py). The project adds
+exact discriminant identities, equality of the actual rational root-action
+image, and the complete number-field frequency formula; see
+[EXPONENTIAL_FIELD.md](EXPONENTIAL_FIELD.md).

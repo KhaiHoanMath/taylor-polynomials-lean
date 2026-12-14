@@ -37,6 +37,8 @@ jobs:
         run: |
           python3 verification/generate_half_blocks.py
           git diff --exit-code -- TaylorGalois/HalfBlockCertificates*.lean
+      - name: Verify the twin-prime coverage sources
+        run: python3 verification/generate_half_twins.py --check
       - name: Verify complete source coverage
         run: python3 verification/check_imports.py
       - name: Verify pinned analytic sources
@@ -49,6 +51,8 @@ jobs:
         run: python3 verification/check_odlyzko_poonen.py
       - name: Verify adapted Sylvester--Schur sources
         run: python3 verification/check_sylvester_schur.py
+      - name: Verify adapted Schur exponential sources
+        run: python3 verification/check_schur_exponential.py
       - name: Check the general local-different proof
         run: lake build TaylorGalois.LocalDifferent.Generic
       - name: Check the entire library
