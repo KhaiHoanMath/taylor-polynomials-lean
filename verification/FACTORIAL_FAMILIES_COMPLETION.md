@@ -1,14 +1,17 @@
-# Factorial-family continuation — 14 December 2026
+# Factorial-family continuation — 15 December 2026
 
 This note records the new unconditional results for bounded factorial
 sections and fixed positive factorial shifts. It supplements
 [FACTORIAL_FAMILIES.md](FACTORIAL_FAMILIES.md). The full other-frequency
 conclusions of both bounded Mittag–Leffler families are now proved. The
-sharp numerical cutoffs remain separate questions. For every positive
-factorial shift, alternating containment now holds in density one and the
-other-label frequency is zero. For every odd shift, the full frequency
-triple is `(1,0,0)`. Full symmetry for even positive shifts remains open
-in this formalization, as specified below. See also
+sharp numerical cutoffs are developed further in the
+[15 December sharp-cutoff note](FACTORIAL_SHARP_CUTOFFS.md): the first
+family and second-family rational irreducibility are complete, with
+numerical group ranges for steps `2,3,4,6,12`. For every positive
+factorial shift, the full rational Galois-frequency triple is now
+`(1,0,0)`, including every positive even shift. The elementary character
+amplification and density proof is recorded in
+[FACTORIAL_SHIFT_DENSITY](FACTORIAL_SHIFT_DENSITY.md). See also
 [FACTORIAL_SHIFT_GALOIS.md](FACTORIAL_SHIFT_GALOIS.md) for the complete
 shifted-Galois theorem map.
 
@@ -275,31 +278,34 @@ This is an eventual statement; its onset is not identified with `N₂`.
 For `m=2`, the complete density-zero other-label result still holds, but
 the new eventual every-degree assertion is not claimed.
 
-## Remaining boundaries
+## Current boundaries after the 15 December continuation
 
-The following stronger statements are not claimed by these endpoints:
+The first-family theorem at `N₁` now holds for every multiplier bound.
+Second-family rational irreducibility holds throughout the sharp range;
+for `m≥3` the exceptional set is removed entirely. The group theorem
+at the original numerical cutoff is complete for steps two and three,
+and a stronger cutoff is proved for steps four, six and twelve.
+[FACTORIAL_SHARP_CUTOFFS](FACTORIAL_SHARP_CUTOFFS.md) gives the current
+statements. The general second-family numerical group cutoff outside
+those five steps still needs the specified narrow prime interval.
 
-1. The first-family every-degree result at `N₁` for arbitrary `B>5`
-   with `B>m`, without the extra condition `mn≥C(B)`.
-2. The second-family every-degree result outside its exact arithmetic
-   exceptional set at the displayed numerical `N₂`, including its
-   `m=2,3` refinements. The sharp Allen–Filaseta criterion and numerical
-   narrow-prime thresholds remain separate from the now closed
-   asymptotic frequency theorem.
-3. Full symmetric-group density one for **even positive factorial
-   shifts**. The actual cycle and primitivity arguments are now proved,
-   as are alternating containment in density one for all positive shifts
-   and the full symmetric frequency triple for every odd shift. The
-   remaining even-shift nonsquare-discriminant density theorem is not
-   assumed. In [Weinbaum, §4](https://arxiv.org/pdf/2610.26873v2), the
-   difficult `n≡0 (mod 4)` case
-   uses zero-density estimates for zeros of Dirichlet L-functions to
-   exclude a positive density of highly biased quadratic characters.
+The full rational symmetric-frequency-one theorem is now complete
+for every positive factorial shift, including even shifts and degrees
+divisible by four. The proof combines the actual local discriminant
+pair condition, uniform square-class fiber bounds and arbitrary-power
+amplification of the existing quadratic-character correlations.
+The final endpoint is `Mittag.shifted_symmetric_frequencies` in
+[FactorialShiftGaloisComplete](../TaylorGalois/FactorialShiftGaloisComplete.lean).
+See [FACTORIAL_SHIFT_DENSITY](FACTORIAL_SHIFT_DENSITY.md) for the complete
+argument and [FACTORIAL_SQUARE_CLASS_FIBERS](FACTORIAL_SQUARE_CLASS_FIBERS.md)
+for its arithmetic counting input. No numerical starting degree or
+arbitrary-number-field version of this shifted symmetric-frequency
+statement is asserted.
 
 ## Verification
 
-All seventeen new factorial-family modules and all seventeen modules in
-the shifted-Galois chain were each checked with the pinned Lean toolchain
+The initial seventeen factorial-family modules and seventeen modules in
+the first shifted-Galois chain were each checked with the pinned Lean toolchain
 and project dependencies, including the final group and frequency
 assemblies. Their proofs contain no `sorry`, new axioms, `native_decide`, or external arithmetic
 oracle. The prime-number-theorem input is the existing proved

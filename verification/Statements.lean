@@ -83,7 +83,21 @@ open TaylorGalois
 #print axioms Frequency.Programs.RationalGalois.computable_density_extrema_iff_entire_symmetric_extrema
 #print axioms Frequency.Programs.EffectiveBounds.limitComputable_iff_entire_attainable_with_bounds
 
--- Reduced half-integral cutoffs: full zero margin and precise positive margins.
+-- Reduced half-integral cutoffs: the exact 2C margin in every degree.
+#check Primes.HalfHigh.high_total_product
+#check Primes.HalfHigh.high_residue_product
+#check Primes.HalfHigh.prime_residue_product
+#check Primes.HalfHigh.avoiding_witness
+#check Reciprocal.half_group_large_of_high_margin_card
+#check Reciprocal.half_group_of_reduced_threshold
+#check Reciprocal.half_group_at_maximal_margin
+#check Reciprocal.half_dichotomy_of_reduced_threshold
+#print axioms Primes.HalfHigh.high_residue_product
+#print axioms Primes.HalfHigh.avoiding_witness
+#print axioms Reciprocal.half_group_of_reduced_threshold
+#print axioms Reciprocal.half_dichotomy_of_reduced_threshold
+
+-- Earlier finite-range and zero-margin endpoints remain available.
 #check Reciprocal.half_group_of_reduced_threshold_below_two_pow_eighty
 #check Reciprocal.half_group_at_linear_margin
 #check Reciprocal.half_group_of_reduced_threshold_zero_margin
@@ -772,3 +786,124 @@ open TaylorGalois
 #print axioms TaylorGalois.Mittag.shifted_alternating_containment_frequency_one
 #print axioms TaylorGalois.Mittag.shifted_other_frequency_zero
 #print axioms TaylorGalois.Mittag.shifted_symmetric_frequencies_of_odd
+
+-- Real roots, the actual conjugation action, and the two sign progressions.
+#check Mittag.shiftedExpReal_roots_even
+#check Mittag.shiftedExpReal_roots_odd_le
+#check Mittag.shiftedConjugation_support_card
+#check Mittag.shiftedConjugation_sign
+#check Mittag.shifted_discr_neg_of_two_three_mod_four
+#check Mittag.shifted_discr_nonsquare_of_two_three_mod_four
+#check Mittag.shifted_discr_ne_zero
+#check Mittag.shifted_real_discr_square_iff
+#check Mittag.shifted_discr_pos_of_zero_one_mod_four
+#check Mittag.shifted_parity_subsequence_symmetric_frequency_one
+#check Mittag.shifted_parity_subsequence_frequencies
+#print axioms Mittag.shiftedExpReal_roots_even
+#print axioms Mittag.shiftedConjugation_sign
+#print axioms Mittag.shifted_real_discr_square_iff
+#print axioms Mittag.shifted_parity_subsequence_frequencies
+
+-- Sharp first-family starting degree, with all arithmetic inputs proved.
+#check Factorial.Nagura.exists_prime_between
+#check Mittag.first_prime_power_obstruction
+#check Mittag.first_irreducible_of_twice_top_le_expanded_degree
+#check Mittag.first_bounded_irreducible_sharp
+#check Mittag.first_bounded_alternating_sharp
+#print axioms Factorial.Nagura.exists_prime_between
+#print axioms Mittag.first_prime_power_obstruction
+#print axioms Mittag.first_bounded_alternating_sharp
+
+-- 15 December: exact positive-margin cutoffs and logarithmic prime losses.
+#check Reciprocal.half_classification_of_reduced_threshold
+#check Reciprocal.half_group_of_bounded_rational_weights
+#check Reciprocal.affineHighRow_group
+#check Reciprocal.shiftedFactorialHalfRow_group
+#check Reciprocal.half_group_of_high_product_loss
+#check Reciprocal.half_group_of_high_logarithmic_loss
+#check Reciprocal.half_group_of_high_logarithmic_loss_at_margin
+#print axioms Reciprocal.half_classification_of_reduced_threshold
+#print axioms Reciprocal.shiftedFactorialHalfRow_group
+#print axioms Reciprocal.half_group_of_high_logarithmic_loss_at_margin
+
+-- Sharp bounded factorial families: actual mapped polynomials and discriminants.
+#check Mittag.firstSharpCutoff
+#check Mittag.secondSmallStepCutoff
+#check Mittag.first_bounded_classification_sharp
+#check Mittag.second_prime_power_obstruction
+#check Mittag.second_irreducible_of_four_top_le_expanded_degree
+#check Mittag.second_bounded_irreducible_sharp
+#check Mittag.second_irreducible_of_step_ge_three
+#check Mittag.second_bounded_irreducible_step_ge_three_sharp
+#check Mittag.second_bounded_classification_small_step_sharp
+#check Mittag.second_step_three_classification_sharp
+#check Mittag.second_step_two_unit_classification_sharp
+#check Mittag.second_bounded_classification_residue_steps
+#check Mittag.second_residue_step_prime
+#check Factorial.prime_one_mod_upper_window
+#print axioms Mittag.first_bounded_classification_sharp
+#print axioms Mittag.second_bounded_irreducible_step_ge_three_sharp
+#print axioms Mittag.second_step_three_classification_sharp
+#print axioms Mittag.second_bounded_classification_residue_steps
+
+-- Actual local discriminants, one-mod-four nonsquareness and three-quarter density.
+#check Mittag.padic_eisenstein_discr_residue
+#check Mittag.shiftedExpIntegral_discr_local_one_mod_four
+#check Mittag.shifted_eventually_integral_discr_nonsquare_one_mod_four
+#check Mittag.shifted_nonzero_mod_four_subsequence_frequencies
+#check Mittag.shifted_symmetric_frequency_lower_three_quarters
+#check Mittag.shiftedExpIntegral_discr_local_zero_mod_four
+#check Mittag.shifted_integral_square_discr_zero_mod_four_test
+#check Mittag.shifted_square_discriminant_pair_residue
+#check Mittag.shifted_square_discriminant_pair_legendre
+#check Mittag.discr_C_mul_square_iff
+#check Mittag.shifted_integral_discr_square_iff
+#check Mittag.shifted_eventually_discr_nonsquare_one_mod_four
+#check Mittag.shifted_section_square_discr_zero_mod_four_test
+#check Mittag.shifted_section_square_discriminant_pair_legendre
+#print axioms Mittag.shifted_eventually_integral_discr_nonsquare_one_mod_four
+#print axioms Mittag.shifted_nonzero_mod_four_subsequence_frequencies
+#print axioms Mittag.shifted_symmetric_frequency_lower_three_quarters
+#print axioms Mittag.shifted_square_discriminant_pair_legendre
+#print axioms Mittag.shifted_eventually_discr_nonsquare_one_mod_four
+#print axioms Mittag.shifted_section_square_discriminant_pair_legendre
+
+-- Uniform finite square-class multiplicities, with no analytic hypothesis.
+#check Mittag.ClosePairs.card_le_block_pairs
+#check Mittag.ClosePairs.exists_gap_of_reciprocal_density
+#check Mittag.ClosePairs.frequently_fixed_gap
+#check Mittag.ClosePairs.frequently_fixed_four_gap
+#print axioms Mittag.ClosePairs.card_le_block_pairs
+#print axioms Mittag.ClosePairs.frequently_fixed_four_gap
+#check Mittag.SquareClassFibers.consecutive_square_class_count
+#check Mittag.SquareClassFibers.prime_support_power_bound
+#check Mittag.SquareClassFibers.consecutive_square_class_count_power
+#check Mittag.SquareClassFibers.consecutive_square_class_count_fourth
+#check Mittag.SquareClassFibers.distinct_productClasses_power
+#check Mittag.SquareClassFibers.productClass_eq_iff
+#check Mittag.SquareClassFibers.fixed_square_class_frequency_zero
+#check Mittag.SquareClassFibers.square_consecutive_product_frequency_zero
+#print axioms Mittag.SquareClassFibers.consecutive_square_class_count_power
+#print axioms Mittag.SquareClassFibers.distinct_productClasses_power
+#print axioms Mittag.SquareClassFibers.productClass_eq_iff
+#print axioms Mittag.SquareClassFibers.square_consecutive_product_frequency_zero
+
+-- Complete positive factorial-shift frequencies via arbitrary-power amplification.
+#check Mittag.PrimeProducts.card_kProducts
+#check Mittag.PrimeProducts.pow_card_le_factorial_mul_card
+#check Sieve.prime_class_bound_power
+#check Mittag.SquareClassFibers.eventually_many_productClasses
+#check Mittag.PairIntervals.frequently_dense_block
+#check Mittag.PairPrimes.rescaled_supply
+#check Mittag.eventually_square_discriminant_pairs_sparse
+#check Mittag.shifted_square_discriminant_zero_four_sparse
+#check Mittag.shifted_square_discriminant_zero_four_frequency_zero
+#check Mittag.shifted_nonsymmetric_frequency_zero
+#check Mittag.shifted_symmetric_frequency_one
+#check Mittag.shifted_alternating_frequency_zero
+#check Mittag.shifted_symmetric_frequencies
+#print axioms Sieve.prime_class_bound_power
+#print axioms Mittag.SquareClassFibers.eventually_many_productClasses
+#print axioms Mittag.eventually_square_discriminant_pairs_sparse
+#print axioms Mittag.shifted_square_discriminant_zero_four_frequency_zero
+#print axioms Mittag.shifted_symmetric_frequencies

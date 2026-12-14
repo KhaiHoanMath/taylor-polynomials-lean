@@ -1,0 +1,24 @@
+{
+  "repository": "https://github.com/thisisanameforsure/open_proof_network_graph",
+  "revision": "0f4918bc3e35f6e7f70be8d8cc917694577b4995",
+  "source_mapping": {
+    "TaylorGalois/FactorialNagura.lean": "targets/erdos-849/nodes/variant-3969f1f7--h2--h1--h4--h2--h3--h2--h1/Proof.lean"
+  },
+  "upstream_sources": {
+    "targets/erdos-849/nodes/variant-3969f1f7--h2--h1--h4--h2--h3--h2--h1/Proof.lean": "cd4cea1d185a9e9c9174b2505987c5d13396d898287ea941a411f3f3444de633"
+  },
+  "upstream_git_blobs": {
+    "targets/erdos-849/nodes/variant-3969f1f7--h2--h1--h4--h2--h3--h2--h1/Proof.lean": "4ebaf000d0ad8712ae57275b2642dc63e3525866"
+  },
+  "adapted_sources": {
+    "TaylorGalois/FactorialNagura.lean": "42033b0b0bb74915ee96e4095eb4cffdb0ed9c784996ccd5349f54ee04c30fd7"
+  },
+  "attribution_files": {
+    "verification/nagura/LICENSE": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1",
+    "verification/nagura/NOTICE": "593dd59d8a78d0a7c7e1c3ccf12b02654323444c55845907ff6b9187e4870f5b",
+    "verification/nagura/SOURCE.md": "2630ee502c3870e76b0b648c6498acca7c53652cebbbc44190b35609b87ef009",
+    "verification/nagura/port.patch": "f5476a21543f3b5853aff2fe9f6cec84aa8387cf0132b9653c003b0a64f6229c"
+  },
+  "license_git_blob": "8dada3edaf50dbc082c9a125058f25def75e625a",
+  "notice_git_blob": "c081e43c3bb30e5968cbb0cb4edd7690359adf39"
+}

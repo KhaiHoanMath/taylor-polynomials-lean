@@ -1,0 +1,29 @@
+{
+  "upstream_repository": "https://github.com/n-yamaguchi-0729/NYLL",
+  "upstream_revision": "62bbd45d58434d117905b0afd54fd487db8dd101",
+  "upstream_order": [
+    "Nyll/ValuedFieldTheory/Valuation/Henselian/StandardEtaleLifting.lean",
+    "Nyll/ValuedFieldTheory/Valuation/Henselian/EtaleLifting.lean",
+    "Nyll/ValuedFieldTheory/Valuation/Henselian/CoprimeFactorLifting.lean"
+  ],
+  "upstream_sources": {
+    "Nyll/ValuedFieldTheory/Valuation/Henselian/StandardEtaleLifting.lean": "5da69d660a87627bca03ac4e24977a1d90e3bd200f7e44e1c62ff141464e5cd2",
+    "Nyll/ValuedFieldTheory/Valuation/Henselian/EtaleLifting.lean": "5f82b4b325b72d11a343e0682bc66a58671a51bc580076814bb801e426f503dc",
+    "Nyll/ValuedFieldTheory/Valuation/Henselian/CoprimeFactorLifting.lean": "bc785e2e1385efb368c5de081e26021ac6d5086ff8fd679be4bcba638238dcca"
+  },
+  "upstream_git_blobs": {
+    "Nyll/ValuedFieldTheory/Valuation/Henselian/StandardEtaleLifting.lean": "79cc0664952808fb3f41eb80a477b23d348f50e7",
+    "Nyll/ValuedFieldTheory/Valuation/Henselian/EtaleLifting.lean": "588f33e32440a8fb00120e79b2ca3e4d71c703a2",
+    "Nyll/ValuedFieldTheory/Valuation/Henselian/CoprimeFactorLifting.lean": "a150d7cd0ad69f67b29d6e40eb24017c53ce78d6"
+  },
+  "combined_upstream_sha256": "ae840cc275b490f02de85d48d3f887991228e059ddbc7d9170b0d8e3ba3d76f2",
+  "adapted_sources": {
+    "TaylorGalois/FactorialShiftDiscriminantHensel.lean": "77fd3527fb784ba21af3add31b6156dd6cb8e828a502fc783151a246f8d4f162"
+  },
+  "attribution_files": {
+    "verification/shift_hensel/SOURCE.md": "83cef9687e9fed93f7ad24a65252a26542f38fdf9529b893a028ae6bdcc6a378",
+    "verification/shift_hensel/LICENSE": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1"
+  },
+  "license_git_blob": "8dada3edaf50dbc082c9a125058f25def75e625a",
+  "patch_sha256": "6fa66f27aff3c2bd0c606c5b8fe860a8ec200b14d71d6e38adeaaddf698a2822"
+}

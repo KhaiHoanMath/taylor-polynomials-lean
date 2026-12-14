@@ -1,0 +1,130 @@
+diff --git a/Hensel.lean b/Hensel.lean
+--- a/Hensel.lean
++++ b/Hensel.lean
+@@ -1,27 +1,23 @@
+-/- BEGIN Nyll/ValuedFieldTheory/Valuation/Henselian/StandardEtaleLifting.lean -/
+ /-
+-Copyright (c) 2026 Naganori Yamaguchi (https://github.com/n-yamaguchi-0729). All rights reserved.
+-Released under Apache 2.0 license as described in the file LICENSE.
++Copyright (c) 2026 Naganori Yamaguchi. All rights reserved.
++Released under Apache 2.0 license as described in the file verification/shift_hensel/LICENSE.
+ Authors: Naganori Yamaguchi (assisted by OpenAI Codex)
++
++Adapted to this project's pinned Lean and Mathlib from NYLL revision
++62bbd45d58434d117905b0afd54fd487db8dd101, files
++ValuedFieldTheory/Valuation/Henselian/{StandardEtaleLifting,EtaleLifting,CoprimeFactorLifting}.
+ -/
++import Mathlib.RingTheory.Henselian
++import Mathlib.RingTheory.Etale.StandardEtale
++import Mathlib.RingTheory.Unramified.LocalStructure
++import Mathlib.RingTheory.Polynomial.UniversalFactorizationRing
+ 
+-module
++/-! # Coprime Hensel factor lifting for the shifted discriminant argument -/
+ 
+-public import Mathlib.RingTheory.Henselian
+-public import Mathlib.RingTheory.Etale.StandardEtale
++noncomputable section
++set_option Elab.async false
+ 
+-/-!
+-# Lifting points of standard étale algebras
+-
+-The simple-root condition for a Henselian pair lifts a residue point of a
+-standard étale algebra to the base ring. The defining monic polynomial and
+-its derivative condition supply the Hensel input, and the Jacobson condition
+-makes the localization denominator invertible at the lifted root.
+--/
+-
+-@[expose] public section
+-
+-namespace ValuationTheory.Henselian
++namespace TaylorGalois.Mittag.Hensel
+ 
+ variable {R : Type*} [CommRing R] {I : Ideal R} [HenselianRing R I]
+ 
+@@ -48,7 +44,7 @@
+     exact (Ideal.Quotient.eq.mpr hacongr).trans ha₀
+   have hdenom : IsUnit (Polynomial.aeval a P.g) := by
+     let : IsLocalHom (Ideal.Quotient.mk I) :=
+-      isLocalHom_of_le_jacobson HenselianRing.jac
++      isLocalHom_of_le_jacobson_bot I HenselianRing.jac
+     apply IsUnit.of_map (Ideal.Quotient.mk I)
+     change IsUnit (q (Polynomial.aeval a P.g))
+     rw [← Polynomial.aeval_algHom_apply, hqa]
+@@ -78,31 +74,9 @@
+         σ (P.equivRing.symm (P.equivRing s)) := DFunLike.congr_fun hτ (P.equivRing s)
+     _ = σ s := congrArg σ (P.equivRing.symm_apply_apply s)
+ 
+-end ValuationTheory.Henselian
+-/- END Nyll/ValuedFieldTheory/Valuation/Henselian/StandardEtaleLifting.lean -/
+-/- BEGIN Nyll/ValuedFieldTheory/Valuation/Henselian/EtaleLifting.lean -/
+-/-
+-Copyright (c) 2026 Naganori Yamaguchi (https://github.com/n-yamaguchi-0729). All rights reserved.
+-Released under Apache 2.0 license as described in the file LICENSE.
+-Authors: Naganori Yamaguchi (assisted by OpenAI Codex)
+--/
++end TaylorGalois.Mittag.Hensel
+ 
+-module
+-
+-public import Nyll.ValuedFieldTheory.Valuation.Henselian.StandardEtaleLifting
+-public import Mathlib.RingTheory.Unramified.LocalStructure
+-
+-/-!
+-# Lifting residue points of etale algebras
+-
+-At the kernel of a residue point, an etale algebra has a standard etale
+-localization. The Henselian root lift on that localization restricts to
+-the requested lift on the original algebra.
+--/
+-
+-@[expose] public section
+-
+-namespace ValuationTheory.Henselian
++namespace TaylorGalois.Mittag.Hensel
+ 
+ variable {R S : Type*} [CommRing R] [CommRing S] [Algebra R S]
+   {I : Ideal R} [I.IsMaximal] [HenselianRing R I] [Algebra.Etale R S]
+@@ -128,32 +102,9 @@
+   change Ideal.Quotient.mk I (τloc (algebraMap S (Localization.Away s) x)) = σ x
+   exact hx.trans (IsLocalization.Away.lift_eq s hsunit x)
+ 
+-end ValuationTheory.Henselian
+-/- END Nyll/ValuedFieldTheory/Valuation/Henselian/EtaleLifting.lean -/
+-/- BEGIN Nyll/ValuedFieldTheory/Valuation/Henselian/CoprimeFactorLifting.lean -/
+-/-
+-Copyright (c) 2026 Naganori Yamaguchi (https://github.com/n-yamaguchi-0729). All rights reserved.
+-Released under Apache 2.0 license as described in the file LICENSE.
+-Authors: Naganori Yamaguchi (assisted by OpenAI Codex)
+--/
++end TaylorGalois.Mittag.Hensel
+ 
+-module
+-
+-public import Nyll.ValuedFieldTheory.Valuation.Henselian.EtaleLifting
+-public import Mathlib.RingTheory.Polynomial.UniversalFactorizationRing
+-
+-/-!
+-# Coprime factor lifting from the simple-root Hensel property
+-
+-A coprime monic factorization over the residue field gives a point of the
+-universal coprime factorization algebra. This algebra is etale, so its residue
+-point lifts over a Henselian pair. The universal factors give the requested
+-factorization, with their degrees and prescribed reductions.
+--/
+-
+-@[expose] public section
+-
+-namespace ValuationTheory.Henselian
++namespace TaylorGalois.Mittag.Hensel
+ 
+ open Polynomial
+ 
+@@ -219,5 +170,4 @@
+   · exact ((factors.1.2.monic.natDegree_map (Ideal.Quotient.mk I)).symm).trans
+       (congrArg Polynomial.natDegree hh)
+ 
+-end ValuationTheory.Henselian
+-/- END Nyll/ValuedFieldTheory/Valuation/Henselian/CoprimeFactorLifting.lean -/
++end TaylorGalois.Mittag.Hensel

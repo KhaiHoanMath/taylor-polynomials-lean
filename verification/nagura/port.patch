@@ -1,0 +1,80 @@
+--- a/TaylorGalois/FactorialNagura.lean
++++ b/TaylorGalois/FactorialNagura.lean
+@@ -1,5 +1,26 @@
+-import Mathlib
+-import Nodes.«variant-3969f1f7--h2--h1--h4--h2--h3--h2--h1».Context
++import Mathlib.NumberTheory.Chebyshev
++import Mathlib.Analysis.SpecialFunctions.Stirling
++import Mathlib.Analysis.Complex.ExponentialBounds
++import Mathlib.Analysis.Real.Pi.Bounds
++import Mathlib.Tactic
++
++/-!
++Adapted from the Open Proof Network Nagura proof by contributor `ameghrao`,
++Apache-2.0, revision 0f4918bc3e35f6e7f70be8d8cc917694577b4995.
++Upstream path: targets/erdos-849/nodes/
++variant-3969f1f7--h2--h1--h4--h2--h3--h2--h1/Proof.lean.
++Changes: narrowed imports; removed the unused Context import; added a namespace;
++renamed the public theorem and set resource options. All checks use the Lean kernel.
++See verification/nagura/SOURCE.md for provenance and the retained licence.
++-/
++
++
++
++namespace TaylorGalois.Factorial.Nagura
++
++set_option Elab.async false
++set_option maxRecDepth 200000
++set_option maxHeartbeats 1200000
+ 
+ open Nat
+ 
+@@ -153,7 +174,7 @@
+   repeat rw [Real.log_mul (by first | exact hl _ | positivity) (by first | exact hl _ | positivity)] at h
+   linarith
+ 
+-private theorem log_fact_ge (m : ℕ) : (m : ℝ) * Real.log m - m ≤ Real.log (m ! : ℝ) := by
++theorem log_fact_ge (m : ℕ) : (m : ℝ) * Real.log m - m ≤ Real.log (m ! : ℝ) := by
+   rcases Nat.eq_zero_or_pos m with rfl | hm
+   · simp
+   have h := Stirling.le_log_factorial_stirling hm.ne'
+@@ -161,7 +182,7 @@
+   have h2 : 0 ≤ Real.log (2 * Real.pi) := Real.log_nonneg (by nlinarith [Real.pi_gt_three])
+   linarith
+ 
+-private theorem log_fact_le (m : ℕ) : Real.log (m ! : ℝ) ≤ m * Real.log m - m + Real.log m / 2 + 1 := by
++theorem log_fact_le (m : ℕ) : Real.log (m ! : ℝ) ≤ m * Real.log m - m + Real.log m / 2 + 1 := by
+   rcases Nat.eq_zero_or_pos m with rfl | hm
+   · simp
+   obtain ⟨k, rfl⟩ : ∃ k, m = k + 1 := ⟨m - 1, by omega⟩
+@@ -211,7 +232,7 @@
+     push_cast at h2; linarith
+   · exact div_le_self (Nat.cast_nonneg n) (by exact_mod_cast hd)
+ 
+-private theorem fl_lower (n d : ℕ) (hd : 0 < d) (hdn : d ≤ n) :
++theorem fl_lower (n d : ℕ) (hd : 0 < d) (hdn : d ≤ n) :
+     (n : ℝ) / d * Real.log ((n : ℝ) / d) - (n : ℝ) / d - Real.log n ≤ Real.log ((n / d)! : ℝ) := by
+   obtain ⟨h1, h2, h3, h4⟩ := fl_bounds n d hd hdn
+   have hb1 : 1 ≤ (n : ℝ) / d := le_trans h1 h2
+@@ -223,7 +244,7 @@
+     nlinarith
+   linarith
+ 
+-private theorem fl_upper (n d : ℕ) (hd : 0 < d) (hdn : d ≤ n) :
++theorem fl_upper (n d : ℕ) (hd : 0 < d) (hdn : d ≤ n) :
+     Real.log ((n / d)! : ℝ) ≤ (n : ℝ) / d * Real.log ((n : ℝ) / d) - (n : ℝ) / d + Real.log n / 2 + 1 := by
+   obtain ⟨h1, h2, h3, h4⟩ := fl_bounds n d hd hdn
+   have hg := g_mono h1 h2
+@@ -662,8 +683,11 @@
+ private theorem covers_small : Covers 25 100000000 :=
+   covers_trans (covers_trans seg0 seg1) seg2
+ 
+-theorem variant_3969f1f7__h2__h1__h4__h2__h3__h2__h1 : ∀ (x : ℕ), (25 : ℕ) ≤ x → ∃ (p : ℕ), Nat.Prime p ∧ x < p ∧ (5 : ℕ) * p < (6 : ℕ) * x := by
++theorem exists_prime_between : ∀ (x : ℕ), (25 : ℕ) ≤ x → ∃ (p : ℕ), Nat.Prime p ∧ x < p ∧ (5 : ℕ) * p < (6 : ℕ) * x := by
+   intro x hx
+   rcases lt_or_ge x (10 ^ 8) with h | h
+   · exact covers_small x hx (by norm_num at h ⊢; exact h)
+   · exact large x h
++
++end TaylorGalois.Factorial.Nagura
++

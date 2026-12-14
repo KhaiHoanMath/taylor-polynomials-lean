@@ -72,6 +72,40 @@ order `n/log n` failures and constrains only its specified interval and
 congruence classes. That elementary theorem therefore does not close this
 remaining statement.
 
+## A separate explicit logarithmic allowance for the full half-integral window
+
+[HalfHighLoss](../TaylorGalois/HalfHighLoss.lean) now proves a group
+theorem allowing order `n/log n` coefficient failures from the explicit
+onset `n≥2^80`. This theorem uses the **full high window**
+`3n/2<p≤2n` for denominator two. Its hypotheses are `a` odd,
+`100|a|≤n`, `100J≤n`, unramified primes above `n`, and nonzero weights
+through degree `n`. At every retained witness with `j≥J`, the original
+three-vertex `GoodWeights` condition is imposed.
+
+The exceptional prime set `E` may satisfy either the product budget
+
+\[
+\prod_{p\in E}p\le2^{\lfloor n/2000\rfloor}
+\]
+
+or the sufficient, fully explicit cardinal budget
+
+\[
+(\lfloor\log_2(2n)\rfloor+1)|E|\le\lfloor n/2000\rfloor,
+\qquad p\le2n\quad(p\in E).
+\]
+
+The conclusions concern the actual mapped reciprocal row: irreducibility,
+alternating containment and full symmetry in odd degree. The wrapper
+`half_group_of_high_logarithmic_loss_at_margin` retains the exact `2C≤n`
+margin and requires weights to be units at primes above `n+C` outside `E`.
+The proof charges the exceptional product against the surplus in the
+new high-window product estimates.
+
+This closes an explicit full-window variant. The manuscript's narrower
+interval, progression classes, allowance and exact starting degree
+remain as specified above; this new theorem does not imply them.
+
 ## Two missing explicit estimates
 
 The manuscript's appendix uses the following inputs, for a reduced residue

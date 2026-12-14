@@ -42,23 +42,20 @@ alternating containment, and full symmetry in odd degree.
 The endpoint `Reciprocal.half_group_of_reduced_threshold_below_two_pow_eighty`
 proves the exact reduced cutoff for arbitrary margins `C≥0` throughout
 every degree `n<2^80`, with no condition on the degree's prime factors.
-The theorem `Reciprocal.half_group_at_linear_margin` also
-removes the artificial `2^80` floor in every degree for arbitrary `C≥0`,
-provided the explicit stronger margin `100*ceil(C)≤n` holds. The exact
-reduced-cutoff row endpoint without that additional margin has **C=0**.
-The remaining uniform sharp-margin region for positive `C` has
-`2^80≤n<100*ceil(C)`, subject to the original cutoff conditions.
+The earlier theorem `Reciprocal.half_group_at_linear_margin` handles
+all degrees with the additional `100*ceil(C)≤n` condition.
+The new endpoint `Reciprocal.half_group_of_reduced_threshold` in
+[HalfHighGroup](../TaylorGalois/HalfHighGroup.lean) removes that condition:
+the exact reduced cutoff is now proved for every `C≥0` in every degree.
+It joins this finite cover to the factorial-kernel argument above `2^80`.
+See [HALF_HIGH_MARGIN](HALF_HIGH_MARGIN.md).
 
-For polynomial weights, the remaining degree range is different and
-finite. `Reciprocal.PolynomialWeights.group_at_half_appendix_bound_large`
-in the module `HalfPolynomialAnalytic` derives the complete
-group conclusion from the reduced appendix hypotheses whenever `2^80≤n`,
-without a small-prime-support condition. Together with the existing
-certificates through 1,036,784, this leaves the intermediate window
-`1,036,785≤n<2^80` for the remaining uniform polynomial-weight group
-statement. The existing prime-degree result and the new
-`HalfCompositeGroup` support-class result already cover their stated
-classes inside that window. Irreducibility is already proved in every degree.
+The polynomial-weight reduced cutoff is also complete in every degree.
+[HalfPolynomialReduced](../TaylorGalois/HalfPolynomialReduced.lean)
+joins the finite certificates through 1,036,784 to sharper elementary
+estimates beginning at `10^6`, under exactly the appendix hypotheses.
+The earlier high-degree and special-composite results remain available
+as separate interfaces.
 
 ## Why sixteen primes per block suffice
 

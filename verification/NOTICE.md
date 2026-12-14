@@ -213,3 +213,34 @@ upstream imports, with their original source and license. The selected
 harmonic mass, factor-count probability bounds, orbital-graph argument,
 and final Galois/frequency assembly are project proofs. The endpoint
 axiom audit includes the Mertens dependency transitively.
+
+## Nagura's explicit prime interval
+
+`FactorialNagura.lean` adapts the complete proof contributed by
+`ameghrao` to the Open Proof Network, pinned at
+`0f4918bc3e35f6e7f70be8d8cc917694577b4995` in
+[`thisisanameforsure/open_proof_network_graph`](https://github.com/thisisanameforsure/open_proof_network_graph).
+The result gives a prime `x<p<6*x/5` for every integer `x≥25`.
+The upstream source, Apache-2.0 license, notice, exact source hashes and
+reversible adaptation are documented in [nagura/SOURCE.md](nagura/SOURCE.md)
+and checked by [check_nagura.py](check_nagura.py).
+
+The unused upstream context file is omitted; its separate unproved
+Schoenfeld statement is not part of the imported proof or dependency
+closure. The project uses Nagura's actual proof and exposes its four
+floor-factorial logarithm estimates. The upper-window factorial kernels,
+their prime-product and residue-avoidance arguments, and the sharp
+bounded-multiplier finite reductions are project proofs. All arithmetic
+certificate data are checked by Lean's kernel.
+
+## Coprime Hensel factor lifting
+
+`FactorialShiftDiscriminantHensel.lean` adapts three proofs from Naganori
+Yamaguchi's [NYLL](https://github.com/n-yamaguchi-0729/NYLL), pinned at
+`62bbd45d58434d117905b0afd54fd487db8dd101`, under Apache-2.0. The adapted
+proof lifts coprime monic residue factors over a Henselian local ring.
+The upstream author and assistance credit, original license, exact
+source hashes, and reversible compatibility patch are retained in
+[shift_hensel/SOURCE.md](shift_hensel/SOURCE.md) and checked by
+[check_shift_hensel.py](check_shift_hensel.py). The factorial-section
+specialization and discriminant calculations are project proofs.

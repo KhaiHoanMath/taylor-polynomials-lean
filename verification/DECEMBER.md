@@ -236,11 +236,16 @@ theorem in every degree at the reduced cutoff. The 368 blocks of the
 `2^80−1`, meeting the existing analytic range without a gap. All primality
 and coverage claims are checked in the Lean kernel.
 
-For arbitrary nonnegative margin `C`, the same finite cover proves the
-exact reduced cutoff in every degree below `2^80`. The all-degree theorem
-`half_group_at_linear_margin` adds the bound `100*ceil(C) ≤ n`. Every
-weight through the degree must be nonzero and a unit at each prime
-`p > n+C`; these hypotheses concern the individual weights.
+For arbitrary nonnegative margin `C`, the finite cover proves the
+exact reduced cutoff in every degree below `2^80`.
+[HalfHighGroup](../TaylorGalois/HalfHighGroup.lean) now proves it in
+every degree, using new high-window prime-product estimates for
+`n≥2^80`. The public theorem `half_group_of_reduced_threshold` retains
+exactly `2C≤n`; no additional `100*ceil(C)` bound is needed. Every
+weight through the degree is nonzero and a unit at each prime
+`p>n+C`. [HalfHighClassification](../TaylorGalois/HalfHighClassification.lean)
+adds the exact discriminant tests. [HALF_HIGH_MARGIN](HALF_HIGH_MARGIN.md)
+explains the certificates, infinite-range proof and actual row examples.
 
 [HalfCompositeGroup](../TaylorGalois/HalfCompositeGroup.lean) additionally
 proves the positive-margin and polynomial-weight group conclusions in the
@@ -251,10 +256,11 @@ also gives every degree `n≥2^80` under the reduced appendix hypotheses;
 that direct corollary. [HalfPolynomialReduced](../TaylorGalois/HalfPolynomialReduced.lean)
 now closes the former intermediate gap under exactly the appendix hypotheses:
 the sharper elementary estimates start at `10^6` and overlap the finite
-proof through 1,036,784. For arbitrary positive-margin rows, the remaining uniform
-sharp-margin region instead has `n≥2^80` and `n<100*ceil(C)`, subject to the
-original reduced cutoff. The explicit onset of the numerical prime-loss
-theorem in `SliceMain` also remains unfinished.
+proof through 1,036,784. The arbitrary positive-margin row gap is now
+closed as well. [HalfHighLoss](../TaylorGalois/HalfHighLoss.lean) proves
+a separate explicit logarithmic prime-loss allowance in the full upper
+window from `2^80`. The original numerical prime-loss theorem in
+`SliceMain` has a narrower interval and still lacks its specified onset.
 
 ## 5. Bounded positive coefficients
 
@@ -772,12 +778,15 @@ containment in every degree for every fixed multiplier bound. The second
 has the same every-degree eventual conclusion for step at least three,
 and its full frequency conclusion also covers step two.
 
-The first family has an explicit elementary bound
-`mn >= B*(B-2)!+B-1` in addition to the earlier group conditions; the
-manuscript's original cutoff is proved when `B<=5` or `B<=m`.
-The universal sharp first- and second-family starting degrees remain.
-[FACTORIAL_FAMILIES_COMPLETION](FACTORIAL_FAMILIES_COMPLETION.md) records
-the exact quantifiers and the proved local prime-power obstruction.
+The first family now has its original exact cutoff
+`max(50,4m,2B,B_F)` for every multiplier bound. The second has sharp
+rational irreducibility outside its original exceptional set, and
+the exceptions are removed altogether for `m≥3`. Its exact group
+cutoff is proved for `m=2,3`; a residue-prime argument gives the
+stronger threshold `max(50,2B,B_F)` for `m=4,6,12`. The general-step
+second-family numerical group onset remains.
+[FACTORIAL_SHARP_CUTOFFS](FACTORIAL_SHARP_CUTOFFS.md) records the
+quantifiers, finite certificates and exact remaining prime estimate.
 
 ## 9. Automatic frequency limits and decisions
 
@@ -874,10 +883,18 @@ frequency zero over the rationals for every fixed positive shift.
 
 For odd shifts, the long cycle has even length and hence odd sign.
 The full rational symmetric-group frequency is one, and the complete
-frequency triple is `(1,0,0)`. For even positive shifts, the additional
-discriminant nonsquareness argument remains. The precise statements,
-local inertia construction and prime windows are recorded in
-[FACTORIAL_SHIFT_GALOIS](FACTORIAL_SHIFT_GALOIS.md).
+frequency triple is `(1,0,0)`. The same complete triple is now proved
+for every positive even shift in
+[FactorialShiftGaloisComplete](../TaylorGalois/FactorialShiftGaloisComplete.lean).
+The degree-zero-modulo-four argument combines actual local discriminant
+pairs, fixed-gap and common-interval extraction, uniform square-class
+fiber bounds, and character amplification by products of `2h+1` distinct
+primes. It requires no new zero-density theorem for Dirichlet L-functions.
+The prime supply is the already proved asymptotic theorem in a fixed
+proportional interval, so no numerical starting degree is asserted.
+See [FACTORIAL_SHIFT_GALOIS](FACTORIAL_SHIFT_GALOIS.md),
+[the complete density proof](FACTORIAL_SHIFT_DENSITY.md), and
+[FACTORIAL_SQUARE_CLASS_FIBERS](FACTORIAL_SQUARE_CLASS_FIBERS.md).
 
 ## Reproduction
 
@@ -889,7 +906,12 @@ python3 verification/check_odlyzko.py
 python3 verification/check_odlyzko_poonen.py
 python3 verification/check_sylvester_schur.py
 python3 verification/check_schur_exponential.py
+python3 verification/check_nagura.py
+python3 verification/check_shift_hensel.py
 python3 verification/generate_half_twins.py --check
+python3 scripts/generate_half_high_kernel_certificates.py --check
+python3 verification/generate_factorial_prime_parts.py
+python3 verification/generate_factorial_shifted_prime_parts.py
 lake build
 lake env lean verification/Audit.lean
 lake env lean verification/Statements.lean

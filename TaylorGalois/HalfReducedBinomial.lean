@@ -10,11 +10,11 @@ and the all-degree analytic supply above `2^80` meet with no gap. Thus
 the exact cutoff `ceil(max(100*|a|, R_F))` gives the complete alternating
 or symmetric classification in every degree, including arbitrary composites.
 
-The unbounded reciprocal-row theorem at the exact reduced cutoff has
-margin zero. Positive margins are covered below `2^80`, and in every
-degree under the additional bound `100*ceil(C)≤n`. The stronger unbounded
-positive-margin and polynomial-weight refinements retain their separately
-stated hypotheses.
+This module gives the unbounded zero-margin reciprocal-row theorem and
+the finite positive-margin range. The full positive-margin theorem at
+the original `2*C` cutoff, in every degree, is assembled separately in
+`HalfHighGroup` from the quantitative upper-window residue estimates.
+`HalfPolynomialReduced` gives the complete polynomial-weight refinement.
 -/
 
 namespace TaylorGalois.Reciprocal

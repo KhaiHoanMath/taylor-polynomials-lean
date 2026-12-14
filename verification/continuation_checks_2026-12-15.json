@@ -1,0 +1,306 @@
+{
+  "baseline_commit": "197c88e55cf20addd15d7287049d66d5913f9e2c",
+  "started_at": "2026-12-15T01:54:29.714899+08:00",
+  "complete": true,
+  "project_source_modules": 1552,
+  "source_digest_sha256": "9bc65505bdf67c8d69b30c21ddf6ee6c317d277cd01103ba3d373eb450989430",
+  "source_digest_format": "sorted relative path, NUL, SHA256 hex, LF; UTF-8",
+  "source_digest_files": "TaylorGalois/**/*.lean, TaylorGalois.lean, verification/{Audit,Statements,Examples}.lean, lean-toolchain, lakefile.toml, lake-manifest.json",
+  "source_digest_file_count": 1559,
+  "runtime_note": "Pinned Lean and dependency cache; shared resource guard permits two ordinary -j4 -M4200 compilers or one exclusive -j1 -M8500 compiler. No proof source or build trace is synthesized by the guard.",
+  "gates": [
+    {
+      "name": "imports",
+      "command": [
+        "python3",
+        "verification/check_imports.py"
+      ],
+      "started_at": "2026-12-15T01:54:29.824770+08:00",
+      "finished_at": "2026-12-15T01:54:30.020932+08:00",
+      "exit_code": 0,
+      "sources_unchanged": true,
+      "log_sha256": "dca7ef41deae601e2f35939bd9ab07ca5fca701d4821fcb98172d7e0b3980551",
+      "output": "All 1552 project source modules are included exactly once.\n"
+    },
+    {
+      "name": "analytic_sources",
+      "command": [
+        "python3",
+        "verification/check_analytic_sources.py"
+      ],
+      "started_at": "2026-12-15T01:54:30.109300+08:00",
+      "finished_at": "2026-12-15T01:54:30.414459+08:00",
+      "exit_code": 0,
+      "sources_unchanged": true,
+      "log_sha256": "74c20f683989df223b5520a01d247fcf48be530ba319cfbe6c9d1f91ea63a405",
+      "output": "Verified 754 analytic source files at 4 pinned repository revisions.\n"
+    },
+    {
+      "name": "local_different",
+      "command": [
+        "python3",
+        "verification/check_local_different.py"
+      ],
+      "started_at": "2026-12-15T01:54:30.541214+08:00",
+      "finished_at": "2026-12-15T01:54:30.675084+08:00",
+      "exit_code": 0,
+      "sources_unchanged": true,
+      "log_sha256": "9e21f16e138b449057816042681aaf32bb924408ac8094a637c71dcc1a5f7528",
+      "output": "Verified 8 adapted local-different source files and their attribution records.\n"
+    },
+    {
+      "name": "odlyzko",
+      "command": [
+        "python3",
+        "verification/check_odlyzko.py"
+      ],
+      "started_at": "2026-12-15T01:54:30.769124+08:00",
+      "finished_at": "2026-12-15T01:54:30.939690+08:00",
+      "exit_code": 0,
+      "sources_unchanged": true,
+      "log_sha256": "52e67892490d6e750d35336ae42199e99e8e7b2e6577e4ff1ad398ed5a01737d",
+      "output": "Verified all 208 adapted Poitou--Odlyzko source files, their reconstructed upstream hashes, patch and license.\n"
+    },
+    {
+      "name": "mahler",
+      "command": [
+        "python3",
+        "verification/check_odlyzko_poonen.py"
+      ],
+      "started_at": "2026-12-15T01:54:31.028324+08:00",
+      "finished_at": "2026-12-15T01:54:31.171201+08:00",
+      "exit_code": 0,
+      "sources_unchanged": true,
+      "log_sha256": "76273fe246f642eb5703489de0fc1f9fbec3232426a00e7bb47f97da9b8a2217",
+      "output": "Verified 57 adapted Mahler source files, exact reconstructed upstream bytes and Git blobs, compatibility patch, and license.\n"
+    },
+    {
+      "name": "sylvester_schur",
+      "command": [
+        "python3",
+        "verification/check_sylvester_schur.py"
+      ],
+      "started_at": "2026-12-15T01:54:31.258539+08:00",
+      "finished_at": "2026-12-15T01:54:31.431127+08:00",
+      "exit_code": 0,
+      "sources_unchanged": true,
+      "log_sha256": "41f905bf8cfae8eee58569ee30006cf9c00f993ffa93d6e9b35895233a27c41f",
+      "output": "Verified 11 adapted Sylvester-Schur sources, exact reconstructed upstream bytes and Git blobs, compatibility patch, and Apache-2.0 license.\n"
+    },
+    {
+      "name": "schur_exponential",
+      "command": [
+        "python3",
+        "verification/check_schur_exponential.py"
+      ],
+      "started_at": "2026-12-15T01:54:31.527292+08:00",
+      "finished_at": "2026-12-15T01:54:31.667722+08:00",
+      "exit_code": 0,
+      "sources_unchanged": true,
+      "log_sha256": "7edaa969e49a74dcb711417f0b560b35ebc6e88089d337a56bdf4f5276395cd8",
+      "output": "Verified 10 adapted Schur exponential modules, exact reconstructed upstream source and Git blob, compatibility patch, and Apache-2.0 license.\n"
+    },
+    {
+      "name": "nagura",
+      "command": [
+        "python3",
+        "verification/check_nagura.py"
+      ],
+      "started_at": "2026-12-15T01:54:31.764936+08:00",
+      "finished_at": "2026-12-15T01:54:31.913734+08:00",
+      "exit_code": 0,
+      "sources_unchanged": true,
+      "log_sha256": "a9ac72c7cbce19a41898918f5de830a6b481672afd52b37803a98e35392fe59d",
+      "output": "Verified the adapted Nagura source, exact reconstructed upstream bytes and Git blob, compatibility patch, Apache-2.0 license, and upstream notice.\n"
+    },
+    {
+      "name": "hensel",
+      "command": [
+        "python3",
+        "verification/check_shift_hensel.py"
+      ],
+      "started_at": "2026-12-15T01:54:32.012771+08:00",
+      "finished_at": "2026-12-15T01:54:32.147849+08:00",
+      "exit_code": 0,
+      "sources_unchanged": true,
+      "log_sha256": "58f8f0ad164dbb11aae935373c659209023ba352ebb6630c551662b2afcd3d37",
+      "output": "Verified one adapted Hensel module, three exact reconstructed upstream sources and Git blobs, compatibility patch, and Apache-2.0 license.\n"
+    },
+    {
+      "name": "tables",
+      "command": [
+        "python3",
+        "verification/check_tables.py"
+      ],
+      "started_at": "2026-12-15T01:54:32.231800+08:00",
+      "finished_at": "2026-12-15T01:54:34.905907+08:00",
+      "exit_code": 0,
+      "sources_unchanged": true,
+      "log_sha256": "7bb9f6600a6d43b5dd7524cd8ad4e634fcf328c4cc45eb6d7af204d3f4634863",
+      "output": "28 central full-cycle witnesses checked by polynomial gcd.\n2,000 mod-3 and 600 mod-5 quotient tests and the two tail bounds passed.\n60 Catalan squarefree reduction checks passed.\n25 Catalan packets cover degrees 33 through 17325.\nFour exact discriminants and all listed inertia primes passed.\nBoth degree-six factorizations have type (1, 2, 3).\nThe degree-ten reciprocal has type (1, 2, 7) modulo 29.\n"
+    },
+    {
+      "name": "uniform_fourier",
+      "command": [
+        "python3",
+        "verification/generate_uniform_witnesses.py"
+      ],
+      "started_at": "2026-12-15T01:54:34.994731+08:00",
+      "finished_at": "2026-12-15T01:54:35.300048+08:00",
+      "exit_code": 0,
+      "sources_unchanged": true,
+      "log_sha256": "eb58d39960e9acefcac7de5e5bff4b75a874dec67ae48d951e2bbe4d2fc4dee2",
+      "output": "Wrote 210 packed radius rows; the generated bounds are independently certified by Lean.\n"
+    },
+    {
+      "name": "half_blocks",
+      "command": [
+        "python3",
+        "verification/generate_half_blocks.py"
+      ],
+      "started_at": "2026-12-15T01:54:35.388117+08:00",
+      "finished_at": "2026-12-15T01:54:35.781885+08:00",
+      "exit_code": 0,
+      "sources_unchanged": true,
+      "log_sha256": "28bf8ec0b4dc6eaab6f5450c094b0f359a6051303728299aa1a41ee6b8ac53ef",
+      "output": "Generated 73 blocks, 10540 smooth prime pairs, 14 chunks.\n"
+    },
+    {
+      "name": "half_twins",
+      "command": [
+        "python3",
+        "verification/generate_half_twins.py",
+        "--check"
+      ],
+      "started_at": "2026-12-15T01:54:35.878904+08:00",
+      "finished_at": "2026-12-15T01:54:36.294877+08:00",
+      "exit_code": 0,
+      "sources_unchanged": true,
+      "log_sha256": "77c787e03f9b3e9ad13b5c29ac690ec620e29a86ac5b9d05c9300e749576a45e",
+      "output": "Verified 92 certificate modules and cover, 368 blocks.\n"
+    },
+    {
+      "name": "high_kernels",
+      "command": [
+        "python3",
+        "scripts/generate_half_high_kernel_certificates.py",
+        "--check"
+      ],
+      "started_at": "2026-12-15T01:54:36.385420+08:00",
+      "finished_at": "2026-12-15T01:54:36.950991+08:00",
+      "exit_code": 0,
+      "sources_unchanged": true,
+      "log_sha256": "bbe05a45f77293a01d685c23facfd1afd9171ebad7fbec546d3876862cdeff9f",
+      "output": "Verified exact data and checked 52 Lean files.\n"
+    },
+    {
+      "name": "factorial_prime_parts",
+      "command": [
+        "python3",
+        "verification/generate_factorial_prime_parts.py"
+      ],
+      "started_at": "2026-12-15T01:54:37.065689+08:00",
+      "finished_at": "2026-12-15T01:54:37.352515+08:00",
+      "exit_code": 0,
+      "sources_unchanged": true,
+      "log_sha256": "429b298038158af4cb34371b654a2bcbc348257dd8bb7b7ec6e3becfd0dad1fd",
+      "output": "PASS: 3076 rows, 4214 interval certificates, 5723 prime-power witnesses\nSHA256 35f20dd04f9dd9ce91f4f79826db692f9476634d08105db45f84b7db7421181c\n"
+    },
+    {
+      "name": "shifted_prime_parts",
+      "command": [
+        "python3",
+        "verification/generate_factorial_shifted_prime_parts.py"
+      ],
+      "started_at": "2026-12-15T01:54:37.474994+08:00",
+      "finished_at": "2026-12-15T01:54:37.750212+08:00",
+      "exit_code": 0,
+      "sources_unchanged": true,
+      "log_sha256": "6d0ec6c5f8ba00bb7741bbe3cdf74f07697761b7686831d1916a7236ad181f39",
+      "output": "PASS: 3076 rows, 3464 interval certificates, 3925 prime-power witnesses\nSHA256 9ae1f85f72aa9340691e6f3bc4cc86ff93ecdda7a55a526c0570e74ef7e06b81\n"
+    },
+    {
+      "name": "build",
+      "command": [
+        "lake",
+        "build"
+      ],
+      "started_at": "2026-12-15T01:54:37.854850+08:00",
+      "finished_at": "2026-12-15T02:06:39.498660+08:00",
+      "exit_code": 0,
+      "sources_unchanged": true,
+      "log_sha256": "44804cb2fad30381f3d7da34fe587b51ce81c397357a7aadf855c37ea189bb31"
+    },
+    {
+      "name": "axioms",
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "verification/Audit.lean"
+      ],
+      "started_at": "2026-12-15T02:06:39.623478+08:00",
+      "finished_at": "2026-12-15T02:06:52.073311+08:00",
+      "exit_code": 0,
+      "sources_unchanged": true,
+      "log_sha256": "c53120b99343082dfc58b5d2dd6c66f0a65211c79db5458f2bccd9d09dace0c4",
+      "output": "Checked 167597 declarations, including 163790 theorem declarations, in 1553 modules.\nTransitive axioms [Quot.sound, Classical.choice, propext]\n"
+    },
+    {
+      "name": "statements",
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "verification/Statements.lean"
+      ],
+      "started_at": "2026-12-15T02:06:52.162512+08:00",
+      "finished_at": "2026-12-15T02:07:03.590667+08:00",
+      "exit_code": 0,
+      "sources_unchanged": true,
+      "log_sha256": "a25dc22240016fab1ce77baf448af3eb2717ae39c747f74e8425569c01698312"
+    },
+    {
+      "name": "examples",
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "verification/Examples.lean"
+      ],
+      "started_at": "2026-12-15T02:07:03.685863+08:00",
+      "finished_at": "2026-12-15T02:07:10.848648+08:00",
+      "exit_code": 0,
+      "sources_unchanged": true,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "whitespace",
+      "command": [
+        "git",
+        "diff",
+        "--check",
+        "HEAD"
+      ],
+      "started_at": "2026-12-15T02:07:10.934752+08:00",
+      "finished_at": "2026-12-15T02:07:11.043621+08:00",
+      "exit_code": 0,
+      "sources_unchanged": true,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output": ""
+    }
+  ],
+  "baseline_project_source_modules": 1407,
+  "added_project_modules": 145,
+  "build_jobs": 6837,
+  "audited_declarations": 167597,
+  "audited_theorem_declarations": 163790,
+  "audited_modules": 1553,
+  "transitive_axioms": [
+    "Quot.sound",
+    "Classical.choice",
+    "propext"
+  ],
+  "finished_at": "2026-12-15T02:07:11.044088+08:00",
+  "module_count_method": "Only .lean files below TaylorGalois/; excludes bundled licenses."
+}

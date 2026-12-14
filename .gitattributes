@@ -9,3 +9,7 @@ verification/odlyzko/*.patch -whitespace
 verification/odlyzko_poonen/*.patch -whitespace
 verification/sylvester_schur/*.patch -whitespace
 verification/schur_exponential/*.patch -whitespace
+# Retain the Nagura upstream EOF layout and required patch context spaces.
+TaylorGalois/FactorialNagura.lean whitespace=-blank-at-eof
+verification/nagura/*.patch -whitespace
+verification/shift_hensel/*.patch -whitespace
