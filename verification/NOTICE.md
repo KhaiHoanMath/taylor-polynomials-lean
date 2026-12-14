@@ -105,7 +105,7 @@ bound is now proved in [RandomGaloisProbability](../TaylorGalois/RandomGaloisPro
 [BOUNDED_ALPHABET_COMPLETE](BOUNDED_ALPHABET_COMPLETE.md) records the complete
 partition-anatomy and primitive-group proof.
 
-[AlphabetMain](../TaylorGalois/AlphabetMain.lean) gives the reusable `FourPrimeEstimate` interface for the one-degree estimate of L. Bary-Soroker, D. Koukoulopoulos and G. Kozma, *Irreducibility of random polynomials: general measures*, Invent. Math. **233** (2023), 1041–1120, [arXiv:2007.14567](https://arxiv.org/abs/2007.14567), Theorem 8 and (2.9). The interface now has a project proof in `RandomGaloisProbability.fourPrimeEstimate`; [AlphabetComplete](../TaylorGalois/AlphabetComplete.lean) assembles its unconditional consequences.
+[AlphabetMain](../TaylorGalois/AlphabetMain.lean) gives the reusable `FourPrimeEstimate` interface for the one-degree estimate of L. Bary-Soroker, D. Koukoulopoulos and G. Kozma, *Irreducibility of random polynomials: general measures*, Invent. Math. **233** (2023), 1041–1120, [arXiv:2007.14567](https://arxiv.org/abs/2007.14567), Theorem 8 and (2.9). The interface now has a project proof in `RandomPolynomial.fourPrimeEstimate`; [AlphabetComplete](../TaylorGalois/AlphabetComplete.lean) assembles its unconditional consequences.
 
 [ExtremalLog](../TaylorGalois/ExtremalLog.lean) retains its earlier conditional interfaces for reuse. Their prime-supply inputs have proofs in [UniformAP](../TaylorGalois/UniformAP.lean). [AlphabetUniform](../TaylorGalois/AlphabetUniform.lean) proves the uniform-law Fourier condition, and [AlphabetComplete](../TaylorGalois/AlphabetComplete.lean) supplies the probability conclusion from the proved four-prime estimate.
 
