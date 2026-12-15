@@ -86,6 +86,33 @@ The December proof keeps the factor $|d|^{-1/2}$ in the number of degrees repres
 
 [The sharp local count](../TaylorGalois/SieveSharpLocal.lean) and [globalization](../TaylorGalois/CountFieldSieveGlobal.lean) now yield $O(\sqrt X)$. [`Reciprocal.theorem_B_sharp`](../TaylorGalois/SieveSharpMain.lean) assembles classification, the integer and real sharp counts, and limiting frequencies. Its constants are quantified before the entire multiplier array. No Brun–Titchmarsh or Siegel–Walfisz estimate is assumed in this formal proof of the sharp count.
 
+### The numerical allowance for failed witness primes
+
+The manuscript also permits at most $\kappa n/(100\varphi(Q)\log n)$
+coefficient failures among primes in its progression inside
+$(6\kappa n,7\kappa n]$, where
+$\kappa=b/(8c)$ and $c$ is the manuscript's scale. The unconditional
+eventual conclusion is proved in [SliceMain](../TaylorGalois/SliceMain.lean).
+[NumericalLossTheta](../TaylorGalois/NumericalLossTheta.lean) now proves the
+complete deduction at the original $Q/5$ threshold from two explicitly
+stated theta estimates at the endpoints of this wider interval.
+
+The [coefficient-two interval sieve](../TaylorGalois/SharpBrunTitchmarsh/Interval.lean)
+is proved for interval-length/modulus ratio at least 15,000, and the
+threshold guarantees this ratio in every application. The proof supplies
+all upper losses, converts the two actual prime sums into a packet count
+greater than four fifths of the main term, and constructs the short-cycle
+and block witnesses for the actual reciprocal row. The short-cycle test
+uses the same packet lower bound and the proved bottom-eighth upper bound;
+it needs no second distribution estimate.
+
+The remaining analytic input is the explicit BMOR progression theta
+estimate. Its piecewise applicability domain is proved, but the estimate
+itself is still an argument of the final implication. Thus the original
+numerical prime-loss onset remains conditional. The
+[deduction guide](NUMERICAL_LOSS_THETA.md) records the exact hypotheses;
+the five main theorems described in this guide remain unconditional.
+
 ### Half-integral sections
 
 The [uniform half-integral proposition](../TaylorGalois/InertiaHalfUniform.lean) uses $p$-adic units for all primes $p>n$ and only requires $n\ge R_F$. Irreducibility holds in all these degrees. The alternating containment statement excludes degree six. For the unweighted row, [a separate argument](../TaylorGalois/InertiaHalf.lean) covers that case as well.

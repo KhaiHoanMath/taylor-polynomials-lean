@@ -11,6 +11,18 @@ limits and exact decisions, and a numbered-program computability development.
 The [whole-manuscript scope audit](MANUSCRIPT_SCOPE.md) records the exact
 remaining arithmetic, Galois-probability and encoding boundaries.
 
+The 15 December continuation proves the coefficient-two interval sieve and
+the complete numerical prime-loss deduction from two explicit progression
+theta bounds, including their domain check, every upper loss, short cycles,
+block avoidance and the actual Galois group. The theta bounds themselves
+remain unproved. It also proves the second Mittag–Leffler family's original
+group cutoff in degrees below 220,014,742 for every step `m≥3` and for
+`m=2` outside the manuscript's exceptional set, with the stated row
+hypotheses. The unbounded Dusart tail remains
+outside the already complete steps `2,3,4,6,12`. See
+[NUMERICAL_LOSS_THETA](NUMERICAL_LOSS_THETA.md) and
+[FACTORIAL_SHARP_FINITE](FACTORIAL_SHARP_FINITE.md).
+
 ## Verification and scope
 
 Every source module under `TaylorGalois/` is imported by [TaylorGalois.lean](../TaylorGalois.lean). [check_imports.py](check_imports.py) enforces this before the build, preventing unimported draft files from escaping the audit. [Audit.lean](Audit.lean) checks transitive axioms for every project declaration, including private and generated declarations. It allows only `propext`, `Classical.choice`, and `Quot.sound`.
@@ -191,6 +203,17 @@ $$
 
 [SliceMain](../TaylorGalois/SliceMain.lean) proves the manuscript's numerical allowance `bn/(800*c*phi(Q)*log n)` in a selected reduced progression, together with the required congruence conditions. Its conclusion is eventual. The construction of a valid residue is also formalized.
 
+[NumericalLossTheta](../TaylorGalois/NumericalLossTheta.lean) now proves the
+full deduction at the original threshold from two displayed bounds on the
+actual progression theta sums. The coefficient-two interval sieve, all
+discarded-set upper bounds, the conversion to a lower packet count, the
+short-cycle and block witnesses, and the number-field Galois conclusion are
+proved. The sole remaining distribution input is the BMOR theta estimate;
+its exact applicability domain is checked. The unconditional eventual
+result above does not require that explicit estimate. See
+[NUMERICAL_LOSS_THETA](NUMERICAL_LOSS_THETA.md) for the hypotheses and
+[NUMERICAL_LOSS_SIEVE](NUMERICAL_LOSS_SIEVE.md) for the upper bounds.
+
 ### Effective scope
 
 [PrimeSupplyBudgetPolynomialTail](../TaylorGalois/PrimeSupplyBudgetPolynomialTail.lean) proves `group_at_appendix_bound` over every number field `F`, for every reduced parameter `a/b` with `a ∈ ℤ`, `b ≥ 2` and `gcd(|a|,b)=1`. Let `A` be an integer polynomial of degree `d`, let `D > 0`, `J` and `r` be natural numbers, and let every rational coefficient `u_i` be nonzero. The `HasTail` hypothesis is the equality
@@ -259,8 +282,9 @@ the sharper elementary estimates start at `10^6` and overlap the finite
 proof through 1,036,784. The arbitrary positive-margin row gap is now
 closed as well. [HalfHighLoss](../TaylorGalois/HalfHighLoss.lean) proves
 a separate explicit logarithmic prime-loss allowance in the full upper
-window from `2^80`. The original numerical prime-loss theorem in
-`SliceMain` has a narrower interval and still lacks its specified onset.
+window from `2^80`. The manuscript's narrower-window allowance has the
+complete conditional deduction described above; the explicit BMOR estimate
+remains necessary to make its specified onset unconditional.
 
 ## 5. Bounded positive coefficients
 
@@ -783,8 +807,14 @@ The first family now has its original exact cutoff
 rational irreducibility outside its original exceptional set, and
 the exceptions are removed altogether for `m≥3`. Its exact group
 cutoff is proved for `m=2,3`; a residue-prime argument gives the
-stronger threshold `max(50,2B,B_F)` for `m=4,6,12`. The general-step
-second-family numerical group onset remains.
+stronger threshold `max(50,2B,B_F)` for `m=4,6,12`.
+[FactorialSharpFinite](../TaylorGalois/FactorialSharpFinite.lean) now proves
+the original group cutoff in degrees `n<220014742` for every `m≥3` and
+for `m=2` outside the manuscript's exceptional set. Its finite Dusart
+prime-interval input is unconditional.
+The range `n≥220014742` still needs the unbounded analytic tail for
+steps outside `2,3,4,6,12`. [FACTORIAL_SHARP_FINITE](FACTORIAL_SHARP_FINITE.md)
+describes the finite range and its exact endpoints.
 [FACTORIAL_SHARP_CUTOFFS](FACTORIAL_SHARP_CUTOFFS.md) records the
 quantifiers, finite certificates and exact remaining prime estimate.
 

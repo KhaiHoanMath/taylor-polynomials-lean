@@ -329,3 +329,24 @@ example (b : Alphabet.Block 26) :
   (Alphabet.proposition_2_13_unconditional (by decide) b ℚ).2
 
 end ClosedAlphabetChecks
+
+namespace ExplicitContinuationChecks
+open TaylorGalois
+
+-- The finite ladder applies at a real midpoint of an odd degree.
+example : ∃ p : ℕ, p.Prime ∧ (179387 : ℝ) / 2 < p ∧
+    (p : ℝ) ≤ ((179387 : ℝ) / 2) *
+      (1 + 1 / (Real.log ((179387 : ℝ) / 2)) ^ 3) :=
+  Primes.DusartFinite.exists_prime_mul ((179387 : ℝ) / 2) (by norm_num) (by norm_num)
+
+-- A step beyond the earlier small-step classification, with arbitrary
+-- bounded coefficient rows, and no exceptional-set or prime-supply premise.
+example (b : ℕ → ℤ) (hb : Mittag.Bounded 500000 b) :
+    Irreducible (Mittag.sectionPoly 997 1 1000000 b) := by
+  have hF : Factorial.baseBound ℚ ≤ 1000000 := by
+    unfold Factorial.baseBound
+    exact (Nat.min_le_left _ _).trans (by norm_num)
+  exact (Mittag.second_bounded_classification_one_million ℚ hb
+    (by decide : 3 ≤ 997) (by decide) (by decide) hF).1
+
+end ExplicitContinuationChecks

@@ -63,6 +63,10 @@ jobs:
         run: python3 verification/check_nagura.py
       - name: Verify the adapted coprime Hensel lifting proof
         run: python3 verification/check_shift_hensel.py
+      - name: Verify the finite Dusart prime ladder
+        run: python3 verification/dusart_finite/check.py
+      - name: Verify the adapted weighted large sieve
+        run: python3 verification/check_atlas_bt.py
       - name: Check the general local-different proof
         run: lake build TaylorGalois.LocalDifferent.Generic
       - name: Check the entire library

@@ -3,8 +3,14 @@
 **Status.** The manuscript's numerical allowance, eventual group conclusions,
 square-root exceptional count, and limiting frequencies are formalized. The
 assertion that the group conclusions hold from the manuscript's specified
-starting degree remains unfinished. This note records that boundary; it does
-not claim a new prime estimate or a completed explicit-onset proof.
+starting degree remains unfinished. The coefficient-two progression upper
+estimate and both block-loss budgets are now proved at the required onset;
+[NUMERICAL_LOSS_SIEVE](NUMERICAL_LOSS_SIEVE.md) records their exact statements.
+The short-cycle supply and final Galois assembly are now proved from two
+explicit endpoint theta estimates; their exact applicability domain is also
+proved. The progression theta estimate itself is the remaining formalization
+input. [NUMERICAL_LOSS_THETA](NUMERICAL_LOSS_THETA.md) exposes the actual
+finite sums and the complete conditional deduction.
 
 ## Exact target
 
@@ -106,7 +112,7 @@ This closes an explicit full-window variant. The manuscript's narrower
 interval, progression classes, allowance and exact starting degree
 remain as specified above; this new theorem does not imply them.
 
-## Two missing explicit estimates
+## Explicit analytic inputs and their status
 
 The manuscript's appendix uses the following inputs, for a reduced residue
 `ρ` modulo `Q`.
@@ -120,7 +126,8 @@ The manuscript's appendix uses the following inputs, for a reduced residue
    `x₀(Q) = exp(0.03 sqrt(Q) (log Q)³)` otherwise. The primary source is
    [Bennett–Martin–O'Bryant–Rechnitzer, Theorem 1.2 and (1.10)–(1.12)](https://personal.math.ubc.ca/~andrewr/pubs/EBPAP.pdf).
 
-2. **The interval Brun–Titchmarsh bound with coefficient two.** For
+2. **The interval Brun–Titchmarsh bound with coefficient two — now proved
+   in the required range.** For
    `n = mr`, `2 ≤ m ≤ r`, and a prime `ℓ ≥ 5` dividing `m`, after the
    coprimality reductions the unwanted primes occupy one reduced class
    modulo `Qℓ`. The required bound is
@@ -130,14 +137,23 @@ The manuscript's appendix uses the following inputs, for a reduced residue
    \]
    The manuscript cites Montgomery–Vaughan, Theorem 2, equation (1.10).
 
-No sufficient versions of these two estimates were located in the checked
-dependency closure. The pinned PNTAnd module
+The first estimate remains unproved in the checked dependency closure.
+For the second, the new
+[interval theorem](../TaylorGalois/SharpBrunTitchmarsh/Interval.lean) proves
+the exact coefficient-two upper bound whenever `y/q≥15000`. At the original
+onset, `NumericalLoss.block_interval_ratio` proves this condition for
+`y=κn`, `q=Qℓ`, and `ℓ≤sqrt(n)`. The application to actual index-divisibility
+sets is `NumericalLoss.index_divisor_loss_at_threshold`. Its coprimality
+and lifted-congruence conditions are proved from the indices.
+
+The weighted large-sieve proof is adapted from the pinned
+[Atlas source](atlas_bt/SOURCE.md); the arbitrary-real-interval translation
+and the numerical application are local proofs. The earlier pinned PNTAnd module
 [`BrunTitchmarsh.lean`](https://github.com/kimihiro64/PrimeNumberTheoremAnd/blob/0f15a38c619298b5cd786d39a84dd4bb8997324c/PrimeNumberTheoremAnd/BrunTitchmarsh.lean)
 proves `primesBetween_le`, an explicit bound
 `2y/log z + 6z(1+log z)³` for all primes in an interval. It does not supply
-the progression estimate above. Its Selberg infrastructure may support
-further work, but the required theorem is not already established by that
-endpoint.
+the progression estimate above. The new weighted-sieve proof supplies the
+required upper estimate independently of that older endpoint.
 
 ## Why the existing packet needs a different explicit argument
 
@@ -149,11 +165,15 @@ Subtraction of two BMOR bounds incurs this ratio. Under only
 exceed its main term. Substituting BMOR into `Slice.Profile.total` therefore does not
 recover the claimed onset.
 
-A future explicit proof should use the wider manuscript interval. Its
+The explicit proof must use the wider manuscript interval. Its
 appendix establishes total supply `> 4T/5`, smaller-factor loss `< 2T/3`,
-and larger-factor loss `< T/100`, where `T = W/(φ(Q) log n)`. This leaves
-`> T/10` block witnesses; a separate shorter interval leaves the same
-surplus for the short cycle. Coefficient failures cost only `T/100`.
-Once these estimates are formalized, the existing inertia and Galois bridges
-can consume the surviving witnesses. The current eventual `Slice` proof
-can continue to supply the exceptional-count and frequency conclusions.
+and larger-factor loss `< T/100`, where `T = W/(φ(Q) log n)`. The latter
+two bounds are now proved in Lean. Together with the displayed supply hypothesis they leave `> T/10` block
+witnesses. The new short-cycle argument discards the bottom eighth of this
+same wide interval using the sharp upper sieve; it needs no separate
+narrow-interval lower estimate. Coefficient failures cost at most `T/100`.
+The exact endpoint-to-count conversion and the complete inertia/Galois
+assembly are now proved in [NumericalLossTheta](../TaylorGalois/NumericalLossTheta.lean).
+Its remaining theta estimates are explicit theorem arguments. The current
+eventual `Slice` proof continues to supply the unconditional exceptional-count
+and frequency conclusions.

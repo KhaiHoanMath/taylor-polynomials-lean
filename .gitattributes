@@ -13,3 +13,9 @@ verification/schur_exponential/*.patch -whitespace
 TaylorGalois/FactorialNagura.lean whitespace=-blank-at-eof
 verification/nagura/*.patch -whitespace
 verification/shift_hensel/*.patch -whitespace
+# Retain the Atlas source EOF layout and exact reversible patch contexts.
+TaylorGalois/SharpBrunTitchmarsh/*.lean whitespace=-blank-at-eof
+verification/atlas_bt/*.patch -whitespace
+# Preserve the finite Dusart source license and reversible patch contexts.
+verification/dusart_finite/LICENSE whitespace=-blank-at-eof
+verification/dusart_finite/*.patch -whitespace

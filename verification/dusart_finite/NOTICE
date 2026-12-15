@@ -1,0 +1,19 @@
+Dusart finite prime interval adaptation
+
+The files in TaylorGalois/DusartFinite/ are adapted from teorth/IEANTN,
+pull request #415, revision 76d46d717cc0b32ce3f303d683d663336e384e40.
+
+Copyright (c) 2026 IEANTN contributors. All rights reserved.
+Original authors:
+  Joshua Pinckard: Pocklington verifier and sixteen finite prime-ladder shards.
+  Terence Tao: the HasPrimeInInterval vocabulary.
+Released under the Apache License, Version 2.0; see LICENSE in this directory.
+
+The original author headers and namespaces are retained. Local changes are
+recorded completely by port.patch and provenance.json. The local wrapper
+TaylorGalois/DusartFinite.lean joins the certified finite intervals and exports
+both additive and multiplicative forms of their conclusion.
+
+The mathematical prime-interval estimate is due to Pierre Dusart. This
+adaptation imports only the unconditional finite range, not the upstream
+conditional analytic tail or the three analytic hypotheses of its final theorem.

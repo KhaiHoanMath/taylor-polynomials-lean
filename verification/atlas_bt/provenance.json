@@ -1,0 +1,48 @@
+{
+  "repository": "facebookresearch/atlas-lean",
+  "revision": "2e04be24f8f987230120bb39cf7448a51cb2217a",
+  "mapping": {
+    "TaylorGalois/SharpBrunTitchmarsh/LogInequalities.lean": "MathlibExt/Analysis/SpecialFunctions/Log/Inequalities.lean",
+    "TaylorGalois/SharpBrunTitchmarsh/WeightedHilbert.lean": "MathlibExt/NumberTheory/PrimeCounting/WeightedHilbert.lean",
+    "TaylorGalois/SharpBrunTitchmarsh/WeightedLargeSieve.lean": "MathlibExt/NumberTheory/PrimeCounting/WeightedLargeSieve.lean",
+    "TaylorGalois/SharpBrunTitchmarsh/ArithmeticLargeSieve.lean": "MathlibExt/NumberTheory/PrimeCounting/ArithmeticLargeSieve.lean",
+    "TaylorGalois/SharpBrunTitchmarsh/SquarefreeTotient.lean": "MathlibExt/NumberTheory/PrimeCounting/SquarefreeTotient.lean",
+    "TaylorGalois/SharpBrunTitchmarsh/SquarefreeTotientWeighted.lean": "MathlibExt/NumberTheory/PrimeCounting/SquarefreeTotientWeighted.lean",
+    "TaylorGalois/SharpBrunTitchmarsh/NumericalDenominator.lean": "MathlibExt/NumberTheory/PrimeCounting/BrunTitchmarsh.lean"
+  },
+  "adapted_sources": {
+    "TaylorGalois/SharpBrunTitchmarsh/LogInequalities.lean": "958230bb5f553db87dcc9c0d405cfd82778444049c26551a8caaf6f45e55a8ee",
+    "TaylorGalois/SharpBrunTitchmarsh/WeightedHilbert.lean": "8b6ea38719478e1f502c1982be4cd2d4e713e13535d239dd7c7141b46812813d",
+    "TaylorGalois/SharpBrunTitchmarsh/WeightedLargeSieve.lean": "6e06f6a889c0496606a9e2560c00787f6b21380eed75684f86909ab2fe46e846",
+    "TaylorGalois/SharpBrunTitchmarsh/ArithmeticLargeSieve.lean": "51f71522889181bcfc648c36d70590a3b0a14ff526998307af6591f2639634c6",
+    "TaylorGalois/SharpBrunTitchmarsh/SquarefreeTotient.lean": "ffaf42f9c4eb22c34c14c405b323fe497397974f5a7c65a0380537314dd6bad0",
+    "TaylorGalois/SharpBrunTitchmarsh/SquarefreeTotientWeighted.lean": "01a7ecf597299f1d7f2eb1bb91bef9bd562f299449101f8ad54df324f596efe7",
+    "TaylorGalois/SharpBrunTitchmarsh/NumericalDenominator.lean": "4923ad694aa0ba8d30cc703f29826e436ea185673c3361e2e7fc4adcdfc79cfa"
+  },
+  "upstream_sources": {
+    "MathlibExt/Analysis/SpecialFunctions/Log/Inequalities.lean": "725081a91c08f29f8d1d90b6fb21f904253555a5e633198f3918046b56149628",
+    "MathlibExt/NumberTheory/PrimeCounting/WeightedHilbert.lean": "bbfc8f96fa9810b1df154244af32d816d6edbb67d1592b7d242e5c53728ab27c",
+    "MathlibExt/NumberTheory/PrimeCounting/WeightedLargeSieve.lean": "e4fd71e80b4d8450cd26215228d96eea76afbcecdff3b8198b790e8969528088",
+    "MathlibExt/NumberTheory/PrimeCounting/ArithmeticLargeSieve.lean": "5ad57beed2c3fff298b2591a62191453030606e1f15dfd277888a9c5c4e4857d",
+    "MathlibExt/NumberTheory/PrimeCounting/SquarefreeTotient.lean": "8570f19d2fc560ff65e74b67a4388b07a2815b9b9ff1a9931e4b1de660e6227a",
+    "MathlibExt/NumberTheory/PrimeCounting/SquarefreeTotientWeighted.lean": "a7dcd150704ec777cd25227e51ea780448078142553c436bab77eb449151369a",
+    "MathlibExt/NumberTheory/PrimeCounting/BrunTitchmarsh.lean": "c01fecd1b3f7293236d4b43193d471b949e4263900cf1b14c2257a473d6fb6ee"
+  },
+  "upstream_git_blobs": {
+    "MathlibExt/Analysis/SpecialFunctions/Log/Inequalities.lean": "9cfc3a85d7d505b7326355767e2f95c8ede81d9c",
+    "MathlibExt/NumberTheory/PrimeCounting/WeightedHilbert.lean": "a071f9b39ccda309acdf7fc137bd0028d2e9e89f",
+    "MathlibExt/NumberTheory/PrimeCounting/WeightedLargeSieve.lean": "1702dcd86815f9ac90b9f407423c5e5d51fb0aae",
+    "MathlibExt/NumberTheory/PrimeCounting/ArithmeticLargeSieve.lean": "22203454267a783259057885899dc8d7ebe2fc77",
+    "MathlibExt/NumberTheory/PrimeCounting/SquarefreeTotient.lean": "e2d8986c6f66035c2f23bc78a48962f748f9aa68",
+    "MathlibExt/NumberTheory/PrimeCounting/SquarefreeTotientWeighted.lean": "4947918e6b456bc388b68f211ba90a4f99e111f0",
+    "MathlibExt/NumberTheory/PrimeCounting/BrunTitchmarsh.lean": "d11625cc61ad981aed1af1181d9c78f2186f2d22"
+  },
+  "attribution_files": {
+    "verification/atlas_bt/SOURCE.md": "ea29c8f9ec80481335c1bc33d1165007f08eb40a97039990f671a9634a0162b9",
+    "verification/atlas_bt/LICENSE": "fc78801eadec58b04e0d5cabe735eb6808e23f47b0cb92b89b55792019b54131",
+    "verification/atlas_bt/NOTICE": "5ddc972ab448857aa91b42e376b878fa452386e9f4ab472cb4d0b4c497592c41"
+  },
+  "patch_sha256": "04bd9ce175a8b5a0103a8868f1667ba5eb315545c3f8204493a614ecf2f4295a",
+  "license_git_blob": "010649b7a667d0a6ac6ae9ad56e45102a51a86dd",
+  "notice_git_blob": "2edadedc8d17dac05094066cb2078dc95f368e49"
+}

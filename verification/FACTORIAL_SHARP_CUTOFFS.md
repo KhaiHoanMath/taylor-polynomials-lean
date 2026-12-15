@@ -10,8 +10,11 @@ For steps at least three, the new irreducibility proof actually removes
 the exceptional set. In particular, the step-three Galois conclusion
 holds in every degree at its improved cutoff.
 
-The general second-family numerical Galois cutoff outside these five
-steps is still not proved. Its remaining input is stated explicitly below.
+The subsequent finite-ladder extension proves the original second-family
+cutoff for **every step through degree 220,014,741**; see
+[FACTORIAL_SHARP_FINITE](FACTORIAL_SHARP_FINITE.md). Outside the five listed
+steps, the unbounded numerical range remains unfinished. Its remaining
+analytic input is stated explicitly below.
 
 ## Polynomials and field bounds
 
@@ -63,6 +66,8 @@ All declarations below are in `TaylorGalois.Mittag`.
 | First family, every `m>0`, `n≥N₁` | Alternating containment over every stated number field | `first_bounded_alternating_sharp` |
 | First family, every `m>0`, `n≥N₁` | Rational and relative irreducibility, and exact alternating/symmetric discriminant tests | `first_bounded_classification_sharp` |
 | Second family, every `m≥2`, `n≥50`, `2B≤n`, `n∉𝓔ₘ,ᴮ` | Rational irreducibility | `second_bounded_irreducible_sharp` |
+| Second family, every `m≥2`, `N₂≤n<220014742`, `n∉𝓔ₘ,ᴮ` | Rational and relative irreducibility, alternating containment and exact discriminant classification | `second_bounded_classification_finite` |
+| Second family, every `m≥3`, `N₂≤n<220014742` | Same conclusions, with no exceptional-set hypothesis | `second_bounded_classification_finite_step_ge_three` |
 | Second family, every `m≥3`, `n≥50`, `2B≤n` | Rational irreducibility in every degree, with no exceptional-set premise | `second_bounded_irreducible_step_ge_three_sharp` |
 | Second family, `m=2,3`, `n≥N₂,small`, `n∉𝓔ₘ,ᴮ` | Alternating containment and exact discriminant classification over the number field | `second_bounded_alternating_small_step_sharp`, `second_bounded_classification_small_step_sharp` |
 | Second family, `m=3`, `n≥N₂,small` | The same conclusions in every degree, with no exceptional-set premise | `second_step_three_alternating_sharp`, `second_step_three_classification_sharp` |
@@ -241,16 +246,17 @@ twin primes; the twins appear only in the explicit finite range.
 
 ### Remaining general-step numerical input
 
-For steps `m≥2` outside `{2,3,4,6,12}`, the remaining manuscript target is
+The original all-step manuscript cutoff is
 
 \[
 N_2=\left\lceil\max\{179386,4m+1,2B,
 2\exp((2m)^{1/3}),B_F\}\right\rceil.
 \]
 
-The rational irreducibility part is now proved throughout this range,
-and in fact without exceptions for `m≥3`. The numerical Galois proof
-still needs a prime in the narrower interval
+The rational irreducibility part is proved throughout this range,
+and in fact without exceptions for `m≥3`. The numerical Galois conclusion
+is now also proved whenever `n<220014742`, using a prime in the narrower
+interval
 
 \[
 n/2<p\le(n/2)(1+1/(2m)).
@@ -258,24 +264,27 @@ n/2<p\le(n/2)(1+1/(2m)).
 
 The manuscript obtains it from Proposition 5.4 of
 [Dusart, *Explicit estimates of some functions over primes*](https://doi.org/10.1007/s11139-016-9839-4),
-namely `x<p≤x(1+1/log³x)` for `x≥89693`. The present development does not have
-an unconditional formal proof of that explicit onset. Nagura's wider
+namely `x<p≤x(1+1/log³x)` for `x≥89693`. The finite ladder in
+[DusartFinite](../TaylorGalois/DusartFinite.lean) proves this for every real
+`89693≤x<110007371`. The wrapper applies it at the real `x=n/2`, including
+odd degrees. The remaining analytic tail is `x≥110007371`; it is needed
+for the unbounded numerical range outside `{2,3,4,6,12}`. Nagura's wider
 interval is sufficient only for the stated small-step argument. The
 existing eventual prime supply continues to give the unconditional
 general-step frequency conclusions, without assigning them the displayed
 numerical starting degree.
 
 The exponential term in `N₂` ensures
-`log³(n/2)≥2m`. The desired narrower window would then give
+`log³(n/2)≥2m`. The narrower window gives
 
 \[
 (2m-1)p\le mn-\frac{n}{4m}<mn,
 \]
 
 which is the general contact-index inequality. The other Newton-edge
-conditions follow from `n≥50`, `n≥4m+1`, and `n≥2B`. Thus the missing
-quantitative prime estimate is precisely identified; it is not replaced
-by a nonconstructively chosen eventual threshold in the sharp theorem.
+conditions follow from `n≥50`, `n≥4m+1`, and `n≥2B`. These deductions are
+proved in `second_finite_prime_window`. The finite classification retains
+the original numerical cutoff, and visibly limits its upper degree range.
 
 The prime-window implication with sharp irreducibility is
 `second_bounded_alternating_of_prime_sharp`; for `m≥3`,

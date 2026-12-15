@@ -907,3 +907,122 @@ open TaylorGalois
 #print axioms Mittag.eventually_square_discriminant_pairs_sparse
 #print axioms Mittag.shifted_square_discriminant_zero_four_frequency_zero
 #print axioms Mittag.shifted_symmetric_frequencies
+
+-- Finite real Dusart input and exact interval progression sieve.
+#check Primes.DusartFinite.exists_prime
+#print axioms Primes.DusartFinite.exists_prime
+#check Primes.DusartFinite.exists_prime_mul
+#print axioms Primes.DusartFinite.exists_prime_mul
+#check Primes.SharpBrunTitchmarsh.linear_prime_card_bound
+#print axioms Primes.SharpBrunTitchmarsh.linear_prime_card_bound
+#check Primes.SharpBrunTitchmarsh.interval_progression_bound
+#print axioms Primes.SharpBrunTitchmarsh.interval_progression_bound
+
+-- Exact interval-ratio and larger-divisor numerical budgets.
+#check Primes.NumericalLoss.exp_half_ge_log_multiple
+#check Primes.NumericalLoss.sqrt_ge_log_multiple
+#check Primes.NumericalLoss.block_interval_ratio
+#check Primes.NumericalLoss.exp_half_ge_square_log
+#check Primes.NumericalLoss.sqrt_ge_square_log
+#check Primes.NumericalLoss.sqrt_card_budget
+#check Primes.NumericalLoss.card_of_divisible_indices
+#check Primes.NumericalLoss.large_index_divisor_bound
+#print axioms Primes.NumericalLoss.block_interval_ratio
+#print axioms Primes.NumericalLoss.sqrt_card_budget
+#print axioms Primes.NumericalLoss.card_of_divisible_indices
+#print axioms Primes.NumericalLoss.large_index_divisor_bound
+
+-- Exact second-family numerical cutoff on the certified real Dusart interval.
+#check Mittag.secondSharpCutoff
+#check Mittag.secondSharpCutoff_spec
+#check Mittag.second_finite_prime_window
+#check Mittag.second_bounded_alternating_finite
+#check Mittag.second_bounded_alternating_finite_step_ge_three
+#check Mittag.second_bounded_classification_finite
+#check Mittag.second_bounded_classification_finite_step_ge_three
+#check Mittag.secondSharpCutoff_le_one_million
+#check Mittag.second_bounded_classification_one_million
+#print axioms Mittag.second_finite_prime_window
+#print axioms Mittag.second_bounded_classification_finite
+#print axioms Mittag.second_bounded_classification_finite_step_ge_three
+#print axioms Mittag.second_bounded_classification_one_million
+
+-- Explicit logarithmic room for the coefficient-two progression sieve.
+#check Primes.NumericalLoss.exp_quarter_ge_log_multiple
+#check Primes.NumericalLoss.exp_sixth_ge_log_multiple
+#check Primes.NumericalLoss.block_log_ratio_small
+#check Primes.NumericalLoss.block_log_ratio_sqrt
+#check Primes.NumericalLoss.block_log_budget
+#check Primes.NumericalLoss.block_brun_titchmarsh_budget
+#print axioms Primes.NumericalLoss.block_log_budget
+#print axioms Primes.NumericalLoss.block_brun_titchmarsh_budget
+
+-- Actual discarded-prime counts at the exact manuscript threshold.
+#check Primes.NumericalLoss.threshold_log_bounds
+#check Primes.NumericalLoss.progression_prime_card_lt
+#check Primes.NumericalLoss.index_divisor_prime_card_lt
+#check Primes.NumericalLoss.index_divisor_loss_at_threshold
+#print axioms Primes.NumericalLoss.progression_prime_card_lt
+#print axioms Primes.NumericalLoss.index_divisor_prime_card_lt
+#print axioms Primes.NumericalLoss.index_divisor_loss_at_threshold
+
+
+-- Actual short-cycle and block witnesses from the visible packet lower bound.
+#check Primes.NumericalLoss.small_block_divisor_bound
+#check Primes.NumericalLoss.block_survivor_card
+#check Primes.NumericalLoss.exists_block_avoiding_prime
+#check Primes.NumericalLoss.eighth_interval_prime_card_lt
+#check Primes.NumericalLoss.bottom_eighth_prime_card_lt
+#check Primes.NumericalLoss.complement_divisor_card
+#check Primes.NumericalLoss.complement_divisor_loss
+#check Primes.NumericalLoss.short_survivor_card
+#check Primes.NumericalLoss.wide_index
+#check Primes.NumericalLoss.short_index
+#print axioms Primes.NumericalLoss.block_survivor_card
+#print axioms Primes.NumericalLoss.bottom_eighth_prime_card_lt
+#print axioms Primes.NumericalLoss.short_survivor_card
+#print axioms Primes.NumericalLoss.wide_index
+#print axioms Primes.NumericalLoss.short_index
+
+-- Actual theta sums, exact numerical deductions, and explicitly conditional groups.
+#check Primes.NumericalLoss.three_mul_totient_le
+#check Primes.NumericalLoss.log_le_two_twentyfifths
+#check Primes.NumericalLoss.theta_interval_logs
+#check Primes.NumericalLoss.card_gt_four_fifths_of_theta_bounds
+#check Primes.NumericalLoss.primePrefix
+#check Primes.NumericalLoss.theta
+#check Primes.NumericalLoss.intervalPacket
+#check Primes.NumericalLoss.intervalPacket_mass
+#check Primes.NumericalLoss.intervalPacket_card_of_theta_bounds
+#check Primes.NumericalLoss.widePacket
+#check Primes.NumericalLoss.theta_parameter_margins
+#check Primes.NumericalLoss.group_at_threshold_of_packet_lower_bound
+#check Primes.NumericalLoss.group_at_threshold_of_theta_bounds
+#check Primes.NumericalLoss.group_at_threshold_of_uniform_theta_bounds
+#print axioms Primes.NumericalLoss.three_mul_totient_le
+#print axioms Primes.NumericalLoss.intervalPacket_card_of_theta_bounds
+#print axioms Primes.NumericalLoss.group_at_threshold_of_packet_lower_bound
+#print axioms Primes.NumericalLoss.group_at_threshold_of_theta_bounds
+#print axioms Primes.NumericalLoss.group_at_threshold_of_uniform_theta_bounds
+
+
+-- Expand the concrete quantities that occur in the new theorem hypotheses.
+#print Primes.NumericalLoss.primePrefix
+#print Primes.NumericalLoss.theta
+#print Primes.NumericalLoss.intervalPacket
+#print Primes.NumericalLoss.widePacket
+#print Reciprocal.GoodWeights
+#print Mittag.secondSharpCutoff
+
+
+-- Exact applicability domain; the progression estimate itself is visible.
+#print Primes.NumericalLoss.bmorCutoff
+#check Primes.NumericalLoss.exp_half_ge_bmor_cubic
+#check Primes.NumericalLoss.bmor_exponent_le_fifth
+#check Primes.NumericalLoss.bmor_cutoff_le_exp_threshold
+#check Primes.NumericalLoss.bmor_wide_window_domain
+#check Primes.NumericalLoss.bmor_wide_window_domain_of_log_bounds
+#check Primes.NumericalLoss.group_at_threshold_of_progression_estimate
+#print axioms Primes.NumericalLoss.bmor_cutoff_le_exp_threshold
+#print axioms Primes.NumericalLoss.bmor_wide_window_domain_of_log_bounds
+#print axioms Primes.NumericalLoss.group_at_threshold_of_progression_estimate

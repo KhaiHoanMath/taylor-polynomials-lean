@@ -1,0 +1,1013 @@
+--- a/TaylorGalois/DusartFinite/Ladder01.lean
++++ b/TaylorGalois/DusartFinite/Ladder01.lean
+@@ -6 +6,3 @@
+-import Pocklington
++import TaylorGalois.DusartFinite.Pocklington
++
++set_option Elab.async false
+@@ -1746,0 +1749,51 @@
++private theorem c00_ok : checkLadderAux 89693 94343 c00 = true := by
++  decide +kernel
++
++private theorem c01_ok : checkLadderAux 94343 99277 c01 = true := by
++  decide +kernel
++
++private theorem c02_ok : checkLadderAux 99277 104297 c02 = true := by
++  decide +kernel
++
++private theorem c03_ok : checkLadderAux 104297 109321 c03 = true := by
++  decide +kernel
++
++private theorem c04_ok : checkLadderAux 109321 114743 c04 = true := by
++  decide +kernel
++
++private theorem c05_ok : checkLadderAux 114743 120577 c05 = true := by
++  decide +kernel
++
++private theorem c06_ok : checkLadderAux 120577 126397 c06 = true := by
++  decide +kernel
++
++private theorem c07_ok : checkLadderAux 126397 132589 c07 = true := by
++  decide +kernel
++
++private theorem c08_ok : checkLadderAux 132589 139313 c08 = true := by
++  decide +kernel
++
++private theorem c09_ok : checkLadderAux 139313 146221 c09 = true := by
++  decide +kernel
++
++private theorem c10_ok : checkLadderAux 146221 153353 c10 = true := by
++  decide +kernel
++
++private theorem c11_ok : checkLadderAux 153353 160639 c11 = true := by
++  decide +kernel
++
++private theorem c12_ok : checkLadderAux 160639 168197 c12 = true := by
++  decide +kernel
++
++private theorem c13_ok : checkLadderAux 168197 176243 c13 = true := by
++  decide +kernel
++
++private theorem c14_ok : checkLadderAux 176243 184517 c14 = true := by
++  decide +kernel
++
++private theorem c15_ok : checkLadderAux 184517 193367 c15 = true := by
++  decide +kernel
++
++private theorem c16_ok : checkLadderAux 193367 198491 c16 = true := by
++  decide +kernel
++
+@@ -1748 +1801,2 @@
+-  decide +kernel
++  simp [chunks, checkChunks,
++    c00_ok, c01_ok, c02_ok, c03_ok, c04_ok, c05_ok, c06_ok, c07_ok, c08_ok, c09_ok, c10_ok, c11_ok, c12_ok, c13_ok, c14_ok, c15_ok, c16_ok]
+--- a/TaylorGalois/DusartFinite/Ladder02.lean
++++ b/TaylorGalois/DusartFinite/Ladder02.lean
+@@ -6 +6,3 @@
+-import Pocklington
++import TaylorGalois.DusartFinite.Pocklington
++
++set_option Elab.async false
+@@ -1746,0 +1749,51 @@
++private theorem c00_ok : checkLadderAux 198491 207877 c00 = true := by
++  decide +kernel
++
++private theorem c01_ok : checkLadderAux 207877 217519 c01 = true := by
++  decide +kernel
++
++private theorem c02_ok : checkLadderAux 217519 227609 c02 = true := by
++  decide +kernel
++
++private theorem c03_ok : checkLadderAux 227609 237997 c03 = true := by
++  decide +kernel
++
++private theorem c04_ok : checkLadderAux 237997 249143 c04 = true := by
++  decide +kernel
++
++private theorem c05_ok : checkLadderAux 249143 260809 c05 = true := by
++  decide +kernel
++
++private theorem c06_ok : checkLadderAux 260809 272659 c06 = true := by
++  decide +kernel
++
++private theorem c07_ok : checkLadderAux 272659 284819 c07 = true := by
++  decide +kernel
++
++private theorem c08_ok : checkLadderAux 284819 297421 c08 = true := by
++  decide +kernel
++
++private theorem c09_ok : checkLadderAux 297421 310481 c09 = true := by
++  decide +kernel
++
++private theorem c10_ok : checkLadderAux 310481 324113 c10 = true := by
++  decide +kernel
++
++private theorem c11_ok : checkLadderAux 324113 338183 c11 = true := by
++  decide +kernel
++
++private theorem c12_ok : checkLadderAux 338183 353179 c12 = true := by
++  decide +kernel
++
++private theorem c13_ok : checkLadderAux 353179 368453 c13 = true := by
++  decide +kernel
++
++private theorem c14_ok : checkLadderAux 368453 384259 c14 = true := by
++  decide +kernel
++
++private theorem c15_ok : checkLadderAux 384259 400607 c15 = true := by
++  decide +kernel
++
++private theorem c16_ok : checkLadderAux 400607 410029 c16 = true := by
++  decide +kernel
++
+@@ -1748 +1801,2 @@
+-  decide +kernel
++  simp [chunks, checkChunks,
++    c00_ok, c01_ok, c02_ok, c03_ok, c04_ok, c05_ok, c06_ok, c07_ok, c08_ok, c09_ok, c10_ok, c11_ok, c12_ok, c13_ok, c14_ok, c15_ok, c16_ok]
+--- a/TaylorGalois/DusartFinite/Ladder03.lean
++++ b/TaylorGalois/DusartFinite/Ladder03.lean
+@@ -6 +6,3 @@
+-import Pocklington
++import TaylorGalois.DusartFinite.Pocklington
++
++set_option Elab.async false
+@@ -1746,0 +1749,51 @@
++private theorem c00_ok : checkLadderAux 410029 427243 c00 = true := by
++  decide +kernel
++
++private theorem c01_ok : checkLadderAux 427243 445229 c01 = true := by
++  decide +kernel
++
++private theorem c02_ok : checkLadderAux 445229 463433 c02 = true := by
++  decide +kernel
++
++private theorem c03_ok : checkLadderAux 463433 482641 c03 = true := by
++  decide +kernel
++
++private theorem c04_ok : checkLadderAux 482641 502141 c04 = true := by
++  decide +kernel
++
++private theorem c05_ok : checkLadderAux 502141 522761 c05 = true := by
++  decide +kernel
++
++private theorem c06_ok : checkLadderAux 522761 543929 c06 = true := by
++  decide +kernel
++
++private theorem c07_ok : checkLadderAux 543929 565517 c07 = true := by
++  decide +kernel
++
++private theorem c08_ok : checkLadderAux 565517 587863 c08 = true := by
++  decide +kernel
++
++private theorem c09_ok : checkLadderAux 587863 611323 c09 = true := by
++  decide +kernel
++
++private theorem c10_ok : checkLadderAux 611323 635267 c10 = true := by
++  decide +kernel
++
++private theorem c11_ok : checkLadderAux 635267 659863 c11 = true := by
++  decide +kernel
++
++private theorem c12_ok : checkLadderAux 659863 685381 c12 = true := by
++  decide +kernel
++
++private theorem c13_ok : checkLadderAux 685381 711877 c13 = true := by
++  decide +kernel
++
++private theorem c14_ok : checkLadderAux 711877 739003 c14 = true := by
++  decide +kernel
++
++private theorem c15_ok : checkLadderAux 739003 767243 c15 = true := by
++  decide +kernel
++
++private theorem c16_ok : checkLadderAux 767243 783661 c16 = true := by
++  decide +kernel
++
+@@ -1748 +1801,2 @@
+-  decide +kernel
++  simp [chunks, checkChunks,
++    c00_ok, c01_ok, c02_ok, c03_ok, c04_ok, c05_ok, c06_ok, c07_ok, c08_ok, c09_ok, c10_ok, c11_ok, c12_ok, c13_ok, c14_ok, c15_ok, c16_ok]
+--- a/TaylorGalois/DusartFinite/Ladder04.lean
++++ b/TaylorGalois/DusartFinite/Ladder04.lean
+@@ -6 +6,3 @@
+-import Pocklington
++import TaylorGalois.DusartFinite.Pocklington
++
++set_option Elab.async false
+@@ -1746,0 +1749,51 @@
++private theorem c00_ok : checkLadderAux 783661 812969 c00 = true := by
++  decide +kernel
++
++private theorem c01_ok : checkLadderAux 812969 843461 c01 = true := by
++  decide +kernel
++
++private theorem c02_ok : checkLadderAux 843461 874477 c02 = true := by
++  decide +kernel
++
++private theorem c03_ok : checkLadderAux 874477 906679 c03 = true := by
++  decide +kernel
++
++private theorem c04_ok : checkLadderAux 906679 939923 c04 = true := by
++  decide +kernel
++
++private theorem c05_ok : checkLadderAux 939923 974261 c05 = true := by
++  decide +kernel
++
++private theorem c06_ok : checkLadderAux 974261 1009537 c06 = true := by
++  decide +kernel
++
++private theorem c07_ok : checkLadderAux 1009537 1045907 c07 = true := by
++  decide +kernel
++
++private theorem c08_ok : checkLadderAux 1045907 1083107 c08 = true := by
++  decide +kernel
++
++private theorem c09_ok : checkLadderAux 1083107 1121453 c09 = true := by
++  decide +kernel
++
++private theorem c10_ok : checkLadderAux 1121453 1160987 c10 = true := by
++  decide +kernel
++
++private theorem c11_ok : checkLadderAux 1160987 1201729 c11 = true := by
++  decide +kernel
++
++private theorem c12_ok : checkLadderAux 1201729 1243181 c12 = true := by
++  decide +kernel
++
++private theorem c13_ok : checkLadderAux 1243181 1285859 c13 = true := by
++  decide +kernel
++
++private theorem c14_ok : checkLadderAux 1285859 1329863 c14 = true := by
++  decide +kernel
++
++private theorem c15_ok : checkLadderAux 1329863 1375021 c15 = true := by
++  decide +kernel
++
++private theorem c16_ok : checkLadderAux 1375021 1401233 c16 = true := by
++  decide +kernel
++
+@@ -1748 +1801,2 @@
+-  decide +kernel
++  simp [chunks, checkChunks,
++    c00_ok, c01_ok, c02_ok, c03_ok, c04_ok, c05_ok, c06_ok, c07_ok, c08_ok, c09_ok, c10_ok, c11_ok, c12_ok, c13_ok, c14_ok, c15_ok, c16_ok]
+--- a/TaylorGalois/DusartFinite/Ladder05.lean
++++ b/TaylorGalois/DusartFinite/Ladder05.lean
+@@ -6 +6,3 @@
+-import Pocklington
++import TaylorGalois.DusartFinite.Pocklington
++
++set_option Elab.async false
+@@ -1746,0 +1749,51 @@
++private theorem c00_ok : checkLadderAux 1401233 1448497 c00 = true := by
++  decide +kernel
++
++private theorem c01_ok : checkLadderAux 1448497 1497577 c01 = true := by
++  decide +kernel
++
++private theorem c02_ok : checkLadderAux 1497577 1547257 c02 = true := by
++  decide +kernel
++
++private theorem c03_ok : checkLadderAux 1547257 1598341 c03 = true := by
++  decide +kernel
++
++private theorem c04_ok : checkLadderAux 1598341 1651073 c04 = true := by
++  decide +kernel
++
++private theorem c05_ok : checkLadderAux 1651073 1705241 c05 = true := by
++  decide +kernel
++
++private theorem c06_ok : checkLadderAux 1705241 1760797 c06 = true := by
++  decide +kernel
++
++private theorem c07_ok : checkLadderAux 1760797 1818049 c07 = true := by
++  decide +kernel
++
++private theorem c08_ok : checkLadderAux 1818049 1876289 c08 = true := by
++  decide +kernel
++
++private theorem c09_ok : checkLadderAux 1876289 1936511 c09 = true := by
++  decide +kernel
++
++private theorem c10_ok : checkLadderAux 1936511 1998379 c10 = true := by
++  decide +kernel
++
++private theorem c11_ok : checkLadderAux 1998379 2061601 c11 = true := by
++  decide +kernel
++
++private theorem c12_ok : checkLadderAux 2061601 2126491 c12 = true := by
++  decide +kernel
++
++private theorem c13_ok : checkLadderAux 2126491 2192849 c13 = true := by
++  decide +kernel
++
++private theorem c14_ok : checkLadderAux 2192849 2261353 c14 = true := by
++  decide +kernel
++
++private theorem c15_ok : checkLadderAux 2261353 2331283 c15 = true := by
++  decide +kernel
++
++private theorem c16_ok : checkLadderAux 2331283 2372101 c16 = true := by
++  decide +kernel
++
+@@ -1748 +1801,2 @@
+-  decide +kernel
++  simp [chunks, checkChunks,
++    c00_ok, c01_ok, c02_ok, c03_ok, c04_ok, c05_ok, c06_ok, c07_ok, c08_ok, c09_ok, c10_ok, c11_ok, c12_ok, c13_ok, c14_ok, c15_ok, c16_ok]
+--- a/TaylorGalois/DusartFinite/Ladder06.lean
++++ b/TaylorGalois/DusartFinite/Ladder06.lean
+@@ -6 +6,3 @@
+-import Pocklington
++import TaylorGalois.DusartFinite.Pocklington
++
++set_option Elab.async false
+@@ -1746,0 +1749,51 @@
++private theorem c00_ok : checkLadderAux 2372101 2444537 c00 = true := by
++  decide +kernel
++
++private theorem c01_ok : checkLadderAux 2444537 2519137 c01 = true := by
++  decide +kernel
++
++private theorem c02_ok : checkLadderAux 2519137 2595979 c02 = true := by
++  decide +kernel
++
++private theorem c03_ok : checkLadderAux 2595979 2673989 c03 = true := by
++  decide +kernel
++
++private theorem c04_ok : checkLadderAux 2673989 2753903 c04 = true := by
++  decide +kernel
++
++private theorem c05_ok : checkLadderAux 2753903 2836261 c05 = true := by
++  decide +kernel
++
++private theorem c06_ok : checkLadderAux 2836261 2919989 c06 = true := by
++  decide +kernel
++
++private theorem c07_ok : checkLadderAux 2919989 3005521 c07 = true := by
++  decide +kernel
++
++private theorem c08_ok : checkLadderAux 3005521 3093527 c08 = true := by
++  decide +kernel
++
++private theorem c09_ok : checkLadderAux 3093527 3183703 c09 = true := by
++  decide +kernel
++
++private theorem c10_ok : checkLadderAux 3183703 3275689 c10 = true := by
++  decide +kernel
++
++private theorem c11_ok : checkLadderAux 3275689 3370517 c11 = true := by
++  decide +kernel
++
++private theorem c12_ok : checkLadderAux 3370517 3467449 c12 = true := by
++  decide +kernel
++
++private theorem c13_ok : checkLadderAux 3467449 3566267 c13 = true := by
++  decide +kernel
++
++private theorem c14_ok : checkLadderAux 3566267 3667129 c14 = true := by
++  decide +kernel
++
++private theorem c15_ok : checkLadderAux 3667129 3770687 c15 = true := by
++  decide +kernel
++
++private theorem c16_ok : checkLadderAux 3770687 3831119 c16 = true := by
++  decide +kernel
++
+@@ -1748 +1801,2 @@
+-  decide +kernel
++  simp [chunks, checkChunks,
++    c00_ok, c01_ok, c02_ok, c03_ok, c04_ok, c05_ok, c06_ok, c07_ok, c08_ok, c09_ok, c10_ok, c11_ok, c12_ok, c13_ok, c14_ok, c15_ok, c16_ok]
+--- a/TaylorGalois/DusartFinite/Ladder07.lean
++++ b/TaylorGalois/DusartFinite/Ladder07.lean
+@@ -6 +6,3 @@
+-import Pocklington
++import TaylorGalois.DusartFinite.Pocklington
++
++set_option Elab.async false
+@@ -1746,0 +1749,51 @@
++private theorem c00_ok : checkLadderAux 3831119 3938321 c00 = true := by
++  decide +kernel
++
++private theorem c01_ok : checkLadderAux 3938321 4048129 c01 = true := by
++  decide +kernel
++
++private theorem c02_ok : checkLadderAux 4048129 4160269 c02 = true := by
++  decide +kernel
++
++private theorem c03_ok : checkLadderAux 4160269 4275053 c03 = true := by
++  decide +kernel
++
++private theorem c04_ok : checkLadderAux 4275053 4391687 c04 = true := by
++  decide +kernel
++
++private theorem c05_ok : checkLadderAux 4391687 4511737 c05 = true := by
++  decide +kernel
++
++private theorem c06_ok : checkLadderAux 4511737 4634351 c06 = true := by
++  decide +kernel
++
++private theorem c07_ok : checkLadderAux 4634351 4759441 c07 = true := by
++  decide +kernel
++
++private theorem c08_ok : checkLadderAux 4759441 4887401 c08 = true := by
++  decide +kernel
++
++private theorem c09_ok : checkLadderAux 4887401 5018081 c09 = true := by
++  decide +kernel
++
++private theorem c10_ok : checkLadderAux 5018081 5151779 c10 = true := by
++  decide +kernel
++
++private theorem c11_ok : checkLadderAux 5151779 5288687 c11 = true := by
++  decide +kernel
++
++private theorem c12_ok : checkLadderAux 5288687 5428103 c12 = true := by
++  decide +kernel
++
++private theorem c13_ok : checkLadderAux 5428103 5570833 c13 = true := by
++  decide +kernel
++
++private theorem c14_ok : checkLadderAux 5570833 5716901 c14 = true := by
++  decide +kernel
++
++private theorem c15_ok : checkLadderAux 5716901 5866073 c15 = true := by
++  decide +kernel
++
++private theorem c16_ok : checkLadderAux 5866073 5951867 c16 = true := by
++  decide +kernel
++
+@@ -1748 +1801,2 @@
+-  decide +kernel
++  simp [chunks, checkChunks,
++    c00_ok, c01_ok, c02_ok, c03_ok, c04_ok, c05_ok, c06_ok, c07_ok, c08_ok, c09_ok, c10_ok, c11_ok, c12_ok, c13_ok, c14_ok, c15_ok, c16_ok]
+--- a/TaylorGalois/DusartFinite/Ladder08.lean
++++ b/TaylorGalois/DusartFinite/Ladder08.lean
+@@ -6 +6,3 @@
+-import Pocklington
++import TaylorGalois.DusartFinite.Pocklington
++
++set_option Elab.async false
+@@ -1746,0 +1749,51 @@
++private theorem c00_ok : checkLadderAux 5951867 6105439 c00 = true := by
++  decide +kernel
++
++private theorem c01_ok : checkLadderAux 6105439 6262211 c01 = true := by
++  decide +kernel
++
++private theorem c02_ok : checkLadderAux 6262211 6422599 c02 = true := by
++  decide +kernel
++
++private theorem c03_ok : checkLadderAux 6422599 6586091 c03 = true := by
++  decide +kernel
++
++private theorem c04_ok : checkLadderAux 6586091 6753359 c04 = true := by
++  decide +kernel
++
++private theorem c05_ok : checkLadderAux 6753359 6924023 c05 = true := by
++  decide +kernel
++
++private theorem c06_ok : checkLadderAux 6924023 7098193 c06 = true := by
++  decide +kernel
++
++private theorem c07_ok : checkLadderAux 7098193 7275923 c07 = true := by
++  decide +kernel
++
++private theorem c08_ok : checkLadderAux 7275923 7457053 c08 = true := by
++  decide +kernel
++
++private theorem c09_ok : checkLadderAux 7457053 7642273 c09 = true := by
++  decide +kernel
++
++private theorem c10_ok : checkLadderAux 7642273 7829509 c10 = true := by
++  decide +kernel
++
++private theorem c11_ok : checkLadderAux 7829509 8020703 c11 = true := by
++  decide +kernel
++
++private theorem c12_ok : checkLadderAux 8020703 8216123 c12 = true := by
++  decide +kernel
++
++private theorem c13_ok : checkLadderAux 8216123 8415889 c13 = true := by
++  decide +kernel
++
++private theorem c14_ok : checkLadderAux 8415889 8620217 c14 = true := by
++  decide +kernel
++
++private theorem c15_ok : checkLadderAux 8620217 8828123 c15 = true := by
++  decide +kernel
++
++private theorem c16_ok : checkLadderAux 8828123 8948813 c16 = true := by
++  decide +kernel
++
+@@ -1748 +1801,2 @@
+-  decide +kernel
++  simp [chunks, checkChunks,
++    c00_ok, c01_ok, c02_ok, c03_ok, c04_ok, c05_ok, c06_ok, c07_ok, c08_ok, c09_ok, c10_ok, c11_ok, c12_ok, c13_ok, c14_ok, c15_ok, c16_ok]
+--- a/TaylorGalois/DusartFinite/Ladder09.lean
++++ b/TaylorGalois/DusartFinite/Ladder09.lean
+@@ -6 +6,3 @@
+-import Pocklington
++import TaylorGalois.DusartFinite.Pocklington
++
++set_option Elab.async false
+@@ -1746,0 +1749,51 @@
++private theorem c00_ok : checkLadderAux 8948813 9163267 c00 = true := by
++  decide +kernel
++
++private theorem c01_ok : checkLadderAux 9163267 9381553 c01 = true := by
++  decide +kernel
++
++private theorem c02_ok : checkLadderAux 9381553 9604313 c02 = true := by
++  decide +kernel
++
++private theorem c03_ok : checkLadderAux 9604313 9832033 c03 = true := by
++  decide +kernel
++
++private theorem c04_ok : checkLadderAux 9832033 10064081 c04 = true := by
++  decide +kernel
++
++private theorem c05_ok : checkLadderAux 10064081 10300483 c05 = true := by
++  decide +kernel
++
++private theorem c06_ok : checkLadderAux 10300483 10540889 c06 = true := by
++  decide +kernel
++
++private theorem c07_ok : checkLadderAux 10540889 10786187 c07 = true := by
++  decide +kernel
++
++private theorem c08_ok : checkLadderAux 10786187 11036107 c08 = true := by
++  decide +kernel
++
++private theorem c09_ok : checkLadderAux 11036107 11290973 c09 = true := by
++  decide +kernel
++
++private theorem c10_ok : checkLadderAux 11290973 11550337 c10 = true := by
++  decide +kernel
++
++private theorem c11_ok : checkLadderAux 11550337 11814353 c11 = true := by
++  decide +kernel
++
++private theorem c12_ok : checkLadderAux 11814353 12083861 c12 = true := by
++  decide +kernel
++
++private theorem c13_ok : checkLadderAux 12083861 12358219 c13 = true := by
++  decide +kernel
++
++private theorem c14_ok : checkLadderAux 12358219 12638057 c14 = true := by
++  decide +kernel
++
++private theorem c15_ok : checkLadderAux 12638057 12922813 c15 = true := by
++  decide +kernel
++
++private theorem c16_ok : checkLadderAux 12922813 13088281 c16 = true := by
++  decide +kernel
++
+@@ -1748 +1801,2 @@
+-  decide +kernel
++  simp [chunks, checkChunks,
++    c00_ok, c01_ok, c02_ok, c03_ok, c04_ok, c05_ok, c06_ok, c07_ok, c08_ok, c09_ok, c10_ok, c11_ok, c12_ok, c13_ok, c14_ok, c15_ok, c16_ok]
+--- a/TaylorGalois/DusartFinite/Ladder10.lean
++++ b/TaylorGalois/DusartFinite/Ladder10.lean
+@@ -6 +6,3 @@
+-import Pocklington
++import TaylorGalois.DusartFinite.Pocklington
++
++set_option Elab.async false
+@@ -1746,0 +1749,51 @@
++private theorem c00_ok : checkLadderAux 13088281 13380529 c00 = true := by
++  decide +kernel
++
++private theorem c01_ok : checkLadderAux 13380529 13678481 c01 = true := by
++  decide +kernel
++
++private theorem c02_ok : checkLadderAux 13678481 13982179 c02 = true := by
++  decide +kernel
++
++private theorem c03_ok : checkLadderAux 13982179 14291929 c03 = true := by
++  decide +kernel
++
++private theorem c04_ok : checkLadderAux 14291929 14606731 c04 = true := by
++  decide +kernel
++
++private theorem c05_ok : checkLadderAux 14606731 14928833 c05 = true := by
++  decide +kernel
++
++private theorem c06_ok : checkLadderAux 14928833 15255041 c06 = true := by
++  decide +kernel
++
++private theorem c07_ok : checkLadderAux 15255041 15587329 c07 = true := by
++  decide +kernel
++
++private theorem c08_ok : checkLadderAux 15587329 15925633 c08 = true := by
++  decide +kernel
++
++private theorem c09_ok : checkLadderAux 15925633 16270687 c09 = true := by
++  decide +kernel
++
++private theorem c10_ok : checkLadderAux 16270687 16621559 c10 = true := by
++  decide +kernel
++
++private theorem c11_ok : checkLadderAux 16621559 16977269 c11 = true := by
++  decide +kernel
++
++private theorem c12_ok : checkLadderAux 16977269 17340209 c12 = true := by
++  decide +kernel
++
++private theorem c13_ok : checkLadderAux 17340209 17708231 c13 = true := by
++  decide +kernel
++
++private theorem c14_ok : checkLadderAux 17708231 18084611 c14 = true := by
++  decide +kernel
++
++private theorem c15_ok : checkLadderAux 18084611 18466859 c15 = true := by
++  decide +kernel
++
++private theorem c16_ok : checkLadderAux 18466859 18686873 c16 = true := by
++  decide +kernel
++
+@@ -1748 +1801,2 @@
+-  decide +kernel
++  simp [chunks, checkChunks,
++    c00_ok, c01_ok, c02_ok, c03_ok, c04_ok, c05_ok, c06_ok, c07_ok, c08_ok, c09_ok, c10_ok, c11_ok, c12_ok, c13_ok, c14_ok, c15_ok, c16_ok]
+--- a/TaylorGalois/DusartFinite/Ladder11.lean
++++ b/TaylorGalois/DusartFinite/Ladder11.lean
+@@ -6 +6,3 @@
+-import Pocklington
++import TaylorGalois.DusartFinite.Pocklington
++
++set_option Elab.async false
+@@ -1746,0 +1749,51 @@
++private theorem c00_ok : checkLadderAux 18686873 19079141 c00 = true := by
++  decide +kernel
++
++private theorem c01_ok : checkLadderAux 19079141 19479277 c01 = true := by
++  decide +kernel
++
++private theorem c02_ok : checkLadderAux 19479277 19886047 c02 = true := by
++  decide +kernel
++
++private theorem c03_ok : checkLadderAux 19886047 20298613 c03 = true := by
++  decide +kernel
++
++private theorem c04_ok : checkLadderAux 20298613 20719273 c04 = true := by
++  decide +kernel
++
++private theorem c05_ok : checkLadderAux 20719273 21147617 c05 = true := by
++  decide +kernel
++
++private theorem c06_ok : checkLadderAux 21147617 21581537 c06 = true := by
++  decide +kernel
++
++private theorem c07_ok : checkLadderAux 21581537 22024349 c07 = true := by
++  decide +kernel
++
++private theorem c08_ok : checkLadderAux 22024349 22474691 c08 = true := by
++  decide +kernel
++
++private theorem c09_ok : checkLadderAux 22474691 22931399 c09 = true := by
++  decide +kernel
++
++private theorem c10_ok : checkLadderAux 22931399 23395637 c10 = true := by
++  decide +kernel
++
++private theorem c11_ok : checkLadderAux 23395637 23868557 c11 = true := by
++  decide +kernel
++
++private theorem c12_ok : checkLadderAux 23868557 24349891 c12 = true := by
++  decide +kernel
++
++private theorem c13_ok : checkLadderAux 24349891 24836993 c13 = true := by
++  decide +kernel
++
++private theorem c14_ok : checkLadderAux 24836993 25333387 c14 = true := by
++  decide +kernel
++
++private theorem c15_ok : checkLadderAux 25333387 25839641 c15 = true := by
++  decide +kernel
++
++private theorem c16_ok : checkLadderAux 25839641 26131223 c16 = true := by
++  decide +kernel
++
+@@ -1748 +1801,2 @@
+-  decide +kernel
++  simp [chunks, checkChunks,
++    c00_ok, c01_ok, c02_ok, c03_ok, c04_ok, c05_ok, c06_ok, c07_ok, c08_ok, c09_ok, c10_ok, c11_ok, c12_ok, c13_ok, c14_ok, c15_ok, c16_ok]
+--- a/TaylorGalois/DusartFinite/Ladder12.lean
++++ b/TaylorGalois/DusartFinite/Ladder12.lean
+@@ -6 +6,3 @@
+-import Pocklington
++import TaylorGalois.DusartFinite.Pocklington
++
++set_option Elab.async false
+@@ -1746,0 +1749,51 @@
++private theorem c00_ok : checkLadderAux 26131223 26648717 c00 = true := by
++  decide +kernel
++
++private theorem c01_ok : checkLadderAux 26648717 27175237 c01 = true := by
++  decide +kernel
++
++private theorem c02_ok : checkLadderAux 27175237 27708259 c02 = true := by
++  decide +kernel
++
++private theorem c03_ok : checkLadderAux 27708259 28252171 c03 = true := by
++  decide +kernel
++
++private theorem c04_ok : checkLadderAux 28252171 28805053 c04 = true := by
++  decide +kernel
++
++private theorem c05_ok : checkLadderAux 28805053 29366387 c05 = true := by
++  decide +kernel
++
++private theorem c06_ok : checkLadderAux 29366387 29936407 c06 = true := by
++  decide +kernel
++
++private theorem c07_ok : checkLadderAux 29936407 30515773 c07 = true := by
++  decide +kernel
++
++private theorem c08_ok : checkLadderAux 30515773 31103581 c08 = true := by
++  decide +kernel
++
++private theorem c09_ok : checkLadderAux 31103581 31700387 c09 = true := by
++  decide +kernel
++
++private theorem c10_ok : checkLadderAux 31700387 32307839 c10 = true := by
++  decide +kernel
++
++private theorem c11_ok : checkLadderAux 32307839 32924951 c11 = true := by
++  decide +kernel
++
++private theorem c12_ok : checkLadderAux 32924951 33551527 c12 = true := by
++  decide +kernel
++
++private theorem c13_ok : checkLadderAux 33551527 34189747 c13 = true := by
++  decide +kernel
++
++private theorem c14_ok : checkLadderAux 34189747 34836947 c14 = true := by
++  decide +kernel
++
++private theorem c15_ok : checkLadderAux 34836947 35494673 c15 = true := by
++  decide +kernel
++
++private theorem c16_ok : checkLadderAux 35494673 35873521 c16 = true := by
++  decide +kernel
++
+@@ -1748 +1801,2 @@
+-  decide +kernel
++  simp [chunks, checkChunks,
++    c00_ok, c01_ok, c02_ok, c03_ok, c04_ok, c05_ok, c06_ok, c07_ok, c08_ok, c09_ok, c10_ok, c11_ok, c12_ok, c13_ok, c14_ok, c15_ok, c16_ok]
+--- a/TaylorGalois/DusartFinite/Ladder13.lean
++++ b/TaylorGalois/DusartFinite/Ladder13.lean
+@@ -6 +6,3 @@
+-import Pocklington
++import TaylorGalois.DusartFinite.Pocklington
++
++set_option Elab.async false
+@@ -1746,0 +1749,51 @@
++private theorem c00_ok : checkLadderAux 35873521 36547597 c00 = true := by
++  decide +kernel
++
++private theorem c01_ok : checkLadderAux 36547597 37232071 c01 = true := by
++  decide +kernel
++
++private theorem c02_ok : checkLadderAux 37232071 37925903 c02 = true := by
++  decide +kernel
++
++private theorem c03_ok : checkLadderAux 37925903 38632241 c03 = true := by
++  decide +kernel
++
++private theorem c04_ok : checkLadderAux 38632241 39348739 c04 = true := by
++  decide +kernel
++
++private theorem c05_ok : checkLadderAux 39348739 40075291 c05 = true := by
++  decide +kernel
++
++private theorem c06_ok : checkLadderAux 40075291 40815737 c06 = true := by
++  decide +kernel
++
++private theorem c07_ok : checkLadderAux 40815737 41564147 c07 = true := by
++  decide +kernel
++
++private theorem c08_ok : checkLadderAux 41564147 42324851 c08 = true := by
++  decide +kernel
++
++private theorem c09_ok : checkLadderAux 42324851 43099019 c09 = true := by
++  decide +kernel
++
++private theorem c10_ok : checkLadderAux 43099019 43883237 c10 = true := by
++  decide +kernel
++
++private theorem c11_ok : checkLadderAux 43883237 44678653 c11 = true := by
++  decide +kernel
++
++private theorem c12_ok : checkLadderAux 44678653 45488407 c12 = true := by
++  decide +kernel
++
++private theorem c13_ok : checkLadderAux 45488407 46309117 c13 = true := by
++  decide +kernel
++
++private theorem c14_ok : checkLadderAux 46309117 47140453 c14 = true := by
++  decide +kernel
++
++private theorem c15_ok : checkLadderAux 47140453 47984197 c15 = true := by
++  decide +kernel
++
++private theorem c16_ok : checkLadderAux 47984197 48470941 c16 = true := by
++  decide +kernel
++
+@@ -1748 +1801,2 @@
+-  decide +kernel
++  simp [chunks, checkChunks,
++    c00_ok, c01_ok, c02_ok, c03_ok, c04_ok, c05_ok, c06_ok, c07_ok, c08_ok, c09_ok, c10_ok, c11_ok, c12_ok, c13_ok, c14_ok, c15_ok, c16_ok]
+--- a/TaylorGalois/DusartFinite/Ladder14.lean
++++ b/TaylorGalois/DusartFinite/Ladder14.lean
+@@ -6 +6,3 @@
+-import Pocklington
++import TaylorGalois.DusartFinite.Pocklington
++
++set_option Elab.async false
+@@ -1746,0 +1749,51 @@
++private theorem c00_ok : checkLadderAux 48470941 49334881 c00 = true := by
++  decide +kernel
++
++private theorem c01_ok : checkLadderAux 49334881 50211559 c01 = true := by
++  decide +kernel
++
++private theorem c02_ok : checkLadderAux 50211559 51102479 c02 = true := by
++  decide +kernel
++
++private theorem c03_ok : checkLadderAux 51102479 52006277 c03 = true := by
++  decide +kernel
++
++private theorem c04_ok : checkLadderAux 52006277 52924717 c04 = true := by
++  decide +kernel
++
++private theorem c05_ok : checkLadderAux 52924717 53853199 c05 = true := by
++  decide +kernel
++
++private theorem c06_ok : checkLadderAux 53853199 54794869 c06 = true := by
++  decide +kernel
++
++private theorem c07_ok : checkLadderAux 54794869 55751797 c07 = true := by
++  decide +kernel
++
++private theorem c08_ok : checkLadderAux 55751797 56721937 c08 = true := by
++  decide +kernel
++
++private theorem c09_ok : checkLadderAux 56721937 57706213 c09 = true := by
++  decide +kernel
++
++private theorem c10_ok : checkLadderAux 57706213 58704871 c10 = true := by
++  decide +kernel
++
++private theorem c11_ok : checkLadderAux 58704871 59718991 c11 = true := by
++  decide +kernel
++
++private theorem c12_ok : checkLadderAux 59718991 60746099 c12 = true := by
++  decide +kernel
++
++private theorem c13_ok : checkLadderAux 60746099 61790609 c13 = true := by
++  decide +kernel
++
++private theorem c14_ok : checkLadderAux 61790609 62850523 c14 = true := by
++  decide +kernel
++
++private theorem c15_ok : checkLadderAux 62850523 63921497 c15 = true := by
++  decide +kernel
++
++private theorem c16_ok : checkLadderAux 63921497 64542431 c16 = true := by
++  decide +kernel
++
+@@ -1748 +1801,2 @@
+-  decide +kernel
++  simp [chunks, checkChunks,
++    c00_ok, c01_ok, c02_ok, c03_ok, c04_ok, c05_ok, c06_ok, c07_ok, c08_ok, c09_ok, c10_ok, c11_ok, c12_ok, c13_ok, c14_ok, c15_ok, c16_ok]
+--- a/TaylorGalois/DusartFinite/Ladder15.lean
++++ b/TaylorGalois/DusartFinite/Ladder15.lean
+@@ -6 +6,3 @@
+-import Pocklington
++import TaylorGalois.DusartFinite.Pocklington
++
++set_option Elab.async false
+@@ -1746,0 +1749,51 @@
++private theorem c00_ok : checkLadderAux 64542431 65638277 c00 = true := by
++  decide +kernel
++
++private theorem c01_ok : checkLadderAux 65638277 66748607 c01 = true := by
++  decide +kernel
++
++private theorem c02_ok : checkLadderAux 66748607 67874419 c02 = true := by
++  decide +kernel
++
++private theorem c03_ok : checkLadderAux 67874419 69021817 c03 = true := by
++  decide +kernel
++
++private theorem c04_ok : checkLadderAux 69021817 70183877 c04 = true := by
++  decide +kernel
++
++private theorem c05_ok : checkLadderAux 70183877 71358971 c05 = true := by
++  decide +kernel
++
++private theorem c06_ok : checkLadderAux 71358971 72551851 c06 = true := by
++  decide +kernel
++
++private theorem c07_ok : checkLadderAux 72551851 73759601 c07 = true := by
++  decide +kernel
++
++private theorem c08_ok : checkLadderAux 73759601 74985689 c08 = true := by
++  decide +kernel
++
++private theorem c09_ok : checkLadderAux 74985689 76227401 c09 = true := by
++  decide +kernel
++
++private theorem c10_ok : checkLadderAux 76227401 77489957 c10 = true := by
++  decide +kernel
++
++private theorem c11_ok : checkLadderAux 77489957 78765853 c11 = true := by
++  decide +kernel
++
++private theorem c12_ok : checkLadderAux 78765853 80060821 c12 = true := by
++  decide +kernel
++
++private theorem c13_ok : checkLadderAux 80060821 81371077 c13 = true := by
++  decide +kernel
++
++private theorem c14_ok : checkLadderAux 81371077 82702261 c14 = true := by
++  decide +kernel
++
++private theorem c15_ok : checkLadderAux 82702261 84049621 c15 = true := by
++  decide +kernel
++
++private theorem c16_ok : checkLadderAux 84049621 84823951 c16 = true := by
++  decide +kernel
++
+@@ -1748 +1801,2 @@
+-  decide +kernel
++  simp [chunks, checkChunks,
++    c00_ok, c01_ok, c02_ok, c03_ok, c04_ok, c05_ok, c06_ok, c07_ok, c08_ok, c09_ok, c10_ok, c11_ok, c12_ok, c13_ok, c14_ok, c15_ok, c16_ok]
+--- a/TaylorGalois/DusartFinite/Ladder16.lean
++++ b/TaylorGalois/DusartFinite/Ladder16.lean
+@@ -6 +6,3 @@
+-import Pocklington
++import TaylorGalois.DusartFinite.Pocklington
++
++set_option Elab.async false
+@@ -1736,0 +1739,51 @@
++private theorem c00_ok : checkLadderAux 84823951 86203483 c00 = true := by
++  decide +kernel
++
++private theorem c01_ok : checkLadderAux 86203483 87601177 c01 = true := by
++  decide +kernel
++
++private theorem c02_ok : checkLadderAux 87601177 89018753 c02 = true := by
++  decide +kernel
++
++private theorem c03_ok : checkLadderAux 89018753 90454019 c03 = true := by
++  decide +kernel
++
++private theorem c04_ok : checkLadderAux 90454019 91905943 c04 = true := by
++  decide +kernel
++
++private theorem c05_ok : checkLadderAux 91905943 93374893 c05 = true := by
++  decide +kernel
++
++private theorem c06_ok : checkLadderAux 93374893 94869017 c06 = true := by
++  decide +kernel
++
++private theorem c07_ok : checkLadderAux 94869017 96379711 c07 = true := by
++  decide +kernel
++
++private theorem c08_ok : checkLadderAux 96379711 97907011 c08 = true := by
++  decide +kernel
++
++private theorem c09_ok : checkLadderAux 97907011 99458573 c09 = true := by
++  decide +kernel
++
++private theorem c10_ok : checkLadderAux 99458573 101031179 c10 = true := by
++  decide +kernel
++
++private theorem c11_ok : checkLadderAux 101031179 102625273 c11 = true := by
++  decide +kernel
++
++private theorem c12_ok : checkLadderAux 102625273 104238301 c12 = true := by
++  decide +kernel
++
++private theorem c13_ok : checkLadderAux 104238301 105873679 c13 = true := by
++  decide +kernel
++
++private theorem c14_ok : checkLadderAux 105873679 107530499 c14 = true := by
++  decide +kernel
++
++private theorem c15_ok : checkLadderAux 107530499 109207771 c15 = true := by
++  decide +kernel
++
++private theorem c16_ok : checkLadderAux 109207771 110007371 c16 = true := by
++  decide +kernel
++
+@@ -1738 +1791,2 @@
+-  decide +kernel
++  simp [chunks, checkChunks,
++    c00_ok, c01_ok, c02_ok, c03_ok, c04_ok, c05_ok, c06_ok, c07_ok, c08_ok, c09_ok, c10_ok, c11_ok, c12_ok, c13_ok, c14_ok, c15_ok, c16_ok]
+--- a/TaylorGalois/DusartFinite/Pocklington.lean
++++ b/TaylorGalois/DusartFinite/Pocklington.lean
+@@ -10 +10 @@
+-import IEANTN.Vocabulary.PrimeGaps
++import TaylorGalois.DusartFinite.PrimeGaps
