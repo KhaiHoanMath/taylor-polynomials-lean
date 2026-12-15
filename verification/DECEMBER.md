@@ -340,7 +340,9 @@ The main declarations are
 denominator degrees; the theorem includes the necessary coprimalities and
 product `210`. These formalize concrete Fourier and averaging ingredients
 of Bary-Soroker–Koukoulopoulos–Kozma. The [random-polynomial proof note](RANDOM_POLYNOMIALS.md)
-records the precise finite sum and its relation to the remaining probability theorem.
+records the precise finite sum and its role in the completed Galois probability
+theorem, whose `RandomPolynomial.fourPrimeEstimate` endpoint is proved in
+[RandomGaloisProbability](../TaylorGalois/RandomGaloisProbability.lean).
 
 The new modules also prove the bound for the actual summed maximum remainder
 discrepancy `Δ(n;m)`. For a positive interval law and pairwise coprime prime

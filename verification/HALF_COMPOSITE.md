@@ -24,13 +24,23 @@ For polynomial weights, no support condition is needed at degrees
 existing `group_at_tailThreshold`. The reduced appendix inequalities
 dominate every term of the latter threshold once `2^80≤n`.
 
-Consequently, the remaining uniform polynomial-weight group gap is the
-finite degree window `1,036,785≤n<2^80`, with prime degrees and the support
-class in this note already covered there. This is distinct from the
-remaining uniform positive-margin row region `2^80≤n<100*ceil(C)`, subject to the
-original reduced cutoff. The new finite-cover and linear-margin row
-theorems cover its complement. Irreducibility in both refinements is
-already established in every degree.
+At the stage represented by the support-condition proof in this note, the
+remaining uniform polynomial-weight group region was the finite window
+`1,036,785≤n<2^80`, with prime degrees and the support class already covered
+there. The separate positive-margin row region was
+`2^80≤n<100*ceil(C)`, subject to the original reduced cutoff; finite-cover
+and linear-margin row theorems covered its complement.
+
+Both regions have since been closed. The polynomial-weight theorem in
+[HalfPolynomialReduced](../TaylorGalois/HalfPolynomialReduced.lean) holds
+in every degree at the exact reduced appendix cutoff.
+[HalfHighGroup](../TaylorGalois/HalfHighGroup.lean) and
+[HalfHighClassification](../TaylorGalois/HalfHighClassification.lean)
+prove the positive-margin group conclusion and discriminant classification
+in every degree at the exact reduced cutoff, including its `2C` margin term. See
+[HALF_POLYNOMIAL_REDUCED](HALF_POLYNOMIAL_REDUCED.md) and
+[HALF_HIGH_MARGIN](HALF_HIGH_MARGIN.md) for those completed proofs. The
+support-condition results below remain useful intermediate statements.
 
 ## Public conclusions
 

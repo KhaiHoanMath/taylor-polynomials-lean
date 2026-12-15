@@ -114,8 +114,11 @@ Every source is checked by the repository's pinned Lean kernel. The proof
 introduces no `sorry`, new axiom, `native_decide`, or unproved prime-supply
 hypothesis. No new prime-certificate table is needed.
 
-This result concerns the zero-margin polynomial-weight appendix. The
-separate exact `2C` positive-margin row refinement still requires
-high-window residue avoidance for small block factors in its remaining
-parameter region; the full-window block witness used here does not supply
-that stronger lower bound on the witness prime.
+This note records the zero-margin polynomial-weight appendix proof. The
+high-window residue-avoidance task for the separate exact `2C` positive-margin
+row refinement was still open at this stage of the development. It is now
+complete in every degree at the exact reduced cutoff:
+[HalfHighGroup](../TaylorGalois/HalfHighGroup.lean) proves the group conclusion,
+and [HalfHighClassification](../TaylorGalois/HalfHighClassification.lean)
+adds the discriminant classification. Their proof supplies the stronger
+lower bound on the witness prime; see [HALF_HIGH_MARGIN](HALF_HIGH_MARGIN.md).

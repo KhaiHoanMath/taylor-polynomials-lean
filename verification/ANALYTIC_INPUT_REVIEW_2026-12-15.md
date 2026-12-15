@@ -52,6 +52,13 @@ replacement for the unconditional target.
 
 ## 2. The unbounded short-prime-interval estimate
 
+The analytic target is Proposition 5.4 of Pierre Dusart,
+[*Explicit estimates of some functions over primes*](https://doi.org/10.1007/s11139-016-9839-4),
+Ramanujan Journal 45 (2018), 227–251. It gives
+`x < p ≤ x*(1 + 1/(log x)^3)` for every real `x≥89693`.
+The unfinished part described here is the Lean proof of its unbounded
+range at these exact constants.
+
 The ported finite ladder proves the prime interval for every real
 `89693≤x<110007371`; it is fully replayed in this project. Its application
 at `x=n/2` gives the unconditional finite-range classification in
@@ -124,3 +131,33 @@ finite classification, the previously completed unbounded steps
 `2,3,4,6,12` under their stated hypotheses, and the eventual all-step
 results therefore remain distinct statements. None is used to hide the
 unfinished universal numerical onset.
+
+## Additional primary-source checks
+
+Two further apparently relevant endpoints were inspected directly on
+15 December. Neither supplies a closed proof of the missing input.
+
+- In `AxiomMath/PrimeGapsLib` at
+  `1faa7b14e82ddebc2772dfb9153922f01b106477`,
+  [`bombieriVinogradov_explicit`](https://github.com/AxiomMath/PrimeGapsLib/blob/1faa7b14e82ddebc2772dfb9153922f01b106477/PrimeGapsTheory/NumberTheory/BombieriVinogradov.lean)
+  takes `hBV : BombieriVinogradov` and concludes the existence of a
+  positive constant `C`. Its quantifier over `X≥3` does not provide a
+  numerical value of that constant. This endpoint therefore supplies
+  neither the BMOR coefficient `1/160` nor the required fixed-onset
+  lower count in the selected progression.
+- In `google-deepmind/formal-papers` at
+  `6fbdced1be1cb1154052f19f5ca64052e32dc819`, the particular unbounded
+  [`dusart_exists_prime_Icc`](https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/NumberTheory/Prime/ShortIntervalGaps.lean)
+  declaration uses `megatheorem`. Its
+  [elaborator](https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/Meta/Megatheorem.lean)
+  creates a private kernel axiom and defines the public theorem from that
+  axiom. The source documents this boundary explicitly. Importing this
+  endpoint would add a mathematical axiom to the present project. Its
+  stated interval also has width `x/(25(log x)^2)`, a different bound
+  from the required `x/(log x)^3`.
+
+These findings concern the specified endpoints and revisions. They do
+not assert that every theorem in those projects has the same boundary,
+or that no applicable proof could exist elsewhere. No new analytic
+hypothesis or external mathematical axiom was introduced into this
+continuation as a result of the search.
